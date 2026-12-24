@@ -34,13 +34,16 @@
         "follower_capacity_cost": "Follower Capacity Cost",
         "keywords": "Keywords",
         "reference_hit": "Reference Hit (provisional)",
-        "reference_equipment_capacity": "Reference Equipment Capacity (provisional)"
+        "reference_equipment_capacity": "Reference Equipment Capacity (provisional)",
+        "level": "Level",
+        "xp": "XP"
       },
       "notes": [
         "Follower Capacity Cost is the source/base cost. Pariah surcharge is calculated separately and must not overwrite this value.",
         "Wargear Capacity belongs to the individual operative.",
         "Keywords must be the complete source-defined list; never infer them from names or themes.",
-        "Reference Hit and Reference Equipment Capacity are isolated placeholders from killteam.ru; they are not mapped to BS/WS or the user's Wargear Capacity."
+        "Reference Hit and Reference Equipment Capacity are isolated placeholders from killteam.ru; they are not mapped to BS/WS or the user's Wargear Capacity.",
+        "Level and XP are initialized at 0 in the draft New Recruit profiles for campaign recording. Follower advancement thresholds and effects are not yet encoded."
       ]
     },
     "weapon": {
@@ -112,7 +115,8 @@
       "Level 0 leader profile display.",
       "Descriptive rules for known Ordos, paths, backgrounds, and common Follower access.",
       "Draft selection pool with eight provisional Follower profile placeholders; all have visible source warnings.",
-      "Draft selection groups for 38 provisional Wargear, 31 provisional Basic Equipment, and 11 provisional Rare Equipment entries, using isolated reference cost types."
+      "Draft selection groups for 38 provisional Wargear, 31 provisional Basic Equipment, and 11 provisional Rare Equipment entries, using isolated reference cost types.",
+      "Draft operative profiles expose Level 0 and XP 0 fields for campaign tracking."
     ],
     "not_enforced_yet": [
       "Conditional Ordo/path filtering of followers, auxiliaries, or equipment.",
@@ -121,9 +125,9 @@
       "Individual wargear capacity calculations.",
       "Shared EP allowance and equipment eligibility.",
       "Auxiliary scenario selection and immutable default wargear.",
-      "XP-driven progression and Battle Honour choices.",
       "Provisional Follower profiles remain draft-only; unresolved access, missing BS/WS, capacity costs, abilities, creation choices, and default wargear prevent rules validation.",
-      "Equipment eligibility, quantity limits, equipment effects, true Wargear Capacity usage, and authoritative EP costs remain unresolved."
+      "Equipment eligibility, quantity limits, equipment effects, true Wargear Capacity usage, and authoritative EP costs remain unresolved.",
+      "Follower XP-driven advancement thresholds/effects and automatic Follower stat changes; the campaign companion records Follower XP and manual level/advancement choices."
     ]
   },
   "verification": {
