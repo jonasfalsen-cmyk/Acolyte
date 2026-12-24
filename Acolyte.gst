@@ -27,6 +27,8 @@
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000035" name="SV"/>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000036" name="W"/>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000037" name="Wargear Capacity"/>
+        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000038" name="Follower Capacity Cost"/>
+        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000039" name="Keywords"/>
       </characteristics>
     </profileType>
     <profileType id="a6c0a1e0-0001-4a01-8000-000000000040" name="Weapon Profile">
