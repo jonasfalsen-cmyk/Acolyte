@@ -184,6 +184,16 @@ class CatalogueStructureTests(unittest.TestCase):
             entry = self.cat.find(f".//cat:selectionEntry[@name='{name}']", NS)
             self.assertTrue(any(link.attrib.get("targetId") == "a6c0a1e0-0001-4a01-8000-000000000402" for link in entry.findall("./cat:entryLinks/cat:entryLink", NS)))
 
+    def test_leader_background_choice_precedes_equipment_categories(self):
+        leader = self.cat.find("./cat:selectionEntries/cat:selectionEntry[@name='Acolyte Leader']", NS)
+        links = leader.findall("./cat:entryLinks/cat:entryLink", NS)
+        self.assertEqual(links[0].attrib["name"], "01 — Background")
+        self.assertEqual(links[0].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000403")
+        self.assertEqual([link.attrib["name"] for link in links[1:]], [
+            "02 — Armor", "03 — Pistols", "04 — Ranged Weapons",
+            "05 — Melee Weapons", "06 — Equipment", "07 — Rare Items"
+        ])
+
     def test_every_operative_has_six_equipment_categories(self):
         expected = {
             "a6c0a1e0-0001-4a01-8000-000000002101",
