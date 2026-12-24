@@ -28,7 +28,10 @@ def evaluate(case: dict, fixtures: dict) -> str:
     if scope == "common":
         access = "allow_access"
     elif scope == "ordo_specific":
-        fixture = fixtures.get(data.get("follower"), {})
+        fixture = next(
+            (item for item in fixtures.values() if item.get("id") == data.get("follower")),
+            {},
+        )
         allowed = fixture.get("allowed", [])
         access = (
             "allow_access"
