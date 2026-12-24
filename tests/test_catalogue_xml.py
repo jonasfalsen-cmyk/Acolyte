@@ -147,13 +147,18 @@ class CatalogueStructureTests(unittest.TestCase):
         category_links = leader.findall("./cat:categoryLinks/cat:categoryLink", NS)
         self.assertTrue(any(link.attrib.get("targetId") == "a6c0a1e0-0001-4a01-8000-000000000051" for link in category_links))
 
-    def test_retinue_force_contains_required_ordo(self):
+    def test_ordo_is_first_root_choice_and_required_once(self):
         force = self.cat.find("./cat:forceEntries/cat:forceEntry", NS)
-        links = force.findall("./cat:entryLinks/cat:entryLink", NS)
-        self.assertEqual(len(links), 1)
+        self.assertIsNone(force.find("./cat:entryLinks", NS))
+        links = self.cat.findall("./cat:entryLinks/cat:entryLink", NS)
         self.assertEqual(links[0].attrib["name"], "01 — Ordo")
         self.assertEqual(links[0].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000401")
-        self.assertEqual(links[0].find("./cat:constraints/cat:constraint[@type='min']", NS).attrib["value"], "1")
+        self.assertEqual(links[0].attrib["sortIndex"], "0")
+        limits = {
+            item.attrib["type"]: item.attrib["value"]
+            for item in links[0].findall("./cat:constraints/cat:constraint", NS)
+        }
+        self.assertEqual(limits, {"min": "1", "max": "1"})
 
     def test_leader_is_root_entry_with_no_duplicate_root_link(self):
         leader = self.cat.find("./cat:selectionEntries/cat:selectionEntry[@name='Acolyte Leader']", NS)
@@ -161,7 +166,7 @@ class CatalogueStructureTests(unittest.TestCase):
         root_links = self.cat.findall("./cat:entryLinks/cat:entryLink", NS)
         self.assertFalse(any(link.attrib.get("targetId") == leader.attrib["id"] for link in root_links))
 
-    def test_root_links_expose_eight_followers(self):
+    def test_root_links_expose_ordo_then_eight_followers_in_order(self):
         links = self.cat.findall("./cat:entryLinks/cat:entryLink", NS)
         targets = {link.attrib["targetId"] for link in links}
         expected = {
@@ -174,7 +179,8 @@ class CatalogueStructureTests(unittest.TestCase):
             "a6c0a1e0-0001-4a01-8000-000000000760",
             "a6c0a1e0-0001-4a01-8000-000000000770",
         }
-        self.assertEqual(len(links), 8)
+        self.assertEqual(len(links), 9)
+        self.assertEqual([int(link.attrib["sortIndex"]) for link in links], list(range(9)))
         self.assertTrue(expected.issubset(targets))
 
     def test_path_is_nested_under_each_ordo_not_the_leader(self):
@@ -193,6 +199,8 @@ class CatalogueStructureTests(unittest.TestCase):
             "02 — Armor", "03 — Pistols", "04 — Ranged Weapons",
             "05 — Melee Weapons", "06 — Equipment", "07 — Rare Items"
         ])
+        self.assertEqual([int(link.attrib["sortIndex"]) for link in links], list(range(7)))
+        self.assertTrue(all(link.attrib.get("collapsible") == "true" for link in links[1:]))
 
     def test_every_operative_has_six_equipment_categories(self):
         expected = {
@@ -230,6 +238,23 @@ class CatalogueStructureTests(unittest.TestCase):
             names = {item.attrib["name"] for item in profile.findall(".//cat:characteristic", NS)}
             self.assertTrue({"Level", "XP"}.issubset(names))
             self.assertTrue(any(rule.attrib.get("name") == "Provisional reference data — not authoritative" for rule in entry.findall(".//cat:rule", NS)))
+
+    def test_equipment_groups_are_collapsible(self):
+        groups = {group.attrib.get("name"): group for group in self.cat.findall(".//cat:selectionEntryGroup", NS)}
+        for name in ("Armor", "Pistols", "Ranged Weapons", "Melee Weapons", "Equipment", "Rare Items"):
+            self.assertEqual(groups[name].attrib.get("collapsible"), "true", name)
+
+    def test_every_operative_equipment_link_has_explicit_order_and_collapses(self):
+        expected = {
+            "Acolyte Leader": [("02 — Armor", 1), ("03 — Pistols", 2), ("04 — Ranged Weapons", 3), ("05 — Melee Weapons", 4), ("06 — Equipment", 5), ("07 — Rare Items", 6)],
+            "Canid": [("01 — Armor", 0), ("02 — Pistols", 1), ("03 — Ranged Weapons", 2), ("04 — Melee Weapons", 3), ("05 — Equipment", 4), ("06 — Rare Items", 5)],
+        }
+        for name, ordered in expected.items():
+            entry = self.cat.find(f".//cat:selectionEntry[@name='{name}']", NS)
+            links = entry.findall("./cat:entryLinks/cat:entryLink", NS)
+            relevant = [(link.attrib["name"], int(link.attrib["sortIndex"])) for link in links if "Armor" in link.attrib["name"] or "Pistols" in link.attrib["name"] or "Weapons" in link.attrib["name"] or "Equipment" in link.attrib["name"] or "Rare Items" in link.attrib["name"]]
+            self.assertEqual(relevant, ordered, name)
+            self.assertTrue(all(link.attrib.get("collapsible") == "true" for link in links if link.attrib["name"] != "01 — Background"), name)
 
     def test_provisional_equipment_groups_are_present_and_counted(self):
         groups = {group.attrib.get("name"): group for group in self.cat.findall(".//cat:selectionEntryGroup", NS)}
