@@ -63,7 +63,7 @@ class CatalogueStructureTests(unittest.TestCase):
             for item in operative.findall(".//gst:characteristic", NS)
         }
         self.assertTrue({
-            "Wargear Capacity", "Follower Capacity Cost", "Keywords"
+            "Wargear Capacity", "Follower Capacity Cost", "Keywords", "Level", "XP"
         }.issubset(names))
 
     def test_ordo_path_and_background_groups_are_single_choice(self):
@@ -87,6 +87,10 @@ class CatalogueStructureTests(unittest.TestCase):
         pool = next(group for group in groups if group.attrib.get("name") == "Draft Followers — provisional reference data")
         entries = pool.findall("./cat:selectionEntries/cat:selectionEntry", NS)
         self.assertEqual(len(entries), 8)
+        for entry in entries:
+            profile = entry.find(".//cat:profile", NS)
+            names = {item.attrib["name"] for item in profile.findall(".//cat:characteristic", NS)}
+            self.assertTrue({"Level", "XP"}.issubset(names))
         for entry in entries:
             self.assertTrue(any(rule.attrib.get("name") == "Provisional reference data — not authoritative" for rule in entry.findall(".//cat:rule", NS)))
 
