@@ -1,162 +1,105 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Acolyte Retinue Builder — Prototype</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acolyte Retinue Campaign Builder</title>
 <style>
-:root{color-scheme:dark;--bg:#111318;--panel:#1b1f27;--line:#343b49;--muted:#aab2c0;--text:#f2f4f8;--accent:#c6a66b;--warn:#e7bd72;--bad:#e58b83;--good:#91c7a2}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:28px max(20px,calc((100vw - 1100px)/2));background:#191d25;border-bottom:1px solid var(--line)}
-h1{margin:0;font-size:26px;letter-spacing:.02em}header p{margin:6px 0 0;color:var(--muted)}
-main{max-width:1100px;margin:24px auto;padding:0 20px 60px;display:grid;gap:18px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-h2{font-size:18px;margin:0 0 14px}h3{font-size:15px;margin:0 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-label{display:grid;gap:5px;color:var(--muted);font-size:13px}
-input,select,button{font:inherit;color:var(--text);background:#11151c;border:1px solid var(--line);border-radius:7px;padding:9px}
-button{cursor:pointer;background:#2b303b}button.primary{background:#655334;border-color:#94794c}button:disabled{opacity:.45;cursor:not-allowed}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
-.row:first-child{border-top:0}.muted{color:var(--muted)}.tag{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:2px 8px;color:var(--muted)}
-.warn{color:var(--warn)}.bad{color:var(--bad)}.good{color:var(--good)}
-.notice{padding:11px 13px;border:1px solid #6c5835;background:#2a2419;border-radius:8px;color:#ead6ad;font-size:13px;margin-bottom:12px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
-.stat{background:#131720;border:1px solid var(--line);border-radius:8px;padding:12px}.stat strong{display:block;font-size:21px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-small{color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#10141b;padding:12px;border-radius:8px;max-height:300px;overflow:auto}
-@media(max-width:600px){header{padding:22px 18px}main{padding:0 12px 40px}.row{align-items:flex-start}}
+:root{color-scheme:dark;--bg:#101319;--panel:#1a202a;--line:#364151;--muted:#aab5c4;--text:#f2f4f8;--accent:#c6a66b;--warn:#e7bd72;--bad:#e58b83;--good:#91c7a2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}header{padding:24px max(18px,calc((100vw - 1180px)/2));background:#191f29;border-bottom:1px solid var(--line)}h1{margin:0;font-size:26px}header p{margin:5px 0;color:var(--muted)}main{max-width:1180px;margin:22px auto;padding:0 18px 60px;display:grid;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:12px 0 8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:11px}label{display:grid;gap:4px;color:var(--muted);font-size:13px}input,select,textarea,button{font:inherit;color:var(--text);background:#111720;border:1px solid var(--line);border-radius:7px;padding:8px}textarea{min-height:64px}button{cursor:pointer;background:#2b3441}button.primary{background:#655334;border-color:#94794c}button.danger{border-color:#87514c}button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.notice{padding:10px 12px;border:1px solid #6c5835;background:#2a2419;border-radius:8px;color:#ead6ad;font-size:13px;margin-bottom:12px}.muted,small{color:var(--muted)}.tag{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:2px 7px;color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.row:first-child{border-top:0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}.stat{background:#121822;border:1px solid var(--line);border-radius:8px;padding:10px}.stat strong{display:block;font-size:20px}.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}.hidden{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;background:#111720;padding:10px;border-radius:8px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tabs button.active{border-color:var(--accent);background:#3b3326}.tab{display:none}.tab.active{display:block}.smallgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.entry{padding:10px 0;border-top:1px solid var(--line)}.entry:first-child{border-top:0}.entryhead{display:flex;align-items:center;justify-content:space-between;gap:8px}.inline{display:flex;gap:7px;align-items:center;flex-wrap:wrap}@media(max-width:600px){header{padding:20px 14px}main{padding:0 10px 40px}.row{align-items:flex-start}}
 </style></head>
-<body>
-<header><h1>Acolyte Retinue Builder</h1><p>Standalone creator prototype · Acolyte V3 custom rules · draft mode</p></header>
+<body><header><h1>Acolyte Retinue — Campaign Builder</h1><p>Standalone Acolyte V3 campaign companion · New Recruit catalogue companion · draft rules/data mode</p></header>
 <main>
-<section class="panel">
-<h2>1. Acolyte character</h2>
-<div class="grid">
-<label>Retinue name<input id="retinueName" value="New Acolyte Retinue"></label>
-<label>Acolyte name<input id="leaderName" value="Acolyte"></label>
+<section class="panel"><div class="notice">Prototype boundary: the New Recruit catalogue provides roster selection and profiles. This companion stores campaign state, XP, advancement, operative records and resource ledgers in a portable JSON save. Reference-site stats and WP/EP are clearly separated from actual Acolyte V3 values. Unknown source entries can be added manually.</div>
+<div class="tabs"><button class="active" data-tab="roster">Retinue</button><button data-tab="operatives">Operatives & gear</button><button data-tab="campaign">Campaign & level-ups</button><button data-tab="save">Save / load</button></div>
+<div id="tab-roster" class="tab active">
+<h2>Retinue & Acolyte</h2><div class="grid">
+<label>Retinue name<input id="retinueName"></label><label>Acolyte name<input id="leaderName"></label>
 <label>Ordo<select id="ordo"><option value="malleus">Ordo Malleus</option><option value="xenos">Ordo Xenos</option><option value="hereticus">Ordo Hereticus</option></select></label>
 <label>Path<select id="path"><option value="puritan">Puritan</option><option value="radical">Radical</option></select></label>
 <label>Background<select id="background"><option value="criminal">Criminal</option><option value="frateris_militia">Frateris Militia</option><option value="latent_psyker">Latent Psyker</option><option value="pariah">Pariah</option><option value="military">Military</option><option value="tech_adept">Tech-Adept</option></select></label>
-<label>Leader level<input id="level" type="number" min="0" max="20" value="0"></label>
-<label>Experience points<input id="xp" type="number" min="0" value="0"></label>
+<label>XP total<input id="xp" type="number" min="0"></label><label>Current level<input id="level" type="number" min="0" max="20"></label>
+<label>Shared EP allowance<input id="epAllowance" type="number" min="0" placeholder="Set from campaign rules"></label><label>Shared EP spent<input id="epSpent" type="number" min="0" placeholder="Calculated from assigned items"></label>
+</div><h3>Leader profile & advancement choices</h3><div class="stats" id="leaderStats"></div>
+<div class="grid" style="margin-top:12px"><label>BS advances<input id="bsAdv" type="number" min="0" max="3"></label><label>WS advances<input id="wsAdv" type="number" min="0" max="3"></label><label>Wound advances<input id="wAdv" type="number" min="0" max="2"></label><label>Movement advances<input id="moveAdv" type="number" min="0" max="1"></label><label>APL advances<input id="aplAdv" type="number" min="0" max="1"></label></div>
+<label style="margin-top:10px">Advancement notes / Battle Honours / ploys<textarea id="advNotes" placeholder="Record each earned choice and its effect here."></textarea></label>
+<div class="stats" style="margin-top:12px"><div class="stat"><small>Follower Capacity (shared)</small><strong id="fc"></strong></div><div class="stat"><small>Follower Capacity used</small><strong id="fcUsed"></strong></div><div class="stat"><small>Remaining</small><strong id="fcLeft"></strong></div><div class="stat"><small>Shared EP total</small><strong id="epTotal"></strong></div></div>
+<div id="rosterWarnings" class="muted" style="margin-top:10px"></div>
 </div>
-<div class="stats" style="margin-top:14px">
-<div class="stat"><small>Movement</small><strong>6"</strong></div><div class="stat"><small>APL</small><strong>2</strong></div><div class="stat"><small>BS / WS</small><strong>4+ / 4+</strong></div><div class="stat"><small>Save</small><strong>6+</strong></div><div class="stat"><small>Wounds</small><strong>8</strong></div>
-<div class="stat"><small>Follower Capacity</small><strong id="followerCap">3</strong></div><div class="stat"><small>Leader Wargear Capacity</small><strong id="leaderWc">4</strong></div>
+<div id="tab-operatives" class="tab">
+<h2>Persistent operatives</h2><div class="grid"><label>Recruit from draft catalogue<select id="followerChoice"></select></label><label>Operative name<input id="newFollowerName" placeholder="Name / callsign"></label><div class="inline" style="align-items:end"><button class="primary" id="addFollower">Recruit follower</button><button id="addCustomFollower">Add custom entry</button></div></div>
+<div class="notice">Common Followers are globally available only when explicitly classified Common by your rules. Ordo-specific options are checked against the confirmed access matrix. Unclassified reference records remain draft-only and must be confirmed before treating the roster as legal.</div>
+<div id="operativeList"></div>
+<h3>Retinue-wide equipment (EP)</h3><div class="grid"><label>Equipment name<input id="retinueGearName" placeholder="Equipment"></label><label>Actual EP cost<input id="retinueGearCost" type="number" min="0" placeholder="Unknown / enter later"></label><button id="addRetinueGear" style="align-self:end">Add shared equipment</button></div><div id="retinueGearList"></div>
 </div>
-<small>Starting profile and capacity values are from your Acolyte rules transcription. Level-up benefits are displayed as capacity increases only in this prototype; XP/level progression validation is not yet wired.</small>
+<div id="tab-campaign" class="tab">
+<h2>Campaign log</h2><div class="grid"><label>Game / mission<input id="gameName" placeholder="Game 1"></label><label>Date<input id="gameDate" type="date"></label><label>XP earned<input id="gameXp" type="number" min="0" value="0"></label><label>Outcome<select id="gameOutcome"><option>Win</option><option>Loss</option><option>Draw</option><option>Other</option></select></label><button id="recordGame" class="primary" style="align-self:end">Record game & award XP</button></div>
+<h3>Level thresholds</h3><div class="muted">0: 0 XP · 1: 25 · 2: 50 · 3: 100 · 4: 150 · 5: 200 · 6: 275 · 7: 350 · 8: 425 · 9: 500 · 10: 600 · 11: 700 · 12: 800 · 13: 900 · 14: 1000 · 15: 1150 · 16: 1300 · 17: 1450 · 18: 1600 · 19: 1800 · 20: 2000 XP.</div>
+<div id="milestones"></div><h3>Game history</h3><div id="gameHistory"></div>
+</div>
+<div id="tab-save" class="tab">
+<h2>Save, load and transfer</h2><p class="muted">Your browser autosaves this working draft locally. Export JSON regularly as a backup or to move between devices.</p><div class="actions"><button class="primary" id="downloadSave">Download campaign save (.json)</button><button id="copySave">Copy save JSON</button><button id="newSave">New Retinue</button><label class="inline">Load JSON save <input id="loadFile" type="file" accept=".json,application/json"></label></div>
+<h3>New Recruit integration</h3><p>Use the standalone <b>Acolyte.gst</b> game system and <b>Acolyte Retinue.cat</b> catalogue in New Recruit's data/catalogue manager. This companion's JSON is the campaign record; it is not a New Recruit roster file. The catalogue handles the New Recruit selection workflow while this page tracks campaign-only fields the catalogue format does not validate.</p>
+<pre id="savePreview"></pre>
+</div>
 </section>
-<section class="panel">
-<h2>2. Recruit Followers</h2>
-<div class="notice">Imported profiles are temporary killteam.ru placeholders. They are not confirmed Acolyte V3 stats. Unclassified entries are shown for draft planning only and do not receive automatic all-Ordo access.</div>
-<div class="grid">
-<label>Follower<select id="followerSelect"></select></label>
-<label>Operative name<input id="followerName" placeholder="Optional custom name"></label>
-<div style="display:flex;align-items:end"><button class="primary" id="addFollower">Add Follower</button></div>
-</div>
-<div id="followers"></div>
-</section>
-<section class="panel">
-<h2>3. Wargear and equipment</h2>
-<div class="notice">Wargear Points (WP) and Equipment Points (EP) shown here are reference-site placeholders. WP is counted per operative; EP is counted across the Retinue. They are intentionally not treated as your final costs or limits.</div>
-<div class="grid">
-<label>Assign to operative<select id="gearOperative"></select></label>
-<label>Wargear<select id="wargearSelect"></select></label>
-<div style="display:flex;align-items:end"><button id="addWargear">Add Wargear</button></div>
-<label>Retinue equipment<select id="equipmentSelect"></select></label>
-<div style="display:flex;align-items:end"><button id="addEquipment">Add Equipment</button></div>
-</div>
-<div id="gearList"></div>
-</section>
-<section class="panel">
-<h2>4. Roster summary</h2>
-<div class="stats">
-<div class="stat"><small>Persistent Followers</small><strong id="followerCount">0</strong></div>
-<div class="stat"><small>Reference WP total</small><strong id="wpTotal">0</strong></div>
-<div class="stat"><small>Reference EP total</small><strong id="epTotal">0</strong></div>
-<div class="stat"><small>Validation</small><strong class="warn" id="validity">Draft only</strong></div>
-</div>
-<div id="validationNotes" class="muted" style="margin-top:12px"></div>
-<div class="actions"><button class="primary" id="exportJson">Export roster JSON</button><button id="reset">Reset draft</button></div>
-</section>
-<section class="panel"><h2>5. Export preview</h2><pre id="preview">Create a roster to see its export.</pre></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let catalogue, followers=[], wargear=[], equipment=[];
-const fmt=x=>x==null?"—":x;
-function option(label,value){return '<option value="'+String(value).replaceAll('"','&quot;')+'">'+label+'</option>'}
-async function init(){
- try{
- const res=await fetch('../reference/killteam_ru_acolyte_import.json'); if(!res.ok)throw Error('HTTP '+res.status);
- catalogue=await res.json();
- populate(); render();
- }catch(e){$('validationNotes').textContent='Could not load provisional reference data: '+e.message+'. Open this app through a web server so the relative catalogue JSON can load.';$('validity').textContent='Data unavailable';}
+const XP=[0,25,50,100,150,200,275,350,425,500,600,700,800,900,1000,1150,1300,1450,1600,1800,2000];
+let catalogue=null;
+let state=fresh();
+function fresh(){return {schema_version:"2.0.0",name:"New Acolyte Retinue",leader:{name:"Acolyte",ordo:"malleus",path:"puritan",background:"criminal",xp:0,level:0,bsAdv:0,wsAdv:0,wAdv:0,moveAdv:0,aplAdv:0,advNotes:""},followers:[],retinueEquipment:[],games:[],created:new Date().toISOString(),updated:new Date().toISOString()};}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function num(v){return Math.max(0,Number(v)||0);}
+function levelFromXp(x){let l=0;XP.forEach((v,i)=>{if(x>=v)l=i});return l;}
+function cap(){return 3+[4,8,12,16,20].filter(x=>state.leader.level>=x).length;}
+function leaderWc(){return 4+[4,8,12,16,20].filter(x=>state.leader.level>=x).length;}
+function leaderProfile(){return {move:6+state.leader.moveAdv,apl:2+state.leader.aplAdv,bs:Math.max(2,4-state.leader.bsAdv),ws:Math.max(2,4-state.leader.wsAdv),save:6,wounds:8+state.leader.wAdv};}
+function refRecords(){return catalogue?.follower_reference_records||[];}
+function access(f){if(f.access_scope==="common")return {ok:true,label:"Common"};if(f.access_scope==="ordo_specific"){const ok=(f.allowed_ordo_paths||[]).some(a=>a.ordo===state.leader.ordo&&a.path===state.leader.path);return {ok,label:ok?"Ordo-specific · permitted":"Ordo-specific · unavailable"};}return {ok:null,label:"Unclassified · draft only"};}
+function gearWcCost(g){return g.wcCost===""||g.wcCost==null?null:Number(g.wcCost);}
+function opWcUsed(op){return (op.wargear||[]).reduce((s,g)=>s+(gearWcCost(g)??0),0);}
+function epUsed(){return state.retinueEquipment.reduce((s,g)=>s+(g.epCost===""||g.epCost==null?0:Number(g.epCost)),0);}
+function followerUsed(){return state.followers.reduce((s,f)=>s+num(f.fcCost),0);}
+function bind(){const l=state.leader; $("retinueName").value=state.name;$("leaderName").value=l.name;$("ordo").value=l.ordo;$("path").value=l.path;$("background").value=l.background;$("xp").value=l.xp;$("level").value=l.level;
+["bsAdv","wsAdv","wAdv","moveAdv","aplAdv","advNotes"].forEach(k=>$(k).value=l[k]??"");
+$("epAllowance").value=state.epAllowance??"";$("epSpent").value=epUsed();
 }
-function populate(){
- refreshFollowerOptions();
- const idx=catalogue.equipment_reference_index;
- wargear=idx.basic_wargear;
- equipment=[...idx.basic_equipment,...idx.rare_equipment];
- $('wargearSelect').innerHTML=wargear.map((x,i)=>option(x.name+' · '+x.wp+' WP',i)).join('');
- $('equipmentSelect').innerHTML=equipment.map((x,i)=>option(x.name+' · '+fmt(x.ep)+' EP',i)).join('');
- refreshOperatives();
+function persist(){state.updated=new Date().toISOString();try{localStorage.setItem("acolyteRetinueCampaign",JSON.stringify(state));}catch(e){}render();}
+function renderLeader(){const p=leaderProfile();$("leaderStats").innerHTML=[["M",p.move+'"'],["APL",p.apl],["BS",p.bs+"+"],["WS",p.ws+"+"],["SV","6+"],["W",p.wounds],["Level",state.leader.level],["XP",state.leader.xp],["Follower Capacity",cap()],["Wargear Capacity",leaderWc()]].map(([k,v])=>'<div class="stat"><small>'+k+'</small><strong>'+v+'</strong></div>').join("");
+$("fc").textContent=cap();$("fcUsed").textContent=followerUsed();$("fcLeft").textContent=cap()-followerUsed();$("epTotal").textContent=epUsed();
+const warnings=[];if(followerUsed()>cap())warnings.push("Follower Capacity exceeded.");if(state.leader.level!==levelFromXp(state.leader.xp))warnings.push("Level does not match XP threshold; use Recalculate level.");if(state.followers.some(f=>f.accessScope==="unknown"))warnings.push("One or more Followers have unresolved access classification.");if(state.followers.some(f=>f.sourceStatus==="provisional_reference"))warnings.push("Some Follower profiles are provisional reference data.");if(state.epAllowance!==undefined&&state.epAllowance!==""&&epUsed()>Number(state.epAllowance))warnings.push("Shared EP allowance exceeded.");$("rosterWarnings").innerHTML=warnings.length?'<span class="warn">'+warnings.map(esc).join(" ")+'</span>':'<span class="good">No capacity conflict detected from entered values. This is not a complete rules legality check.</span>';
 }
-function refreshFollowerOptions(){
- const current=$('followerSelect').value;
- const available=catalogue.follower_reference_records.filter(f=>access(f).ok!==false);
- $('followerSelect').innerHTML=available.map(f=>option(f.name+' · '+access(f).label,f.id)).join('');
- if(available.some(f=>f.id===current))$('followerSelect').value=current;
+function renderFollowerChoices(){const sel=$("followerChoice");const records=refRecords().filter(f=>access(f).ok!==false);sel.innerHTML=records.map(f=>'<option value="'+esc(f.id)+'">'+esc(f.name)+' — '+esc(access(f).label)+'</option>').join("")+'<option value="__custom">Custom / source entry later</option>';}
+function renderOperatives(){const leaderGear=state.leader.wargear||[];let html='<div class="entry"><div class="entryhead"><b>'+esc(state.leader.name)+' <span class="tag">Acolyte Leader</span></b><span>Wargear Capacity '+leaderWc()+'</span></div>'+gearEditor("leader",leaderGear)+'</div>';
+state.followers.forEach((f,i)=>{const wc=f.wc===""||f.wc==null?"Not set":f.wc;const used=opWcUsed(f);html+='<div class="entry"><div class="entryhead"><b>'+esc(f.name)+' <span class="tag">'+esc(f.sourceStatus||"custom")+'</span></b><button class="danger" data-remove-op="'+i+'">Remove</button></div><div class="smallgrid"><label>Name<input data-f="'+i+'" data-key="name" value="'+esc(f.name)+'"></label><label>Follower Capacity cost<input type="number" min="0" data-f="'+i+'" data-key="fcCost" value="'+esc(f.fcCost??"")+'" placeholder="Set later"></label><label>Wargear Capacity<input type="number" min="0" data-f="'+i+'" data-key="wc" value="'+esc(f.wc??"")+'" placeholder="Set later"></label><label>Keywords<input data-f="'+i+'" data-key="keywords" value="'+esc(f.keywords||"")+'" placeholder="Comma separated"></label></div><p class="muted">Access: '+esc(f.accessLabel||"Unclassified")+' · Wargear Capacity used: '+used+' / '+esc(wc)+' · Reference Equipment Capacity: '+esc(f.referenceCapacity??"—")+' (not authoritative)</p>'+gearEditor("follower:"+i,f.wargear||[])+'</div>';});
+$("operativeList").innerHTML=html;
+$("operativeList").querySelectorAll("[data-remove-op]").forEach(b=>b.onclick=()=>{state.followers.splice(Number(b.dataset.removeOp),1);persist();});
+$("operativeList").querySelectorAll("[data-f]").forEach(el=>el.onchange=()=>{const f=state.followers[Number(el.dataset.f)];f[el.dataset.key]=["fcCost","wc"].includes(el.dataset.key)?(el.value===""?"":num(el.value)):el.value;persist();});
+$("retinueGearList").innerHTML=state.retinueEquipment.map((g,i)=>'<div class="row"><span>'+esc(g.name)+' <small>EP '+esc(g.epCost===""?"?":g.epCost)+'</small></span><button data-remove-ret="'+i+'">Remove</button></div>').join("")||'<p class="muted">No shared equipment added.</p>';
+$("retinueGearList").querySelectorAll("[data-remove-ret]").forEach(b=>b.onclick=()=>{state.retinueEquipment.splice(Number(b.dataset.removeRet),1);persist();});
 }
-function leaderCapacity(){const l=Math.max(0,Math.min(20,Number($('level').value)||0));return 3+[4,8,12,16,20].filter(x=>l>=x).length}
-function leaderWargearCapacity(){const l=Math.max(0,Math.min(20,Number($('level').value)||0));return 4+[4,8,12,16,20].filter(x=>l>=x).length}
-function refreshOperatives(){
- const opts=[option('Acolyte — '+$('leaderName').value,'leader'),...followers.map((f,i)=>option(f.name+' ('+(i+1)+')','f'+i))];
- $('gearOperative').innerHTML=opts.join('');
+function gearEditor(owner,list){return '<div class="smallgrid">'+list.map((g,i)=>'<div class="stat"><b>'+esc(g.name)+'</b><small>Ref WP '+esc(g.refWp??"—")+' · Ref EP '+esc(g.refEp??"—")+'</small><label>Actual Wargear Capacity cost<input type="number" min="0" data-gear-owner="'+owner+'" data-gear-i="'+i+'" data-gear-key="wcCost" value="'+esc(g.wcCost??"")+'" placeholder="Set from rules"></label><button data-remove-gear="'+owner+'" data-gear-i="'+i+'">Remove</button></div>').join("")+'</div><div class="inline" style="margin-top:8px"><input data-new-gear="'+owner+'" placeholder="Custom wargear name"><input data-new-wc="'+owner+'" type="number" min="0" placeholder="Actual WC cost"><button data-add-gear="'+owner+'">Add wargear</button></div>';}
+function addGearTo(owner,name,wcCost,refWp=null){const g={name,wcCost:wcCost===""?"":num(wcCost),refWp,refEp:null};if(owner==="leader"){state.leader.wargear=state.leader.wargear||[];state.leader.wargear.push(g);}else state.followers[Number(owner.split(":")[1])].wargear.push(g);persist();}
+function renderCampaign(){const milestones=[];for(let i=1;i<=state.leader.level;i++){const xp=XP[i];let title="";if([4,8,12,16,20].includes(i))title=" +1 Follower Capacity and +1 Wargear Capacity";if([2,10,18].includes(i))title=" +1 BS or WS (choice)";if([6,14].includes(i))title=" +1 Wound";if(i===10)title+="; +1 Movement";if(i===20)title+="; +1 APL";if([1,5,9,13].includes(i))title=" +1 Tactical/Strategic ploy choice";if(i===17)title=" +1 Strategic or Tactical ploy choice";if([3,7,11,15,19].includes(i))title=" Battle Honour choice/roll";milestones.push('<div class="row"><span><b>Level '+i+'</b> · '+xp+' XP — '+title+'</span><span class="tag">Reached</span></div>');}
+$("milestones").innerHTML=milestones.join("")||'<p class="muted">No level-ups earned yet.</p>';
+$("gameHistory").innerHTML=state.games.slice().reverse().map(g=>'<div class="row"><span><b>'+esc(g.name)+'</b> · '+esc(g.date||"No date")+' · '+esc(g.outcome)+' · +'+g.xp+' XP</span><span class="tag">Total '+g.totalXp+' XP</span></div>').join("")||'<p class="muted">No games recorded.</p>';
 }
-function addFollower(){
- const f=catalogue.follower_reference_records.find(x=>x.id===$('followerSelect').value);if(!f)return;
- const eligibility=access(f);if(eligibility.ok===false)return;
- followers.push({follower_id:f.id,name:$('followerName').value.trim()||f.name,reference:f,gear:[]});
- $('followerName').value='';refreshOperatives();render();
+function buildSave(){return {...state,leader:{...state.leader,profile:leaderProfile(),followerCapacity:cap(),wargearCapacity:leaderWc()},resourceLedger:{followerCapacity:{available:cap(),used:followerUsed()},retinueEP:{spent:epUsed(),allowance:state.epAllowance??null},wargearCapacity:state.followers.map(f=>({operative:f.name,available:f.wc??null,used:opWcUsed(f)}))},validation:{status:"draft_not_rules_validated",notes:"Prototype campaign save. Provisional catalogue entries and unknown rule fields require source confirmation."}};}
+function render(){bind();renderLeader();renderFollowerChoices();renderOperatives();renderCampaign();$("savePreview").textContent=JSON.stringify(buildSave(),null,2);}
+function wireInputs(){const pairs={retinueName:v=>state.name=v,leaderName:v=>state.leader.name=v,ordo:v=>state.leader.ordo=v,path:v=>state.leader.path=v,background:v=>state.leader.background=v,xp:v=>state.leader.xp=num(v),level:v=>state.leader.level=Math.min(20,num(v)),epAllowance:v=>state.epAllowance=v===""?"":num(v),bsAdv:v=>state.leader.bsAdv=Math.min(3,num(v)),wsAdv:v=>state.leader.wsAdv=Math.min(3,num(v)),wAdv:v=>state.leader.wAdv=Math.min(2,num(v)),moveAdv:v=>state.leader.moveAdv=Math.min(1,num(v)),aplAdv:v=>state.leader.aplAdv=Math.min(1,num(v)),advNotes:v=>state.leader.advNotes=v};Object.entries(pairs).forEach(([id,fn])=>$(id).onchange=e=>{fn(e.target.value);persist();});$("epSpent").disabled=true;}
+function events(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.id==="tab-"+b.dataset.tab));});
+$("addFollower").onclick=()=>{const id=$("followerChoice").value;let r=refRecords().find(x=>x.id===id);if(!r||access(r).ok===false)return;state.followers.push({id:r.id,name:$("newFollowerName").value.trim()||r.name,fcCost:"",wc:"",keywords:"",wargear:[],accessScope:r.access_scope||"unknown",accessLabel:access(r).label,referenceCapacity:r.reference_equipment_capacity??null,sourceStatus:"provisional_reference",profile:r.profile});$("newFollowerName").value="";persist();};
+$("addCustomFollower").onclick=()=>{state.followers.push({id:"custom-"+Date.now(),name:$("newFollowerName").value.trim()||"New Follower",fcCost:"",wc:"",keywords:"",wargear:[],accessScope:"unknown",accessLabel:"Unclassified · draft only",sourceStatus:"custom_pending_source",profile:{}});$("newFollowerName").value="";persist();};
+$("addRetinueGear").onclick=()=>{const name=$("retinueGearName").value.trim();if(!name)return;state.retinueEquipment.push({name,epCost:$("retinueGearCost").value===""?"":num($("retinueGearCost").value),sourceStatus:"manual_entry"});$("retinueGearName").value="";$("retinueGearCost").value="";persist();};
+$("recordGame").onclick=()=>{const xp=num($("gameXp").value);state.leader.xp=num(state.leader.xp)+xp;state.games.push({name:$("gameName").value.trim()||"Game "+(state.games.length+1),date:$("gameDate").value,outcome:$("gameOutcome").value,xp,totalXp:state.leader.xp});state.leader.level=levelFromXp(state.leader.xp);$("gameXp").value=0;persist();};
+$("milestones").addEventListener("click",()=>{});
+$("downloadSave").onclick=()=>download(JSON.stringify(buildSave(),null,2),"acolyte-retinue-campaign.json","application/json");
+$("copySave").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(buildSave(),null,2));alert("Campaign JSON copied.");}catch(e){alert("Clipboard unavailable; use Download campaign save.");}};
+$("newSave").onclick=()=>{if(confirm("Start a new Retinue? Download your current save first if you need it.")){state=fresh();persist();}};
+$("loadFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x.leader||!Array.isArray(x.followers))throw Error("Not an Acolyte campaign save");state={...fresh(),...x,leader:{...fresh().leader,...x.leader},followers:x.followers||[],games:x.games||[],retinueEquipment:x.retinueEquipment||[]};persist();}catch(err){alert("Could not load save: "+err.message);}e.target.value="";};
+$("operativeList").addEventListener("click",e=>{const b=e.target.closest("[data-add-gear],[data-remove-gear]");if(!b)return;const owner=b.dataset.addGear||b.dataset.removeGear;if(b.dataset.addGear!==undefined){const name=$("operativeList").querySelector('[data-new-gear="'+owner+'"]').value.trim();const cost=$("operativeList").querySelector('[data-new-wc="'+owner+'"]').value;if(name)addGearTo(owner,name,cost);}else{const i=Number(b.dataset.gearI);if(owner==="leader")state.leader.wargear.splice(i,1);else state.followers[Number(owner.split(":")[1])].wargear.splice(i,1);persist();}});
+$("operativeList").addEventListener("change",e=>{if(e.target.dataset.gearOwner!==undefined){const owner=e.target.dataset.gearOwner,i=Number(e.target.dataset.gearI),g=owner==="leader"?state.leader.wargear[i]:state.followers[Number(owner.split(":")[1])].wargear[i];g[e.target.dataset.gearKey]=e.target.value===""?"":num(e.target.value);persist();}});
 }
-function access(f){
- if(f.access_scope==='common')return {ok:true,label:'Common'};
- if(f.access_scope==='ordo_specific'){
- const ok=(f.allowed_ordo_paths||[]).some(a=>a.ordo===$('ordo').value&&a.path===$('path').value);
- return {ok,label:ok?'Ordo-specific · permitted':'Ordo-specific · unavailable'};
- }
- return {ok:null,label:'Unclassified · draft only'};
-}
-function addGear(){
- const v=$('gearOperative').value, item=wargear[Number($('wargearSelect').value)];
- if(!item)return;
- if(v==='leader')wargearLeader.push({...item});
- else {const f=followers[Number(v.slice(1))];if(f)f.gear.push({...item});}
- render();
-}
-let wargearLeader=[];
-function addEquipment(){const item=equipment[Number($('equipmentSelect').value)];if(item){equipment.push;retinueEquipment.push({...item});render();}}
-let retinueEquipment=[];
-function removeFollower(i){followers.splice(i,1);refreshOperatives();render()}
-function render(){
- $('followerCap').textContent=leaderCapacity();$('leaderWc').textContent=leaderWargearCapacity();
- $('followers').innerHTML=followers.length?followers.map((f,i)=>{const a=access(f.reference);return '<div class="row"><div><strong>'+f.name+'</strong> <span class="tag">'+a.label+'</span><div class="muted"><small>Ref profile: M '+fmt(f.reference.profile?.move)+' · APL '+fmt(f.reference.profile?.apl)+' · Hit '+fmt(f.reference.profile?.hit)+' · SV '+fmt(f.reference.profile?.save)+' · W '+fmt(f.reference.profile?.wounds)+' · Ref capacity '+fmt(f.reference.reference_equipment_capacity)+'</small></div></div><button data-remove="'+i+'">Remove</button></div>'}).join(''):'<p class="muted">No Followers recruited yet.</p>';
- $('followers').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>removeFollower(Number(b.dataset.remove)));
- $('gearList').innerHTML='<h3>Wargear per operative</h3>'+['Acolyte',...followers.map(f=>f.name)].map((name,i)=>{const list=i===0?wargearLeader:followers[i-1].gear;return '<div class="row"><div><strong>'+name+'</strong><div class="muted"><small>'+list.map(x=>x.name+' ('+x.wp+' WP)').join(', ')+'</small></div></div><strong>'+list.reduce((s,x)=>s+(Number(x.wp)||0),0)+' WP</strong></div>'}).join('')+'<h3 style="margin-top:14px">Retinue-wide equipment</h3>'+retinueEquipment.map(x=>'<div class="row"><span>'+x.name+'</span><strong>'+fmt(x.ep)+' EP</strong></div>').join('');
- $('followerCount').textContent=followers.length;
- $('wpTotal').textContent=wargearLeader.concat(...followers.map(f=>f.gear)).reduce((s,x)=>s+(Number(x.wp)||0),0);
- $('epTotal').textContent=retinueEquipment.reduce((s,x)=>s+(Number(x.ep)||0),0);
- const unresolved=followers.filter(f=>f.reference.access_scope==null).length;
- const restricted=followers.filter(f=>access(f.reference).ok===false).length;
- $('validity').textContent='Draft only';
- $('validationNotes').innerHTML='Rules-valid export is disabled in this prototype. '+unresolved+' Follower(s) have unresolved access classification; '+restricted+' restricted selection(s) currently conflict with Ordo/path. Reference costs and profile values are not authoritative. No capacity or EP allowance validation is claimed.';
- $('preview').textContent=JSON.stringify(buildRoster(),null,2);
-}
-function buildRoster(){return {schema_version:'1.0.0',status:'draft_provisional_reference_data',name:$('retinueName').value,leader:{name:$('leaderName').value,level:Number($('level').value)||0,xp:Number($('xp').value)||0,ordo:$('ordo').value,path:$('path').value,background:$('background').value,profile:{movement:'6"',apl:2,bs:'4+',ws:'4+',save:'6+',wounds:8},follower_capacity:leaderCapacity(),wargear_capacity:leaderWargearCapacity(),wargear:wargearLeader},followers:followers.map(f=>({follower_id:f.follower_id,name:f.name,access_scope:f.reference.access_scope,allowed_ordo_paths:f.reference.allowed_ordo_paths||null,profile:f.reference.profile,reference_capacity:f.reference.reference_equipment_capacity,wargear:f.gear,source_status:'provisional_reference'})),retinue_equipment:retinueEquipment,totals:{reference_wp:wargearLeader.concat(...followers.map(f=>f.gear)).reduce((s,x)=>s+(Number(x.wp)||0),0),reference_ep:retinueEquipment.reduce((s,x)=>s+(Number(x.ep)||0),0)},validation:{rules_valid:false,reason:'Reference-only data; source reconciliation and complete validation are pending.'}}}
-$('addFollower').onclick=addFollower;$('addWargear').onclick=addGear;$('addEquipment').onclick=addEquipment;
-['ordo','path'].forEach(id=>$(id).addEventListener('change',()=>{refreshFollowerOptions();render()}));
-['background','leaderName','level','xp','retinueName'].forEach(id=>$(id).addEventListener('change',()=>{refreshOperatives();render()}));
-$('exportJson').onclick=()=>{const blob=new Blob([JSON.stringify(buildRoster(),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='acolyte-retinue-draft.json';a.click();URL.revokeObjectURL(url)};
-$('reset').onclick=()=>{followers=[];wargearLeader=[];retinueEquipment=[];refreshOperatives();render()};
+function download(content,name,type){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),500);}
+async function init(){try{const saved=localStorage.getItem("acolyteRetinueCampaign");if(saved){const x=JSON.parse(saved);if(x.leader&&Array.isArray(x.followers))state={...fresh(),...x,leader:{...fresh().leader,...x.leader},followers:x.followers||[],games:x.games||[],retinueEquipment:x.retinueEquipment||[]};}const r=await fetch("../reference/killteam_ru_acolyte_import.json");if(r.ok)catalogue=await r.json();}catch(e){console.warn(e);}wireInputs();events();render();persist();}
 init();
 </script></body></html>
