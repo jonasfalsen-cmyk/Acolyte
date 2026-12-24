@@ -1,0 +1,304 @@
+{
+  "schema_version": "0.1.0",
+  "project": {
+    "name": "Acolyte V3",
+    "stage": 1,
+    "purpose": "KT21-based Acolyte Retinue leader creation and progression source data",
+    "note": "Not a directly importable New Recruit catalogue."
+  },
+  "leader": {
+    "name": "Acolyte",
+    "starting_level": 0,
+    "starting_xp": 0,
+    "profile": {
+      "movement": "6in",
+      "apl": 2,
+      "bs": "4+",
+      "ws": "4+",
+      "save": "6+",
+      "wounds": 8
+    },
+    "starting_follower_capacity": 3,
+    "starting_wargear_capacity": 4,
+    "deployment_value": 2
+  },
+  "ordos": [
+    {
+      "id": "malleus",
+      "name": "Ordo Malleus",
+      "epithet": "The Daemon Hunters",
+      "puritan_motto": "Zeal is my sword",
+      "radical_motto": "Bind Chaos against Chaos",
+      "puritan": {
+        "allied_auxiliary": "Grey Knight",
+        "unique_follower": "Sister of Silence",
+        "unique_equipment": [
+          {
+            "name": "Sanctified Weapon",
+            "ep": 3
+          },
+          {
+            "name": "Hexagrammic Wards",
+            "ep": 2
+          }
+        ]
+      },
+      "radical": {
+        "allied_auxiliary": "Daemonhost",
+        "excludes_auxiliary": "Grey Knight",
+        "unique_follower": "Apostate",
+        "excludes_follower": "Sister of Silence",
+        "inherits_puritan_access_except_exclusions": true,
+        "unique_equipment": [
+          {
+            "name": "Daemonhost's Chain",
+            "ep": 2
+          },
+          {
+            "name": "Daemonblade",
+            "ep": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "xenos",
+      "name": "Ordo Xenos",
+      "epithet": "The Alien Hunters",
+      "puritan_motto": "Hate is my spear",
+      "radical_motto": "Know your enemy",
+      "puritan": {
+        "allied_auxiliary": "Deathwatch Veteran",
+        "unique_follower": "Xenos Off-Worlder",
+        "unique_equipment": [
+          {
+            "name": "Xenos Auspex",
+            "ep": 2
+          },
+          {
+            "name": "Special Issue Ammo",
+            "ep": 2
+          }
+        ]
+      },
+      "radical": {
+        "excludes_auxiliary": "Deathwatch Veteran",
+        "unique_followers": [
+          "Xenos Off-Worlder",
+          "Gyrinx"
+        ],
+        "inherits_puritan_access_except_exclusions": true,
+        "unique_equipment": [
+          {
+            "name": "Trophy of the Hunt",
+            "ep": 2
+          },
+          {
+            "name": "Adaptive Stims",
+            "ep": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "hereticus",
+      "name": "Ordo Hereticus",
+      "epithet": "The Witch Hunters",
+      "puritan_motto": "Faith is my shield",
+      "radical_motto": "The road to power demands sacrifice",
+      "puritan": {
+        "allied_auxiliary": "Sisters of Battle",
+        "unique_follower": "Null",
+        "unique_equipment": [
+          {
+            "name": "Blessed Icon",
+            "ep": 2
+          },
+          {
+            "name": "Sanctified Ammo",
+            "ep": 2
+          }
+        ]
+      },
+      "radical": {
+        "excludes_auxiliary": "Sisters of Battle",
+        "unique_followers": [
+          "Null",
+          "Unsanctioned Psyker"
+        ],
+        "inherits_puritan_access_except_exclusions": true,
+        "unique_equipment": [
+          {
+            "name": "Liber Malefic",
+            "ep": 3
+          },
+          {
+            "name": "Blood Sigil",
+            "ep": 2
+          }
+        ]
+      }
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "criminal",
+      "specialism": "SCOUT",
+      "ability": "Slippery: Fall Back costs one fewer AP (minimum 1)."
+    },
+    {
+      "id": "frateris_militia",
+      "specialism": "COMBAT",
+      "ability": "Zealous: when this operative would lose a wound, roll D6; on 6+ that wound is not lost."
+    },
+    {
+      "id": "latent_psyker",
+      "specialism": "PSYKER",
+      "ability": "Prescient: once per scenario, draw a second card from any scenario deck and shuffle the original back; determine location/target before deciding, but do not resolve impact."
+    },
+    {
+      "id": "pariah",
+      "specialism": "Any except PSYKER",
+      "abilities": [
+        "Creeping Dread: other operatives without MACHINE within 3in worsen BS and WS as if injured.",
+        "Psychic Abomination: operatives within 6in cannot perform psychic actions; this operative cannot be targeted or affected by psychic actions.",
+        "Untouchable: Followers without MACHINE require +1 Follower Capacity to join."
+      ]
+    },
+    {
+      "id": "military",
+      "specialism": "MARKSMAN",
+      "ability": "Commanding: when activated, select another ready friendly ACOLYTE RETINUE operative within 6in and Visible; activate it after this operative's activation ends."
+    },
+    {
+      "id": "tech_adept",
+      "specialism": "STAUNCH",
+      "abilities": [
+        "Admech Training: once per turning point, perform a Mission Action for one fewer AP (minimum 0).",
+        "Improved Cogitator: may field two Servo-Skulls; the second costs one less EP."
+      ]
+    }
+  ],
+  "progression": [
+    [
+      0,
+      0,
+      "+3 Follower Capacity"
+    ],
+    [
+      1,
+      25,
+      "+1 Tactical Ploy of choice"
+    ],
+    [
+      2,
+      50,
+      "+1 BS or WS"
+    ],
+    [
+      3,
+      100,
+      "+1 random Battle Honour (Primary Specialism)"
+    ],
+    [
+      4,
+      150,
+      "+1 Follower Capacity; +1 Wargear Capacity"
+    ],
+    [
+      5,
+      200,
+      "+1 Strategic Ploy of choice"
+    ],
+    [
+      6,
+      275,
+      "+1 W"
+    ],
+    [
+      7,
+      350,
+      "+1 random Battle Honour (random Specialism)"
+    ],
+    [
+      8,
+      425,
+      "+1 Follower Capacity; +1 Wargear Capacity"
+    ],
+    [
+      9,
+      500,
+      "+1 Tactical Ploy of choice"
+    ],
+    [
+      10,
+      600,
+      "+1 M; +1 BS or WS"
+    ],
+    [
+      11,
+      700,
+      "+1 random Battle Honour (Specialism of choice)"
+    ],
+    [
+      12,
+      800,
+      "+1 Follower Capacity; +1 Wargear Capacity"
+    ],
+    [
+      13,
+      900,
+      "+1 Strategic Ploy of choice"
+    ],
+    [
+      14,
+      1000,
+      "+1 W"
+    ],
+    [
+      15,
+      1150,
+      "+1 Battle Honour of choice (Primary Specialism)"
+    ],
+    [
+      16,
+      1300,
+      "+1 Follower Capacity; +1 Wargear Capacity"
+    ],
+    [
+      17,
+      1450,
+      "+1 Strategic or Tactical Ploy of choice"
+    ],
+    [
+      18,
+      1600,
+      "+1 BS or WS"
+    ],
+    [
+      19,
+      1800,
+      "+1 Battle Honour of choice (any Specialism)"
+    ],
+    [
+      20,
+      2000,
+      "+1 APL; +1 Follower Capacity; +1 Wargear Capacity"
+    ]
+  ],
+  "capacity_increases_at_levels": [
+    4,
+    8,
+    12,
+    16,
+    20
+  ],
+  "rules": {
+    "exactly_one_leader": true,
+    "exactly_one_ordo": true,
+    "exactly_one_background": true,
+    "ordo_change": "Remove former Ordo benefits, equipment, followers and those followers' gained experience.",
+    "wp_ep_distinct": true,
+    "auxiliaries": "Do not gain experience and are scenario-level assets."
+  }
+}
