@@ -162,21 +162,27 @@ class CatalogueStructureTests(unittest.TestCase):
             "a6c0a1e0-0001-4a01-8000-000000001499",
         })
 
-    def test_force_entry_presents_creation_choices_and_roster_units_at_retinue_level(self):
-        force = self.cat.find("./cat:forceEntries/cat:forceEntry", NS)
-        links = force.findall("./cat:entryLinks/cat:entryLink", NS)
-        self.assertEqual(len(links), 3)
-        self.assertEqual(
-            [link.attrib["name"].split(" — ")[0] for link in links],
-            ["01", "02", "03"],
-        )
-        self.assertEqual(links[0].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000401")
-        self.assertEqual(links[1].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000110")
-        self.assertEqual(links[2].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000690")
-        self.assertEqual(links[0].attrib["type"], "selectionEntryGroup")
-        self.assertEqual(links[1].attrib["type"], "selectionEntry")
-        self.assertEqual(links[2].attrib["type"], "selectionEntryGroup")
+    def test_root_entry_links_expose_ordo_leader_and_followers(self):
+        links = self.cat.findall('./cat:entryLinks/cat:entryLink', NS)
+        targets = {link.attrib['targetId'] for link in links}
+        self.assertIn('a6c0a1e0-0001-4a01-8000-000000000401', targets)
+        self.assertIn('a6c0a1e0-0001-4a01-8000-000000000110', targets)
+        follower_ids = {
+            'a6c0a1e0-0001-4a01-8000-000000000700',
+            'a6c0a1e0-0001-4a01-8000-000000000710',
+            'a6c0a1e0-0001-4a01-8000-000000000720',
+            'a6c0a1e0-0001-4a01-8000-000000000730',
+            'a6c0a1e0-0001-4a01-8000-000000000740',
+            'a6c0a1e0-0001-4a01-8000-000000000750',
+            'a6c0a1e0-0001-4a01-8000-000000000760',
+            'a6c0a1e0-0001-4a01-8000-000000000770',
+        }
+        self.assertTrue(follower_ids.issubset(targets))
+        self.assertEqual(len(links), 10)
 
+    def test_force_entry_is_only_the_retinue_container(self):
+        force = self.cat.find('./cat:forceEntries/cat:forceEntry', NS)
+        self.assertEqual(force.findall('./cat:entryLinks/cat:entryLink', NS), [])
 
     def test_ordo_path_and_background_groups_are_single_choice(self):
         groups = self.cat.findall(".//cat:selectionEntryGroup", NS)
