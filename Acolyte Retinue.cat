@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <catalogue id="a6c0a1e0-0001-4a01-8000-000000000100" name="Acolyte Retinue" revision="2" battleScribeVersion="2.03" gameSystemId="a6c0a1e0-0001-4a01-8000-000000000001" xmlns="http://www.battlescribe.net/schema/catalogueSchema">
   <publications/>
-  <costTypes/>
+  <costTypes>
+    <costType id="a6c0a1e0-0001-4a01-8000-000000000002" name="EP" defaultCostLimit="0" hidden="false"/>
+    <costType id="a6c0a1e0-0001-4a01-8000-000000001301" name="Reference EP (provisional)" defaultCostLimit="0" hidden="false"/>
+    <costType id="a6c0a1e0-0001-4a01-8000-000000001302" name="Reference WP (provisional)" defaultCostLimit="0" hidden="false"/>
+  </costTypes>
   <entryLinks/>
   <selectionEntries>
     <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000110" name="Acolyte Leader" type="unit">
