@@ -30,3 +30,7 @@ The source of truth for game rules remains `../stage-1/`.
 ## Draft Follower character-creator pool
 
 The catalogue now exposes eight draft Follower entries imported from `../reference/killteam_ru_acolyte_import.json` to exercise the New Recruit selection/profile layout. Every entry is visibly marked provisional. The reference site's combined Hit characteristic is stored separately as `Reference Hit (provisional)` and is **not** mapped to BS or WS. Its Equipment Capacity is stored separately as `Reference Equipment Capacity (provisional)` and is **not** treated as the user's Wargear Capacity or Follower Capacity. Blank BS, WS, Follower Capacity Cost, Wargear Capacity, and Keywords are intentional. Access remains unresolved except for Gyrinx, whose Xenos Radical restriction comes from the user's existing matrix. These draft entries are not rules-validated or release-ready.
+
+## Draft equipment creator pools
+
+The catalogue exposes 38 provisional Wargear entries, 31 provisional Basic Equipment entries, and 11 provisional Rare Equipment entries from the temporary reference index. Reference WP and reference EP use dedicated New Recruit cost types, deliberately separate from the authoritative Acolyte EP cost type and the per-operative Wargear Capacity field. These costs are layout placeholders only; do not use them to validate a roster. Equipment effects, eligibility, quantity limits, and the user's final costs remain pending transcription from the Acolyte V3 Equipment Rules.
