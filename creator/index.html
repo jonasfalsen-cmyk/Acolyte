@@ -93,13 +93,19 @@ async function init(){
  }catch(e){$('validationNotes').textContent='Could not load provisional reference data: '+e.message+'. Open this app through a web server so the relative catalogue JSON can load.';$('validity').textContent='Data unavailable';}
 }
 function populate(){
- $('followerSelect').innerHTML=catalogue.follower_reference_records.map(f=>option(f.name,f.id)).join('');
+ refreshFollowerOptions();
  const idx=catalogue.equipment_reference_index;
  wargear=idx.basic_wargear;
  equipment=[...idx.basic_equipment,...idx.rare_equipment];
  $('wargearSelect').innerHTML=wargear.map((x,i)=>option(x.name+' · '+x.wp+' WP',i)).join('');
  $('equipmentSelect').innerHTML=equipment.map((x,i)=>option(x.name+' · '+fmt(x.ep)+' EP',i)).join('');
  refreshOperatives();
+}
+function refreshFollowerOptions(){
+ const current=$('followerSelect').value;
+ const available=catalogue.follower_reference_records.filter(f=>access(f).ok!==false);
+ $('followerSelect').innerHTML=available.map(f=>option(f.name+' · '+access(f).label,f.id)).join('');
+ if(available.some(f=>f.id===current))$('followerSelect').value=current;
 }
 function leaderCapacity(){const l=Math.max(0,Math.min(20,Number($('level').value)||0));return 3+[4,8,12,16,20].filter(x=>l>=x).length}
 function leaderWargearCapacity(){const l=Math.max(0,Math.min(20,Number($('level').value)||0));return 4+[4,8,12,16,20].filter(x=>l>=x).length}
@@ -109,6 +115,7 @@ function refreshOperatives(){
 }
 function addFollower(){
  const f=catalogue.follower_reference_records.find(x=>x.id===$('followerSelect').value);if(!f)return;
+ const eligibility=access(f);if(eligibility.ok===false)return;
  followers.push({follower_id:f.id,name:$('followerName').value.trim()||f.name,reference:f,gear:[]});
  $('followerName').value='';refreshOperatives();render();
 }
@@ -147,7 +154,8 @@ function render(){
 }
 function buildRoster(){return {schema_version:'1.0.0',status:'draft_provisional_reference_data',name:$('retinueName').value,leader:{name:$('leaderName').value,level:Number($('level').value)||0,xp:Number($('xp').value)||0,ordo:$('ordo').value,path:$('path').value,background:$('background').value,profile:{movement:'6"',apl:2,bs:'4+',ws:'4+',save:'6+',wounds:8},follower_capacity:leaderCapacity(),wargear_capacity:leaderWargearCapacity(),wargear:wargearLeader},followers:followers.map(f=>({follower_id:f.follower_id,name:f.name,access_scope:f.reference.access_scope,allowed_ordo_paths:f.reference.allowed_ordo_paths||null,profile:f.reference.profile,reference_capacity:f.reference.reference_equipment_capacity,wargear:f.gear,source_status:'provisional_reference'})),retinue_equipment:retinueEquipment,totals:{reference_wp:wargearLeader.concat(...followers.map(f=>f.gear)).reduce((s,x)=>s+(Number(x.wp)||0),0),reference_ep:retinueEquipment.reduce((s,x)=>s+(Number(x.ep)||0),0)},validation:{rules_valid:false,reason:'Reference-only data; source reconciliation and complete validation are pending.'}}}
 $('addFollower').onclick=addFollower;$('addWargear').onclick=addGear;$('addEquipment').onclick=addEquipment;
-['ordo','path','background','leaderName','level','xp','retinueName'].forEach(id=>$(id).addEventListener('change',()=>{refreshOperatives();render()}));
+['ordo','path'].forEach(id=>$(id).addEventListener('change',()=>{refreshFollowerOptions();render()}));
+['background','leaderName','level','xp','retinueName'].forEach(id=>$(id).addEventListener('change',()=>{refreshOperatives();render()}));
 $('exportJson').onclick=()=>{const blob=new Blob([JSON.stringify(buildRoster(),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='acolyte-retinue-draft.json';a.click();URL.revokeObjectURL(url)};
 $('reset').onclick=()=>{followers=[];wargearLeader=[];retinueEquipment=[];refreshOperatives();render()};
 init();
