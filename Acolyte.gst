@@ -7,7 +7,7 @@
   </costTypes>
   <profileTypes>
     <profileType id="a6c0a1e0-0001-4a01-8000-000000000010" name="Acolyte Profile">
-      <characteristics>
+      <characteristicTypes>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000011" name="M"/>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000012" name="APL"/>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000013" name="BS"/>
@@ -18,10 +18,10 @@
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000018" name="XP"/>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000019" name="Follower Capacity"/>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000020" name="Wargear Capacity"/>
-      </characteristics>
+      </characteristicTypes>
     </profileType>
     <profileType id="a6c0a1e0-0001-4a01-8000-000000000030" name="Operative Profile">
-      <characteristics>
+      <characteristicTypes>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000031" name="M"/>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000032" name="APL"/>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000033" name="BS"/>
@@ -34,18 +34,17 @@
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000046" name="Reference Hit (provisional)"/>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000047" name="Reference Equipment Capacity (provisional)"/>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000048" name="Source Status"/>
-      </characteristics>
-    
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000091" name="Level"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000092" name="XP"/></profileType>
+              <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000091" name="Level"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000092" name="XP"/>
+      </characteristicTypes></profileType>
     <profileType id="a6c0a1e0-0001-4a01-8000-000000000040" name="Weapon Profile">
-      <characteristics>
+      <characteristicTypes>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000041" name="Range"/>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000042" name="Attacks"/>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000043" name="Hit"/>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000044" name="Damage"/>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000045" name="Special Rules"/>
-      </characteristics>
+      </characteristicTypes>
     </profileType>
   </profileTypes>
   <forceTypes>
