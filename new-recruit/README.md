@@ -7,6 +7,19 @@ This folder contains the first independent Acolyte V3 BattleScribe/New Recruit c
 - `Acolyte Retinue.cat`: one-force Retinue catalogue with the Level 0 Acolyte profile.
 - `field_mapping.json`: canonical roster-data to New Recruit profile/selection mapping, including the boundary between catalogue display and external validation.
 
+## Add the system to New Recruit
+
+The supported homebrew workflow is through the **New Recruit Data Editor**, not by importing the two XML files as an ordinary roster:
+
+1. Keep this repository's GitHub access private unless you have deliberately separated all private/source material into a different repository. The repository currently contains source PDFs.
+2. Install the New Recruit Data Editor and Builder from the official [Downloads page](https://www.newrecruit.eu/downloads).
+3. In the Data Editor, configure a GitHub fine-grained token with access to this private repository. New Recruit's [homebrew tutorial](https://www.newrecruit.eu/tutorials/homebrew) specifies Contents read/write and Administration read/write permissions for its fork/import workflow. Treat the token like a password.
+4. In the Editor choose **Systems → Add system → Import from GitHub**, then enter `jonasfalsen-cmyk/Acolyte`. Use the repository and import it into your account.
+5. In the Builder choose **Add more games → Add from Github**, enter the imported repository name, select **Latest changes**, and add the system.
+6. Create a list and exercise the Acolyte Leader's Ordo, path, background, Follower and equipment selections.
+
+If New Recruit cannot access this private repository or import its layout, stop there rather than making the repository public: it contains the source PDFs. The safe fallback is to create a separate New Recruit data-only repository containing just `Acolyte.gst`, `Acolyte Retinue.cat`, and the required catalogue metadata. The XML files are structurally tested here, but an actual New Recruit Editor/Builder import has not yet been performed or confirmed.
+
 ## Design boundary
 No Kill Team 2021 catalogue, faction file, profile, weapon entry, or game rule is imported. The catalogue format is used only as New Recruit's data interchange format.
 
