@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.0.0",
+  "stage": 5,
+  "title": "Roster Builder Validation Cases",
+  "status": "expected_results_specification",
+  "cases": [
+    {
+      "id": "ACC-001",
+      "title": "Common follower available to Malleus Puritan",
+      "input": {
+        "follower_class": "common",
+        "ordo": "malleus",
+        "path": "puritan"
+      },
+      "expected": "allow_access_if_record_complete"
+    },
+    {
+      "id": "ACC-002",
+      "title": "Common follower available to Xenos Radical",
+      "input": {
+        "follower_class": "common",
+        "ordo": "xenos",
+        "path": "radical"
+      },
+      "expected": "allow_access_if_record_complete"
+    },
+    {
+      "id": "ACC-003",
+      "title": "Common follower available to Hereticus Puritan",
+      "input": {
+        "follower_class": "common",
+        "ordo": "hereticus",
+        "path": "puritan"
+      },
+      "expected": "allow_access_if_record_complete"
+    },
+    {
+      "id": "ACC-004",
+      "title": "Common follower available to Hereticus Radical",
+      "input": {
+        "follower_class": "common",
+        "ordo": "hereticus",
+        "path": "radical"
+      },
+      "expected": "allow_access_if_record_complete"
+    },
+    {
+      "id": "ACC-005",
+      "title": "Ordo-specific follower outside explicit access",
+      "input": {
+        "follower_class": "ordo_specific",
+        "source_access": [
+          "malleus_puritan"
+        ],
+        "ordo": "xenos",
+        "path": "puritan"
+      },
+      "expected": "reject_access"
+    },
+    {
+      "id": "ACC-006",
+      "title": "Unclassified follower is not silently treated as common",
+      "input": {
+        "follower_class": "unresolved"
+      },
+      "expected": "block_release_unknown_classification"
+    },
+    {
+      "id": "ACC-007",
+      "title": "Do not infer Ordo specificity from flavour or keyword",
+      "input": {
+        "follower_class": "unresolved",
+        "narrative_name": "alien mercenary",
+        "keywords": [
+          "XENOS"
+        ]
+      },
+      "expected": "block_release_until_source_classification"
+    },
+    {
+      "id": "CAP-001",
+      "title": "Follower capacity within limit",
+      "input": {
+        "capacity_limit": 3,
+        "followers": [
+          {
+            "base_cost": 1,
+            "surcharge": 0
+          },
+          {
+            "base_cost": 2,
+            "surcharge": 0
+          }
+        ]
+      },
+      "expected": "pass_capacity"
+    },
+    {
+      "id": "CAP-002",
+      "title": "Follower capacity exceeded",
+      "input": {
+        "capacity_limit": 3,
+        "followers": [
+          {
+            "base_cost": 2,
+            "surcharge": 0
+          },
+          {
+            "base_cost": 2,
+            "surcharge": 0
+          }
+        ]
+      },
+      "expected": "reject_capacity_overflow"
+    },
+    {
+      "id": "CAP-003",
+      "title": "Pariah surcharge applies to non-MACHINE follower",
+      "input": {
+        "background": "pariah",
+        "follower": {
+          "base_cost": 1,
+          "keywords": [
+            "HUMAN"
+          ]
+        }
+      },
+      "expected": {
+        "effective_cost": 2
+      }
+    },
+    {
+      "id": "CAP-004",
+      "title": "Pariah surcharge does not apply to MACHINE follower",
+      "input": {
+        "background": "pariah",
+        "follower": {
+          "base_cost": 1,
+          "keywords": [
+            "MACHINE"
+          ]
+        }
+      },
+      "expected": {
+        "effective_cost": 1
+      }
+    },
+    {
+      "id": "CAP-005",
+      "title": "MACHINE matching is exact",
+      "input": {
+        "background": "pariah",
+        "follower": {
+          "base_cost": 1,
+          "keywords": [
+            "MACHINE_SPIRIT"
+          ]
+        }
+      },
+      "expected": {
+        "effective_cost": 2
+      }
+    },
+    {
+      "id": "CAP-006",
+      "title": "Unknown keywords prevent surcharge calculation",
+      "input": {
+        "background": "pariah",
+        "follower": {
+          "base_cost": 1,
+          "keywords": null
+        }
+      },
+      "expected": "block_release_missing_keywords"
+    },
+    {
+      "id": "WGC-001",
+      "title": "Individual Wargear Capacity checked per operative",
+      "input": {
+        "operatives": [
+          {
+            "capacity": 4,
+            "used": 4
+          },
+          {
+            "capacity": 2,
+            "used": 3
+          }
+        ]
+      },
+      "expected": "reject_second_operative_overflow"
+    },
+    {
+      "id": "EP-001",
+      "title": "Shared EP allowance remains unresolved",
+      "input": {
+        "ep_allowance": null,
+        "selected_ep": 4
+      },
+      "expected": "block_release_allowance_unknown_not_assume_unlimited"
+    },
+    {
+      "id": "LEAD-001",
+      "title": "Exactly one leader required",
+      "input": {
+        "leaders": 0
+      },
+      "expected": "reject_missing_leader"
+    },
+    {
+      "id": "LEAD-002",
+      "title": "Duplicate leaders rejected",
+      "input": {
+        "leaders": 2
+      },
+      "expected": "reject_multiple_leaders"
+    },
+    {
+      "id": "LEAD-003",
+      "title": "Ordo, path and background are mandatory",
+      "input": {
+        "ordo": "malleus",
+        "path": null,
+        "background": "criminal"
+      },
+      "expected": "reject_incomplete_leader_choices"
+    },
+    {
+      "id": "AUX-001",
+      "title": "Auxiliary is scenario-level",
+      "input": {
+        "auxiliary_selected": true
+      },
+      "expected": "do_not_charge_persistent_follower_capacity_by_default"
+    },
+    {
+      "id": "AUX-002",
+      "title": "Auxiliary cannot gain XP or level up",
+      "input": {
+        "auxiliary_xp": 10
+      },
+      "expected": "reject_auxiliary_progression"
+    },
+    {
+      "id": "AUX-003",
+      "title": "Auxiliary default wargear is immutable",
+      "input": {
+        "auxiliary_default_wargear": [
+          "default"
+        ],
+        "selected_wargear": [
+          "replacement"
+        ]
+      },
+      "expected": "reject_auxiliary_wargear_change"
+    },
+    {
+      "id": "DATA-001",
+      "title": "Unknown follower profile blocks release",
+      "input": {
+        "follower_profile": null
+      },
+      "expected": "block_release_missing_profile"
+    },
+    {
+      "id": "DATA-002",
+      "title": "Unknown equipment cost or effect blocks release",
+      "input": {
+        "equipment_ep": null,
+        "equipment_effect": null
+      },
+      "expected": "block_release_incomplete_equipment_record"
+    }
+  ]
+}
