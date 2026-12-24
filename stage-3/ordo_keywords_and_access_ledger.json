@@ -396,5 +396,37 @@
     ],
     "privacy_note": "Do not commit copyrighted source PDFs to a public repository. This repository is private today; before any visibility change, confirm permission to store/share the PDFs. The structured transcription should preserve factual game data and page references, not reproduce long copyrighted prose verbatim.",
     "transcription_policy": "Every imported record must include source_document, source_page, transcription_status, and reviewer_notes. Unknown fields stay null and block release validation."
+  },
+  "follower_catalogue_index": {
+    "common_followers": {
+      "access_scope": "common",
+      "availability": {
+        "ordos": [
+          "malleus",
+          "xenos",
+          "hereticus"
+        ],
+        "paths": [
+          "puritan",
+          "radical"
+        ]
+      },
+      "matrix_entry_required": false,
+      "entries": [],
+      "status": "pending_source_transcription",
+      "note": "An empty list means the common catalogue has not yet been transcribed; it does not mean no common Followers exist."
+    },
+    "ordo_specific_followers": {
+      "access_scope": "ordo_specific",
+      "entries": [
+        "sister_of_silence",
+        "apostate",
+        "xenos_off_worlder",
+        "gyrinx",
+        "null",
+        "unsanctioned_psyker"
+      ],
+      "status": "partial_access_transcription"
+    }
   }
 }
