@@ -21,6 +21,16 @@ def evaluate(case: dict, fixtures: dict) -> str:
     if data.get("auxiliary_selected"):
         return "exclude_from_persistent_follower_capacity"
 
+    if "operative_wargear_capacity" in data:
+        wargear_ok = data["operative_wargear_used"] <= data["operative_wargear_capacity"]
+        ep_ok = data["retinue_ep_used"] <= data["retinue_ep_allowance"]
+        if wargear_ok and not ep_ok:
+            return "wargear_pass_ep_fail"
+        if not wargear_ok and ep_ok:
+            return "wargear_fail_ep_pass"
+        if not wargear_ok and not ep_ok:
+            return "wargear_fail_ep_fail"
+
     scope = data.get("access_scope")
     if scope is None:
         return "block_rules_validation"
@@ -50,16 +60,6 @@ def evaluate(case: dict, fixtures: dict) -> str:
         effective_cost = data["base_capacity_cost"] + surcharge
         if effective_cost > data.get("capacity_available", 0):
             return "reject_capacity"
-
-    if "operative_wargear_capacity" in data:
-        wargear_ok = data["operative_wargear_used"] <= data["operative_wargear_capacity"]
-        ep_ok = data["retinue_ep_used"] <= data["retinue_ep_allowance"]
-        if wargear_ok and not ep_ok:
-            return "wargear_pass_ep_fail"
-        if not wargear_ok and ep_ok:
-            return "wargear_fail_ep_pass"
-        if not wargear_ok and not ep_ok:
-            return "wargear_fail_ep_fail"
 
     return access
 
