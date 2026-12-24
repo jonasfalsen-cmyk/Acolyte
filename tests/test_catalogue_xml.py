@@ -113,6 +113,20 @@ class CatalogueStructureTests(unittest.TestCase):
             if target:
                 self.assertIn(target, available, f"Unresolved targetId on {element.tag}: {target}")
 
+    def test_catalogue_root_uses_schema_supported_child_order(self):
+        names = [child.tag.rsplit("}", 1)[-1] for child in list(self.cat)]
+        allowed_order = [
+            "publications", "costTypes", "profileTypes", "categoryEntries",
+            "forceEntries", "selectionEntries", "entryLinks", "rules",
+            "infoLinks", "sharedSelectionEntries", "sharedSelectionEntryGroups",
+            "sharedRules", "sharedProfiles", "sharedInfoGroups",
+            "sharedForceEntries", "sharedAssociations", "catalogueLinks",
+        ]
+        positions = [allowed_order.index(name) for name in names]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn("sharedSelectionEntryGroups", names)
+        self.assertNotIn("selectionEntryGroups", names)
+
     def test_root_force_entry_links_to_game_system_retinue_category(self):
         force_entries = self.cat.findall("./cat:forceEntries/cat:forceEntry", NS)
         self.assertEqual(len(force_entries), 1)
