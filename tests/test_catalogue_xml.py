@@ -106,6 +106,25 @@ class CatalogueStructureTests(unittest.TestCase):
         names = {item.attrib["name"] for item in self.gst.findall(".//gst:costType", NS)}
         self.assertTrue({"EP", "Reference EP (provisional)", "Reference WP (provisional)"}.issubset(names))
 
+
+    def test_leader_links_all_creator_choice_groups(self):
+        leader = next(
+            item for item in self.cat.findall(".//cat:selectionEntry", NS)
+            if item.attrib.get("name") == "Acolyte Leader"
+        )
+        links = leader.findall("./cat:entryLinks/cat:entryLink", NS)
+        targets = {item.attrib["targetId"] for item in links}
+        expected = {
+            "a6c0a1e0-0001-4a01-8000-000000000401",
+            "a6c0a1e0-0001-4a01-8000-000000000402",
+            "a6c0a1e0-0001-4a01-8000-000000000403",
+            "a6c0a1e0-0001-4a01-8000-000000000690",
+            "a6c0a1e0-0001-4a01-8000-000000001299",
+            "a6c0a1e0-0001-4a01-8000-000000001399",
+            "a6c0a1e0-0001-4a01-8000-000000001499",
+        }
+        self.assertTrue(expected.issubset(targets))
+
     def test_common_follower_rule_is_present(self):
         rules = self.cat.findall(".//cat:rule", NS)
         self.assertTrue(any(rule.attrib.get("name") == "Common Followers" for rule in rules))
