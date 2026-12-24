@@ -140,8 +140,10 @@ class CatalogueStructureTests(unittest.TestCase):
     def test_retinue_force_contains_required_ordo_and_followers(self):
         force = self.cat.find("./cat:forceEntries/cat:forceEntry", NS)
         links = force.findall("./cat:entryLinks/cat:entryLink", NS)
-        self.assertEqual(len(links), 9)
+        self.assertEqual(len(links), 10)
         self.assertEqual(links[0].attrib["name"], "01 — Ordo")
+        self.assertEqual(links[1].attrib["name"], "02 — Acolyte Leader")
+        self.assertEqual(links[1].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000110")
         self.assertEqual(links[0].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000401")
         self.assertEqual(links[0].find("./cat:constraints/cat:constraint[@type='min']", NS).attrib["value"], "1")
         follower_ids = {
@@ -160,7 +162,8 @@ class CatalogueStructureTests(unittest.TestCase):
         leader = self.cat.find("./cat:sharedSelectionEntries/cat:selectionEntry[@name='Acolyte Leader']", NS)
         self.assertIsNotNone(leader)
         force = self.cat.find("./cat:forceEntries/cat:forceEntry", NS)
-        self.assertFalse(any(link.attrib.get("targetId") == leader.attrib["id"] for link in force.findall("./cat:entryLinks/cat:entryLink", NS)))
+        links = [link for link in force.findall("./cat:entryLinks/cat:entryLink", NS) if link.attrib.get("targetId") == leader.attrib["id"]]
+        self.assertEqual(len(links), 1)
 
     def test_path_is_nested_under_each_ordo_not_the_leader(self):
         leader = self.cat.find("./cat:sharedSelectionEntries/cat:selectionEntry[@name='Acolyte Leader']", NS)
@@ -209,12 +212,12 @@ class CatalogueStructureTests(unittest.TestCase):
     def test_provisional_equipment_groups_are_present_and_counted(self):
         groups = {group.attrib.get("name"): group for group in self.cat.findall(".//cat:selectionEntryGroup", NS)}
         expected = {
-            "Armour": 4,
+            "Armor": 4,
             "Pistols": 6,
             "Ranged Weapons": 21,
             "Melee Weapons": 7,
-            "Equipment — provisional costs": 31,
-            "Rare Items — provisional costs": 11,
+            "Equipment": 31,
+            "Rare Items": 11,
         }
         for name, count in expected.items():
             self.assertIn(name, groups)
