@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0.0",
+  "stage": 2,
+  "test_type": "expected access-control outcomes",
+  "source": "stage-2/ordo_access_matrix.json",
+  "cases": [
+    {
+      "id": "malleus_puritan",
+      "selected_ordo": "malleus",
+      "selected_path": "puritan",
+      "available_auxiliaries": [
+        "Grey Knight"
+      ],
+      "excluded_auxiliaries": [],
+      "available_unique_followers": [
+        "Sister of Silence"
+      ],
+      "excluded_unique_followers": [],
+      "available_unique_equipment": [
+        {
+          "name": "Sanctified Weapon",
+          "ep": 3
+        },
+        {
+          "name": "Hexagrammic Wards",
+          "ep": 2
+        }
+      ],
+      "expected_behavior": "Every excluded option is unavailable in the builder and rejected by roster validation."
+    },
+    {
+      "id": "malleus_radical",
+      "selected_ordo": "malleus",
+      "selected_path": "radical",
+      "available_auxiliaries": [
+        "Daemonhost"
+      ],
+      "excluded_auxiliaries": [
+        "Grey Knight"
+      ],
+      "available_unique_followers": [
+        "Apostate"
+      ],
+      "excluded_unique_followers": [
+        "Sister of Silence"
+      ],
+      "available_unique_equipment": [
+        {
+          "name": "Daemonhost’s Chain",
+          "ep": 2
+        },
+        {
+          "name": "Daemonblade",
+          "ep": 3
+        }
+      ],
+      "expected_behavior": "Every excluded option is unavailable in the builder and rejected by roster validation."
+    },
+    {
+      "id": "xenos_puritan",
+      "selected_ordo": "xenos",
+      "selected_path": "puritan",
+      "available_auxiliaries": [
+        "Deathwatch Veteran"
+      ],
+      "excluded_auxiliaries": [],
+      "available_unique_followers": [
+        "Xenos Off-Worlder"
+      ],
+      "excluded_unique_followers": [],
+      "available_unique_equipment": [
+        {
+          "name": "Xenos Auspex",
+          "ep": 2
+        },
+        {
+          "name": "Special Issue Ammo",
+          "ep": 2
+        }
+      ],
+      "expected_behavior": "Every excluded option is unavailable in the builder and rejected by roster validation."
+    },
+    {
+      "id": "xenos_radical",
+      "selected_ordo": "xenos",
+      "selected_path": "radical",
+      "available_auxiliaries": [],
+      "excluded_auxiliaries": [
+        "Deathwatch Veteran"
+      ],
+      "available_unique_followers": [
+        "Xenos Off-Worlder",
+        "Gyrinx"
+      ],
+      "excluded_unique_followers": [],
+      "available_unique_equipment": [
+        {
+          "name": "Trophy of the Hunt",
+          "ep": 2
+        },
+        {
+          "name": "Adaptive Stims",
+          "ep": 3
+        }
+      ],
+      "expected_behavior": "Every excluded option is unavailable in the builder and rejected by roster validation."
+    },
+    {
+      "id": "hereticus_puritan",
+      "selected_ordo": "hereticus",
+      "selected_path": "puritan",
+      "available_auxiliaries": [
+        "Sisters of Battle"
+      ],
+      "excluded_auxiliaries": [],
+      "available_unique_followers": [
+        "Null"
+      ],
+      "excluded_unique_followers": [],
+      "available_unique_equipment": [
+        {
+          "name": "Blessed Icon",
+          "ep": 2
+        },
+        {
+          "name": "Sanctified Ammo",
+          "ep": 2
+        }
+      ],
+      "expected_behavior": "Every excluded option is unavailable in the builder and rejected by roster validation."
+    },
+    {
+      "id": "hereticus_radical",
+      "selected_ordo": "hereticus",
+      "selected_path": "radical",
+      "available_auxiliaries": [],
+      "excluded_auxiliaries": [
+        "Sisters of Battle"
+      ],
+      "available_unique_followers": [
+        "Null",
+        "Unsanctioned Psyker"
+      ],
+      "excluded_unique_followers": [],
+      "available_unique_equipment": [
+        {
+          "name": "Liber Malefic",
+          "ep": 3
+        },
+        {
+          "name": "Blood Sigil",
+          "ep": 2
+        }
+      ],
+      "expected_behavior": "Every excluded option is unavailable in the builder and rejected by roster validation."
+    }
+  ],
+  "invariants": [
+    "Only the selected Ordo/path case contributes available Ordo-specific options.",
+    "An option marked excluded must not appear in the selectable list.",
+    "An option marked excluded must fail roster validation if already present.",
+    "Ordo-specific equipment EP is charged to the Retinue-wide EP total.",
+    "Changing Ordo/path triggers a fresh access evaluation and validation of existing selections."
+  ]
+}
