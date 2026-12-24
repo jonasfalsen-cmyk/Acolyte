@@ -111,7 +111,8 @@
       "Exactly one background selection.",
       "Level 0 leader profile display.",
       "Descriptive rules for known Ordos, paths, backgrounds, and common Follower access.",
-      "Draft selection pool with eight provisional Follower profile placeholders; all have visible source warnings."
+      "Draft selection pool with eight provisional Follower profile placeholders; all have visible source warnings.",
+      "Draft selection groups for 38 provisional Wargear, 31 provisional Basic Equipment, and 11 provisional Rare Equipment entries, using isolated reference cost types."
     ],
     "not_enforced_yet": [
       "Conditional Ordo/path filtering of followers, auxiliaries, or equipment.",
@@ -121,7 +122,8 @@
       "Shared EP allowance and equipment eligibility.",
       "Auxiliary scenario selection and immutable default wargear.",
       "XP-driven progression and Battle Honour choices.",
-      "Provisional Follower profiles remain draft-only; unresolved access, missing BS/WS, capacity costs, abilities, creation choices, and default wargear prevent rules validation."
+      "Provisional Follower profiles remain draft-only; unresolved access, missing BS/WS, capacity costs, abilities, creation choices, and default wargear prevent rules validation.",
+      "Equipment eligibility, quantity limits, equipment effects, true Wargear Capacity usage, and authoritative EP costs remain unresolved."
     ]
   },
   "verification": {
@@ -129,5 +131,16 @@
     "roster_access_test": "tests/test_follower_access.py",
     "command": "python -m unittest discover -s tests -v",
     "in_app_builder_import": "not yet performed"
+  },
+  "equipment_mapping": {
+    "reference_wargear": "New Recruit cost type Reference WP (provisional), isolated from the user's Wargear Capacity.",
+    "reference_basic_equipment": "New Recruit cost type Reference EP (provisional), isolated from the user's authoritative EP cost type.",
+    "reference_rare_equipment": "New Recruit cost type Reference EP (provisional), isolated from the user's authoritative EP cost type.",
+    "counts": {
+      "wargear": 38,
+      "basic_equipment": 31,
+      "rare_equipment": 11
+    },
+    "warning": "All names and costs are provisional killteam.ru placeholders. Reconcile each entry with the user's Equipment Rules before release."
   }
 }
