@@ -11,10 +11,23 @@
       <categoryLinks>
         <categoryLink id="a6c0a1e0-0001-4a01-8000-000000000181" name="Retinue" targetId="a6c0a1e0-0001-4a01-8000-000000000051" primary="true"/>
       </categoryLinks>
+      <entryLinks>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001820" name="01 — Ordo (permanent creation choice)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000401" type="selectionEntryGroup"/>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001821" name="02 — Path (permanent creation choice)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000402" type="selectionEntryGroup"/>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001822" name="03 — Background (permanent creation choice)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000403" type="selectionEntryGroup"/>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001823" name="04 — Acolyte Leader" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000110" type="selectionEntry"/>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001813" name="05 — Followers (provisional reference data)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000690" type="selectionEntryGroup"/>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001814" name="06 — Wargear (provisional reference data)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000001299" type="selectionEntryGroup"/>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001815" name="07 — Basic Equipment (provisional reference data)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000001399" type="selectionEntryGroup"/>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001816" name="08 — Rare Equipment (provisional reference data)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000001499" type="selectionEntryGroup"/>
+      </entryLinks>
     </forceEntry>
   </forceEntries>
   <selectionEntries>
     <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000110" name="Acolyte Leader" type="unit" import="true">
+      <rules>
+        <rule id="a6c0a1e0-0001-4a01-8000-000000000240" name="Permanent Retinue Creation Choices"><description>Choose Ordo, Path, and Background when creating this Retinue. These are intended to be permanent campaign choices and are rarely changed. Changing Ordo during a campaign has the consequences described in the campaign rules. New Recruit catalogue data cannot display a custom confirmation dialog or technically lock these selections after creation; treat any later change as a deliberate campaign decision.</description></rule>
+      </rules>
       <profiles>
         <profile id="a6c0a1e0-0001-4a01-8000-000000000111" name="Acolyte (Level 0)" typeId="a6c0a1e0-0001-4a01-8000-000000000010" typeName="Acolyte Profile">
           <characteristics>
@@ -47,15 +60,7 @@
       <categoryLinks>
         <categoryLink id="a6c0a1e0-0001-4a01-8000-000000000113" name="Retinue" targetId="a6c0a1e0-0001-4a01-8000-000000000051" primary="true"/>
       </categoryLinks>
-      <entryLinks>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001810" name="Ordo choices" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000401" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001811" name="Path choices" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000402" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001812" name="Background choices" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000403" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001813" name="Draft Followers — provisional reference data" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000690" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001814" name="Draft Wargear — reference WP only" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000001299" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001815" name="Draft Basic Equipment — reference EP only" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000001399" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001816" name="Draft Rare Equipment — reference EP only" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000001499" type="selectionEntryGroup"/>
-      </entryLinks>
+
     </selectionEntry>
   </selectionEntries>
   <entryLinks/>
@@ -63,7 +68,7 @@
   <infoLinks/>
   <sharedSelectionEntries/>
   <sharedSelectionEntryGroups>
-    <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000000401" name="Ordo (choose one)" hidden="false" collective="false">
+    <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000000401" name="Ordo — choose once at creation" hidden="false" collective="false">
       <constraints>
         <constraint id="a6c0a1e0-0001-4a01-8000-000000000411" type="min" value="1" field="selections" scope="parent" shared="false" includeChildSelections="true"/>
         <constraint id="a6c0a1e0-0001-4a01-8000-000000000412" type="max" value="1" field="selections" scope="parent" shared="false" includeChildSelections="true"/>
@@ -80,7 +85,7 @@
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
-    <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000000402" name="Path (choose one)" hidden="false" collective="false">
+    <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000000402" name="Path — choose once at creation" hidden="false" collective="false">
       <constraints>
         <constraint id="a6c0a1e0-0001-4a01-8000-000000000413" type="min" value="1" field="selections" scope="parent" shared="false" includeChildSelections="true"/>
         <constraint id="a6c0a1e0-0001-4a01-8000-000000000414" type="max" value="1" field="selections" scope="parent" shared="false" includeChildSelections="true"/>
@@ -94,7 +99,7 @@
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
-    <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000000403" name="Background (choose one)" hidden="false" collective="false">
+    <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000000403" name="Background — choose once at creation" hidden="false" collective="false">
       <constraints>
         <constraint id="a6c0a1e0-0001-4a01-8000-000000000415" type="min" value="1" field="selections" scope="parent" shared="false" includeChildSelections="true"/>
         <constraint id="a6c0a1e0-0001-4a01-8000-000000000416" type="max" value="1" field="selections" scope="parent" shared="false" includeChildSelections="true"/>
@@ -121,7 +126,7 @@
       </selectionEntries>
     </selectionEntryGroup>
   
-    <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000000690" name="Draft Followers — provisional reference data" hidden="false" collective="false">
+    <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000000690" name="Followers — provisional reference data" hidden="false" collective="false">
       <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000691" name="Draft-only follower pool"><description>All entries in this group are provisional placeholders from killteam.ru. They are provided to exercise the character creator layout only. Confirm each follower's identity, profile, access scope, capacity cost, creation choices, abilities, and default wargear against the user's Acolyte V3 rules before release. Blank BS/WS and follower capacity cost fields are intentionally unresolved.</description></rule></rules>
       <selectionEntries>
         <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000700" name="Canid" hidden="false" collective="false" type="unit">
@@ -174,7 +179,7 @@
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
-    <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000001299" name="Draft Wargear — reference WP only" hidden="false" collective="false"><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001298" name="Draft-only equipment pool"><description>All entries and costs are provisional placeholders from killteam.ru, not authoritative Acolyte V3 equipment. The cost type is deliberately isolated from final EP and Wargear Capacity.</description></rule></rules><selectionEntries>
+    <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000001299" name="Wargear — provisional reference WP only" hidden="false" collective="false"><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001298" name="Draft-only equipment pool"><description>All entries and costs are provisional placeholders from killteam.ru, not authoritative Acolyte V3 equipment. The cost type is deliberately isolated from final EP and Wargear Capacity.</description></rule></rules><selectionEntries>
       <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000001310" name="Assault Shield" hidden="false" collective="false" type="upgrade"><costs><cost name="Reference WP (provisional)" typeId="a6c0a1e0-0001-4a01-8000-000000001302" value="1"/></costs><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001311" name="Provisional reference cost"><description>Temporary Reference WP (provisional) cost transcribed from killteam.ru Acolyte-KT3. This is not the user's final Wargear Capacity or EP cost. Confirm eligibility, cost, effects, and restrictions against the Acolyte V3 Equipment Rules before rules validation.</description></rule></rules></selectionEntry>
       <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000001312" name="Carapace" hidden="false" collective="false" type="upgrade"><costs><cost name="Reference WP (provisional)" typeId="a6c0a1e0-0001-4a01-8000-000000001302" value="3"/></costs><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001313" name="Provisional reference cost"><description>Temporary Reference WP (provisional) cost transcribed from killteam.ru Acolyte-KT3. This is not the user's final Wargear Capacity or EP cost. Confirm eligibility, cost, effects, and restrictions against the Acolyte V3 Equipment Rules before rules validation.</description></rule></rules></selectionEntry>
       <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000001314" name="Flak Armour" hidden="false" collective="false" type="upgrade"><costs><cost name="Reference WP (provisional)" typeId="a6c0a1e0-0001-4a01-8000-000000001302" value="1"/></costs><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001315" name="Provisional reference cost"><description>Temporary Reference WP (provisional) cost transcribed from killteam.ru Acolyte-KT3. This is not the user's final Wargear Capacity or EP cost. Confirm eligibility, cost, effects, and restrictions against the Acolyte V3 Equipment Rules before rules validation.</description></rule></rules></selectionEntry>
@@ -214,7 +219,7 @@
       <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000001382" name="Tankstopper rifle" hidden="false" collective="false" type="upgrade"><costs><cost name="Reference WP (provisional)" typeId="a6c0a1e0-0001-4a01-8000-000000001302" value="4"/></costs><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001383" name="Provisional reference cost"><description>Temporary Reference WP (provisional) cost transcribed from killteam.ru Acolyte-KT3. This is not the user's final Wargear Capacity or EP cost. Confirm eligibility, cost, effects, and restrictions against the Acolyte V3 Equipment Rules before rules validation.</description></rule></rules></selectionEntry>
       <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000001384" name="Webber" hidden="false" collective="false" type="upgrade"><costs><cost name="Reference WP (provisional)" typeId="a6c0a1e0-0001-4a01-8000-000000001302" value="3"/></costs><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001385" name="Provisional reference cost"><description>Temporary Reference WP (provisional) cost transcribed from killteam.ru Acolyte-KT3. This is not the user's final Wargear Capacity or EP cost. Confirm eligibility, cost, effects, and restrictions against the Acolyte V3 Equipment Rules before rules validation.</description></rule></rules></selectionEntry>
     </selectionEntries></selectionEntryGroup>
-    <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000001399" name="Draft Basic Equipment — reference EP only" hidden="false" collective="false"><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001398" name="Draft-only equipment pool"><description>All entries and costs are provisional placeholders from killteam.ru, not authoritative Acolyte V3 equipment. The cost type is deliberately isolated from final EP and Wargear Capacity.</description></rule></rules><selectionEntries>
+    <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000001399" name="Basic Equipment — provisional reference EP only" hidden="false" collective="false"><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001398" name="Draft-only equipment pool"><description>All entries and costs are provisional placeholders from killteam.ru, not authoritative Acolyte V3 equipment. The cost type is deliberately isolated from final EP and Wargear Capacity.</description></rule></rules><selectionEntries>
       <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000001410" name="Auspex" hidden="false" collective="false" type="upgrade"><costs><cost name="Reference EP (provisional)" typeId="a6c0a1e0-0001-4a01-8000-000000001301" value="2"/></costs><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001411" name="Provisional reference cost"><description>Temporary Reference EP (provisional) cost transcribed from killteam.ru Acolyte-KT3. This is not the user's final Wargear Capacity or EP cost. Confirm eligibility, cost, effects, and restrictions against the Acolyte V3 Equipment Rules before rules validation.</description></rule></rules></selectionEntry>
       <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000001412" name="Autosavant Array" hidden="false" collective="false" type="upgrade"><costs><cost name="Reference EP (provisional)" typeId="a6c0a1e0-0001-4a01-8000-000000001301" value="3"/></costs><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001413" name="Provisional reference cost"><description>Temporary Reference EP (provisional) cost transcribed from killteam.ru Acolyte-KT3. This is not the user's final Wargear Capacity or EP cost. Confirm eligibility, cost, effects, and restrictions against the Acolyte V3 Equipment Rules before rules validation.</description></rule></rules></selectionEntry>
       <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000001414" name="Climbing Equipment" hidden="false" collective="false" type="upgrade"><costs><cost name="Reference EP (provisional)" typeId="a6c0a1e0-0001-4a01-8000-000000001301" value="1"/></costs><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001415" name="Provisional reference cost"><description>Temporary Reference EP (provisional) cost transcribed from killteam.ru Acolyte-KT3. This is not the user's final Wargear Capacity or EP cost. Confirm eligibility, cost, effects, and restrictions against the Acolyte V3 Equipment Rules before rules validation.</description></rule></rules></selectionEntry>
@@ -247,7 +252,7 @@
       <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000001468" name="Recoil Compensator" hidden="false" collective="false" type="upgrade"><costs><cost name="Reference EP (provisional)" typeId="a6c0a1e0-0001-4a01-8000-000000001301" value="1"/></costs><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001469" name="Provisional reference cost"><description>Temporary Reference EP (provisional) cost transcribed from killteam.ru Acolyte-KT3. This is not the user's final Wargear Capacity or EP cost. Confirm eligibility, cost, effects, and restrictions against the Acolyte V3 Equipment Rules before rules validation.</description></rule></rules></selectionEntry>
       <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000001470" name="Telescopic Sight" hidden="false" collective="false" type="upgrade"><costs><cost name="Reference EP (provisional)" typeId="a6c0a1e0-0001-4a01-8000-000000001301" value="1"/></costs><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001471" name="Provisional reference cost"><description>Temporary Reference EP (provisional) cost transcribed from killteam.ru Acolyte-KT3. This is not the user's final Wargear Capacity or EP cost. Confirm eligibility, cost, effects, and restrictions against the Acolyte V3 Equipment Rules before rules validation.</description></rule></rules></selectionEntry>
     </selectionEntries></selectionEntryGroup>
-    <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000001499" name="Draft Rare Equipment — reference EP only" hidden="false" collective="false"><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001498" name="Draft-only equipment pool"><description>All entries and costs are provisional placeholders from killteam.ru, not authoritative Acolyte V3 equipment. The cost type is deliberately isolated from final EP and Wargear Capacity.</description></rule></rules><selectionEntries>
+    <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000001499" name="Rare Equipment — provisional reference EP only" hidden="false" collective="false"><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001498" name="Draft-only equipment pool"><description>All entries and costs are provisional placeholders from killteam.ru, not authoritative Acolyte V3 equipment. The cost type is deliberately isolated from final EP and Wargear Capacity.</description></rule></rules><selectionEntries>
       <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000001510" name="Blessed Mantle" hidden="false" collective="false" type="upgrade"><costs><cost name="Reference EP (provisional)" typeId="a6c0a1e0-0001-4a01-8000-000000001301" value="1"/></costs><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001511" name="Provisional reference cost"><description>Temporary Reference EP (provisional) cost transcribed from killteam.ru Acolyte-KT3. This is not the user's final Wargear Capacity or EP cost. Confirm eligibility, cost, effects, and restrictions against the Acolyte V3 Equipment Rules before rules validation.</description></rule></rules></selectionEntry>
       <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000001512" name="Cameleoline Cloak" hidden="false" collective="false" type="upgrade"><costs><cost name="Reference EP (provisional)" typeId="a6c0a1e0-0001-4a01-8000-000000001301" value="1"/></costs><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001513" name="Provisional reference cost"><description>Temporary Reference EP (provisional) cost transcribed from killteam.ru Acolyte-KT3. This is not the user's final Wargear Capacity or EP cost. Confirm eligibility, cost, effects, and restrictions against the Acolyte V3 Equipment Rules before rules validation.</description></rule></rules></selectionEntry>
       <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000001514" name="Digital Weapon" hidden="false" collective="false" type="upgrade"><costs><cost name="Reference EP (provisional)" typeId="a6c0a1e0-0001-4a01-8000-000000001301" value="2"/></costs><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001515" name="Provisional reference cost"><description>Temporary Reference EP (provisional) cost transcribed from killteam.ru Acolyte-KT3. This is not the user's final Wargear Capacity or EP cost. Confirm eligibility, cost, effects, and restrictions against the Acolyte V3 Equipment Rules before rules validation.</description></rule></rules></selectionEntry>
