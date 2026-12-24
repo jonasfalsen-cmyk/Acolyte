@@ -1,0 +1,90 @@
+"""Structural checks for the standalone New Recruit XML scaffold.
+
+Run from repository root:
+    python -m unittest discover -s tests -v
+
+These checks validate XML structure and internal IDs/references only. They do
+not replace importing the files into New Recruit Builder.
+"""
+from pathlib import Path
+import unittest
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+GST = ROOT / "Acolyte.gst"
+CAT = ROOT / "Acolyte Retinue.cat"
+NS = {
+    "gst": "http://www.battlescribe.net/schema/gameSystemSchema",
+    "cat": "http://www.battlescribe.net/schema/catalogueSchema",
+}
+
+
+def ids_in(root):
+    return [element.attrib["id"] for element in root.iter() if "id" in element.attrib]
+
+
+class CatalogueStructureTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.gst = ET.parse(GST).getroot()
+        cls.cat = ET.parse(CAT).getroot()
+
+    def test_both_xml_files_are_well_formed(self):
+        self.assertEqual(self.gst.tag, f'{{{NS["gst"]}}}gameSystem')
+        self.assertEqual(self.cat.tag, f'{{{NS["cat"]}}}catalogue')
+
+    def test_ids_are_unique_within_each_file(self):
+        for root in (self.gst, self.cat):
+            ids = ids_in(root)
+            self.assertEqual(len(ids), len(set(ids)))
+
+    def test_catalogue_references_its_game_system(self):
+        self.assertEqual(self.cat.attrib["gameSystemId"], self.gst.attrib["id"])
+
+    def test_catalogue_profile_types_exist_in_game_system(self):
+        profile_type_ids = {
+            element.attrib["id"]
+            for element in self.gst.findall(".//gst:profileType", NS)
+        }
+        used_type_ids = {
+            element.attrib["typeId"]
+            for element in self.cat.findall(".//cat:profile", NS)
+            if "typeId" in element.attrib
+        }
+        self.assertTrue(used_type_ids.issubset(profile_type_ids))
+
+    def test_operative_profile_has_resource_and_keyword_fields(self):
+        operative = next(
+            item for item in self.gst.findall(".//gst:profileType", NS)
+            if item.attrib.get("name") == "Operative Profile"
+        )
+        names = {
+            item.attrib["name"]
+            for item in operative.findall(".//gst:characteristic", NS)
+        }
+        self.assertTrue({
+            "Wargear Capacity", "Follower Capacity Cost", "Keywords"
+        }.issubset(names))
+
+    def test_ordo_path_and_background_groups_are_single_choice(self):
+        groups = self.cat.findall(".//cat:selectionEntryGroup", NS)
+        by_name = {group.attrib["name"]: group for group in groups}
+        for name in (
+            "Ordo (choose one)", "Path (choose one)", "Background (choose one)"
+        ):
+            self.assertIn(name, by_name)
+            constraints = by_name[name].findall("./cat:constraints/cat:constraint", NS)
+            limits = {
+                item.attrib["type"]: item.attrib["value"]
+                for item in constraints
+            }
+            self.assertEqual(limits.get("min"), "1")
+            self.assertEqual(limits.get("max"), "1")
+
+    def test_common_follower_rule_is_present(self):
+        rules = self.cat.findall(".//cat:rule", NS)
+        self.assertTrue(any(rule.attrib.get("name") == "Common Followers" for rule in rules))
+
+
+if __name__ == "__main__":
+    unittest.main()
