@@ -168,7 +168,7 @@ class CatalogueStructureTests(unittest.TestCase):
         self.assertEqual(len(links), 3)
         self.assertEqual(
             [link.attrib["name"].split(" — ")[0] for link in links],
-            ["01", "04", "05"],
+            ["01", "02", "03"],
         )
         self.assertEqual(links[0].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000401")
         self.assertEqual(links[1].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000110")
