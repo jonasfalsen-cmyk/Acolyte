@@ -217,6 +217,47 @@ class CatalogueStructureTests(unittest.TestCase):
             next(item.attrib["id"] for item in self.cat.findall("./cat:costTypes/cat:costType", NS) if item.attrib["name"] == "EP"),
         )
 
+    def test_ep_starts_at_retinue_dv_and_provisional_cost_types_are_hidden(self):
+        ep = next(item for item in self.cat.findall("./cat:costTypes/cat:costType", NS) if item.attrib["name"] == "EP")
+        self.assertEqual(ep.attrib["defaultCostLimit"], "5")
+        for name in ("Reference EP (provisional)", "Reference WP (provisional)"):
+            item = next(item for item in self.cat.findall("./cat:costTypes/cat:costType", NS) if item.attrib["name"] == name)
+            self.assertEqual(item.attrib["hidden"], "true")
+            gst_item = next(item for item in self.gst.findall("./gst:costTypes/gst:costType", NS) if item.attrib["name"] == name)
+            self.assertEqual(gst_item.attrib["hidden"], "true")
+
+    def test_leader_does_not_show_unselected_ordo_or_background_rules(self):
+        leader = self.cat.find(".//cat:selectionEntries/cat:selectionEntry[@name='Acolyte Leader']", NS)
+        names = {rule.attrib.get("name") for rule in leader.findall("./cat:rules/cat:rule", NS)}
+        self.assertNotIn("Ordo Malleus", names)
+        self.assertNotIn("Ordo Xenos", names)
+        self.assertNotIn("Ordo Hereticus", names)
+        self.assertFalse(any(name and name.startswith("Background:") for name in names))
+        self.assertIn("Acolyte Advancement", names)
+
+    def test_ordo_and_background_rules_are_attached_to_their_own_choices(self):
+        expected = {
+            "Ordo Malleus": "Daemon Hunters",
+            "Ordo Xenos": "Alien Hunters",
+            "Ordo Hereticus": "Witch Hunters",
+        }
+        for name, phrase in expected.items():
+            entry = self.cat.find(f".//cat:selectionEntry[@name='{name}']", NS)
+            self.assertTrue(any(phrase in (rule.findtext("cat:description", namespaces=NS) or "") for rule in entry.findall("./cat:rules/cat:rule", NS)))
+        pariah = self.cat.find(".//cat:selectionEntry[@name='Pariah']", NS)
+        self.assertTrue(any("Untouchable" in (rule.findtext("cat:description", namespaces=NS) or "") for rule in pariah.findall("./cat:rules/cat:rule", NS)))
+
+    def test_standard_follower_wargear_capacity_is_three_and_exceptions_unset(self):
+        group = self.cat.find(".//cat:selectionEntryGroup[@name='Followers — provisional reference data']", NS)
+        for name in ("Canid", "Hiver", "Ogryn", "Servitor", "Servo-skull"):
+            entry = group.find(f"./cat:selectionEntries/cat:selectionEntry[@name='{name}']", NS)
+            value = entry.find(".//cat:characteristic[@name='Wargear Capacity']", NS).text
+            self.assertEqual(value, "3")
+        for name in ("Off-Worlder", "Serviceman", "Gyrinx"):
+            entry = group.find(f"./cat:selectionEntries/cat:selectionEntry[@name='{name}']", NS)
+            value = entry.find(".//cat:characteristic[@name='Wargear Capacity']", NS).text
+            self.assertTrue(value is None or value.strip() == "")
+
     def test_common_follower_rule_is_present(self):
         rules = self.cat.findall(".//cat:rule", NS)
         self.assertTrue(any(rule.attrib.get("name") == "Common Followers" for rule in rules))
@@ -224,3 +265,4 @@ class CatalogueStructureTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
