@@ -16,7 +16,7 @@ Open `http://localhost:8000/creator/`. Serve over HTTP so the page can load the 
 
 - Create and name a Retinue; choose Ordo, Puritan/Radical path and one of the six backgrounds.
 - Recruit persistent Follower instances from the provisional list or add custom Followers for later source transcription.
-- Track each operative's name, Follower Capacity cost, keywords, individual Wargear Capacity and assigned wargear.
+- Track each operative's name, Level, XP, advancement notes, Follower Capacity cost, keywords, individual Wargear Capacity and assigned wargear.
 - Add custom wargear and record its actual Wargear Capacity cost separately from provisional reference WP.
 - Add Retinue-wide equipment and record its actual EP cost; track shared EP allowance and spend separately from individual Wargear Capacity.
 - Record games, outcomes, dates and XP awards for the Acolyte and each Follower. Leader level updates from the known XP thresholds; each Follower has a persistent XP total, editable level and advancement notes because follower advancement thresholds/effects still need source transcription.
