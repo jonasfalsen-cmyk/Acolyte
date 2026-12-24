@@ -21,6 +21,7 @@ Common access does not exempt a Follower from other rules. Capacity, Pariah surc
 
 - `roster_builder_logic.json` — selection workflow, Follower access classification, resource ledgers, validation states, and fail-closed behavior.
 - `roster_builder_access_tests.json` — acceptance cases for all six Ordo/path combinations and core resource/access invariants.
+- `roster_validation_cases.json` — explicit expected outcomes for common-Follower access across Ordos, unresolved classifications, Pariah surcharge, resource separation, leader cardinality, and auxiliary restrictions.
 
 ## Resource separation
 
