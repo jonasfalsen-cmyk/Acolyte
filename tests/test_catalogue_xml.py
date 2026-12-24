@@ -137,16 +137,34 @@ class CatalogueStructureTests(unittest.TestCase):
         self.assertEqual(links[0].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000051")
         self.assertEqual(links[0].attrib["primary"], "true")
 
-    def test_retinue_force_contains_required_ordo_and_followers(self):
+    def test_leader_is_an_importable_root_selection_entry(self):
+        leader = next(
+            item for item in self.cat.findall("./cat:selectionEntries/cat:selectionEntry", NS)
+            if item.attrib.get("name") == "Acolyte Leader"
+        )
+        self.assertEqual(leader.attrib.get("type"), "unit")
+        self.assertEqual(leader.attrib.get("import"), "true")
+        category_links = leader.findall("./cat:categoryLinks/cat:categoryLink", NS)
+        self.assertTrue(any(link.attrib.get("targetId") == "a6c0a1e0-0001-4a01-8000-000000000051" for link in category_links))
+
+    def test_retinue_force_contains_required_ordo(self):
         force = self.cat.find("./cat:forceEntries/cat:forceEntry", NS)
         links = force.findall("./cat:entryLinks/cat:entryLink", NS)
-        self.assertEqual(len(links), 10)
+        self.assertEqual(len(links), 1)
         self.assertEqual(links[0].attrib["name"], "01 — Ordo")
-        self.assertEqual(links[1].attrib["name"], "02 — Acolyte Leader")
-        self.assertEqual(links[1].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000110")
         self.assertEqual(links[0].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000401")
         self.assertEqual(links[0].find("./cat:constraints/cat:constraint[@type='min']", NS).attrib["value"], "1")
-        follower_ids = {
+
+    def test_leader_is_root_entry_with_no_duplicate_root_link(self):
+        leader = self.cat.find("./cat:selectionEntries/cat:selectionEntry[@name='Acolyte Leader']", NS)
+        self.assertIsNotNone(leader)
+        root_links = self.cat.findall("./cat:entryLinks/cat:entryLink", NS)
+        self.assertFalse(any(link.attrib.get("targetId") == leader.attrib["id"] for link in root_links))
+
+    def test_root_links_expose_eight_followers(self):
+        links = self.cat.findall("./cat:entryLinks/cat:entryLink", NS)
+        targets = {link.attrib["targetId"] for link in links}
+        expected = {
             "a6c0a1e0-0001-4a01-8000-000000000700",
             "a6c0a1e0-0001-4a01-8000-000000000710",
             "a6c0a1e0-0001-4a01-8000-000000000720",
@@ -156,17 +174,11 @@ class CatalogueStructureTests(unittest.TestCase):
             "a6c0a1e0-0001-4a01-8000-000000000760",
             "a6c0a1e0-0001-4a01-8000-000000000770",
         }
-        self.assertTrue(follower_ids.issubset({link.attrib["targetId"] for link in links}))
-
-    def test_leader_is_shared_and_not_duplicated_by_force_link(self):
-        leader = self.cat.find("./cat:sharedSelectionEntries/cat:selectionEntry[@name='Acolyte Leader']", NS)
-        self.assertIsNotNone(leader)
-        force = self.cat.find("./cat:forceEntries/cat:forceEntry", NS)
-        links = [link for link in force.findall("./cat:entryLinks/cat:entryLink", NS) if link.attrib.get("targetId") == leader.attrib["id"]]
-        self.assertEqual(len(links), 1)
+        self.assertEqual(len(links), 8)
+        self.assertTrue(expected.issubset(targets))
 
     def test_path_is_nested_under_each_ordo_not_the_leader(self):
-        leader = self.cat.find("./cat:sharedSelectionEntries/cat:selectionEntry[@name='Acolyte Leader']", NS)
+        leader = self.cat.find("./cat:selectionEntries/cat:selectionEntry[@name='Acolyte Leader']", NS)
         self.assertFalse(any(link.attrib.get("targetId") == "a6c0a1e0-0001-4a01-8000-000000000402" for link in leader.findall("./cat:entryLinks/cat:entryLink", NS)))
         for name in ("Ordo Malleus", "Ordo Xenos", "Ordo Hereticus"):
             entry = self.cat.find(f".//cat:selectionEntry[@name='{name}']", NS)
