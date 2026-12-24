@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<catalogue id="a6c0a1e0-0001-4a01-8000-000000000100" name="Acolyte Retinue" revision="1" battleScribeVersion="2.03" gameSystemId="a6c0a1e0-0001-4a01-8000-000000000001" xmlns="http://www.battlescribe.net/schema/catalogueSchema">
+  <publications/>
+  <costTypes/>
+  <entryLinks/>
+  <selectionEntries>
+    <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000110" name="Acolyte Leader" type="unit">
+      <profiles>
+        <profile id="a6c0a1e0-0001-4a01-8000-000000000111" name="Acolyte (Level 0)" typeId="a6c0a1e0-0001-4a01-8000-000000000010" typeName="Acolyte Profile">
+          <characteristics>
+            <characteristic name="M">6&quot;</characteristic>
+            <characteristic name="APL">2</characteristic>
+            <characteristic name="BS">4+</characteristic>
+            <characteristic name="WS">4+</characteristic>
+            <characteristic name="SV">6+</characteristic>
+            <characteristic name="W">8</characteristic>
+            <characteristic name="Level">0</characteristic>
+            <characteristic name="XP">0</characteristic>
+            <characteristic name="Follower Capacity">3</characteristic>
+            <characteristic name="Wargear Capacity">4</characteristic>
+          </characteristics>
+        </profile>
+      </profiles>
+      <rules>
+        <rule id="a6c0a1e0-0001-4a01-8000-000000000112" name="Leader record">
+          <description>The Retinue has exactly one Acolyte leader. Select one Ordo, one path (Puritan or Radical), and one background in the source-data rules. Automated choice restrictions and progression calculations are not yet wired into this prototype catalogue.</description>
+        </rule>
+      </rules>
+      <categoryLinks>
+        <categoryLink id="a6c0a1e0-0001-4a01-8000-000000000113" name="Retinue" targetId="a6c0a1e0-0001-4a01-8000-000000000051" primary="true"/>
+      </categoryLinks>
+    </selectionEntry>
+  </selectionEntries>
+  <rules/>
+  <infoLinks/>
+  <sharedSelectionEntries/>
+  <sharedSelectionEntryGroups/>
+  <sharedProfiles/>
+</catalogue>
