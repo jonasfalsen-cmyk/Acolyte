@@ -37,6 +37,15 @@
       <categoryLinks>
         <categoryLink id="a6c0a1e0-0001-4a01-8000-000000000113" name="Retinue" targetId="a6c0a1e0-0001-4a01-8000-000000000051" primary="true"/>
       </categoryLinks>
+      <entryLinks>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001810" name="Ordo choices" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000401" type="selectionEntryGroup"/>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001811" name="Path choices" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000402" type="selectionEntryGroup"/>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001812" name="Background choices" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000403" type="selectionEntryGroup"/>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001813" name="Draft Followers — provisional reference data" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000690" type="selectionEntryGroup"/>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001814" name="Draft Wargear — reference WP only" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-0000000001299" type="selectionEntryGroup"/>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001815" name="Draft Basic Equipment — reference EP only" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-0000000001399" type="selectionEntryGroup"/>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001816" name="Draft Rare Equipment — reference EP only" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-0000000001499" type="selectionEntryGroup"/>
+      </entryLinks>
     </selectionEntry>
   </selectionEntries>
   <selectionEntryGroups>
