@@ -5,8 +5,7 @@
     <costType id="a6c0a1e0-0001-4a01-8000-000000000002" name="EP" defaultCostLimit="0" hidden="false"/>
     <costType id="a6c0a1e0-0001-4a01-8000-000000001301" name="Reference EP (provisional)" defaultCostLimit="0" hidden="false"/>
     <costType id="a6c0a1e0-0001-4a01-8000-000000001302" name="Reference WP (provisional)" defaultCostLimit="0" hidden="false"/>
-  </costTypes>
-  <entryLinks/>
+</costTypes>
   <forceEntries>
     <forceEntry id="a6c0a1e0-0001-4a01-8000-000000000180" name="Acolyte Retinue" hidden="false">
       <categoryLinks>
@@ -59,7 +58,11 @@
       </entryLinks>
     </selectionEntry>
   </selectionEntries>
-  <selectionEntryGroups>
+  <entryLinks/>
+  <rules/>
+  <infoLinks/>
+  <sharedSelectionEntries/>
+  <sharedSelectionEntryGroups>
     <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000000401" name="Ordo (choose one)" hidden="false" collective="false">
       <constraints>
         <constraint id="a6c0a1e0-0001-4a01-8000-000000000411" type="min" value="1" field="selections" scope="parent" shared="false" includeChildSelections="true"/>
@@ -257,11 +260,6 @@
       <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000001528" name="Tome of Denunciation" hidden="false" collective="false" type="upgrade"><costs><cost name="Reference EP (provisional)" typeId="a6c0a1e0-0001-4a01-8000-000000001301" value="2"/></costs><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001529" name="Provisional reference cost"><description>Temporary Reference EP (provisional) cost transcribed from killteam.ru Acolyte-KT3. This is not the user's final Wargear Capacity or EP cost. Confirm eligibility, cost, effects, and restrictions against the Acolyte V3 Equipment Rules before rules validation.</description></rule></rules></selectionEntry>
       <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000001530" name="Tome of Sanctification" hidden="false" collective="false" type="upgrade"><costs><cost name="Reference EP (provisional)" typeId="a6c0a1e0-0001-4a01-8000-000000001301" value="2"/></costs><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001531" name="Provisional reference cost"><description>Temporary Reference EP (provisional) cost transcribed from killteam.ru Acolyte-KT3. This is not the user's final Wargear Capacity or EP cost. Confirm eligibility, cost, effects, and restrictions against the Acolyte V3 Equipment Rules before rules validation.</description></rule></rules></selectionEntry>
     </selectionEntries></selectionEntryGroup>
-  </selectionEntryGroups>
-  <rules/>
-  <infoLinks/>
-  <sharedSelectionEntries/>
-  <sharedSelectionEntryGroups/>
+  </sharedSelectionEntryGroups>
   <sharedProfiles/>
-  
-</catalogue>
+  </catalogue>
