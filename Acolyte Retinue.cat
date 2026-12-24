@@ -31,6 +31,7 @@
         <rule id="a6c0a1e0-0001-4a01-8000-000000000213" name="Background: Pariah"><description>May choose any primary specialism except PSYKER. Creeping Dread: other operatives without MACHINE within 3 inches worsen BS/WS as if injured. Psychic Abomination: operatives within 6 inches cannot perform psychic actions; this operative cannot be targeted or affected by psychic actions. Untouchable: non-MACHINE Followers require +1 Follower Capacity to join this Retinue.</description></rule>
         <rule id="a6c0a1e0-0001-4a01-8000-000000000214" name="Background: Military"><description>Primary Battle Honour specialism: MARKSMAN. Commanding: when this operative is activated, select another ready friendly ACOLYTE RETINUE operative within 6 inches and Visible. After this operative’s activation ends, activate that operative.</description></rule>
         <rule id="a6c0a1e0-0001-4a01-8000-000000000215" name="Background: Tech-Adept"><description>Primary Battle Honour specialism: STAUNCH. Admech Training: once per turning point, perform a Mission Action for one fewer AP, to a minimum of 0. Improved Cogitator: the Acolyte may field two Servo-Skulls; the second costs one fewer EP.</description></rule>
+        <rule id="a6c0a1e0-0001-4a01-8000-000000000230" name="Common Followers"><description>Any Follower not explicitly designated as Ordo-specific by the source rules is a Common Follower and is available to every Ordo (Malleus, Xenos, and Hereticus) and both paths (Puritan and Radical). Common Followers do not require an Ordo/path access-matrix entry. All other recruitment requirements, capacity costs, keywords, and equipment restrictions still apply. Do not infer Ordo specificity from a Follower's name, theme, faction, or keywords.</description></rule>
         <rule id="a6c0a1e0-0001-4a01-8000-000000000220" name="Acolyte Advancement"><description>Level 0: 0 XP, starting values. Level 1: 25 XP, choose 1 Tactical Ploy. Level 2: 50 XP, +1 BS or WS. Level 3: 100 XP, 1 random Battle Honour (primary specialism). Level 4: 150 XP, +1 Follower Capacity and +1 Wargear Capacity. Level 5: 200 XP, choose 1 Strategic Ploy. Level 6: 275 XP, +1 W. Level 7: 350 XP, 1 random Battle Honour (random specialism). Level 8: 425 XP, +1 Follower Capacity and +1 Wargear Capacity. Level 9: 500 XP, choose 1 Tactical Ploy. Level 10: 600 XP, +1 M and +1 BS or WS. Level 11: 700 XP, 1 random Battle Honour (specialism of choice). Level 12: 800 XP, +1 Follower Capacity and +1 Wargear Capacity. Level 13: 900 XP, choose 1 Strategic Ploy. Level 14: 1000 XP, +1 W. Level 15: 1150 XP, choose 1 Battle Honour (primary specialism). Level 16: 1300 XP, +1 Follower Capacity and +1 Wargear Capacity. Level 17: 1450 XP, choose 1 Strategic or Tactical Ploy. Level 18: 1600 XP, +1 BS or WS. Level 19: 1800 XP, choose 1 Battle Honour (any specialism). Level 20+: 2000 XP, +1 APL, +1 Follower Capacity and +1 Wargear Capacity. Each further level threshold and repeated level-20 advancement requires confirmation against the campaign rules before automation.</description></rule>
       </rules>
       <categoryLinks>
@@ -46,13 +47,13 @@
       </constraints>
       <selectionEntries>
         <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000301" name="Ordo Malleus" hidden="false" collective="false" type="upgrade">
-          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000301" name="Ordo Malleus"><description>The Daemon Hunters. Ordo-specific Puritan and Radical access is documented in the Ordo Malleus rule on the Acolyte Leader.</description></rule></rules>
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000601" name="Ordo Malleus"><description>The Daemon Hunters. Ordo-specific Puritan and Radical access is documented in the Ordo Malleus rule on the Acolyte Leader.</description></rule></rules>
         </selectionEntry>
         <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000302" name="Ordo Xenos" hidden="false" collective="false" type="upgrade">
-          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000302" name="Ordo Xenos"><description>The Alien Hunters. Ordo-specific Puritan and Radical access is documented in the Ordo Xenos rule on the Acolyte Leader.</description></rule></rules>
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000602" name="Ordo Xenos"><description>The Alien Hunters. Ordo-specific Puritan and Radical access is documented in the Ordo Xenos rule on the Acolyte Leader.</description></rule></rules>
         </selectionEntry>
         <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000303" name="Ordo Hereticus" hidden="false" collective="false" type="upgrade">
-          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000303" name="Ordo Hereticus"><description>The Witch Hunters. Ordo-specific Puritan and Radical access is documented in the Ordo Hereticus rule on the Acolyte Leader.</description></rule></rules>
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000603" name="Ordo Hereticus"><description>The Witch Hunters. Ordo-specific Puritan and Radical access is documented in the Ordo Hereticus rule on the Acolyte Leader.</description></rule></rules>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
@@ -63,10 +64,10 @@
       </constraints>
       <selectionEntries>
         <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000311" name="Puritan" hidden="false" collective="false" type="upgrade">
-          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000311" name="Puritan"><description>Select the Puritan path for the chosen Ordo.</description></rule></rules>
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000611" name="Puritan"><description>Select the Puritan path for the chosen Ordo.</description></rule></rules>
         </selectionEntry>
         <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000312" name="Radical" hidden="false" collective="false" type="upgrade">
-          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000312" name="Radical"><description>Select the Radical path for the chosen Ordo. Radical exclusions and replacements are described by the chosen Ordo rule.</description></rule></rules>
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000612" name="Radical"><description>Select the Radical path for the chosen Ordo. Radical exclusions and replacements are described by the chosen Ordo rule.</description></rule></rules>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
@@ -77,22 +78,22 @@
       </constraints>
       <selectionEntries>
         <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000321" name="Criminal" hidden="false" collective="false" type="upgrade">
-          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000321" name="Criminal"><description>Primary specialism SCOUT. Slippery: Fall Back costs one fewer AP, minimum 1.</description></rule></rules>
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000621" name="Criminal"><description>Primary specialism SCOUT. Slippery: Fall Back costs one fewer AP, minimum 1.</description></rule></rules>
         </selectionEntry>
         <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000322" name="Frateris Militia" hidden="false" collective="false" type="upgrade">
-          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000322" name="Frateris Militia"><description>Primary specialism COMBAT. Zealous: when this operative would lose a wound, roll D6; on 6+ the wound is not lost.</description></rule></rules>
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000622" name="Frateris Militia"><description>Primary specialism COMBAT. Zealous: when this operative would lose a wound, roll D6; on 6+ the wound is not lost.</description></rule></rules>
         </selectionEntry>
         <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000323" name="Latent Psyker" hidden="false" collective="false" type="upgrade">
-          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000323" name="Latent Psyker"><description>Primary specialism PSYKER. Prescient: once per scenario, draw a second scenario card and shuffle the original back; inspect location/target before deciding, without resolving impact.</description></rule></rules>
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000623" name="Latent Psyker"><description>Primary specialism PSYKER. Prescient: once per scenario, draw a second scenario card and shuffle the original back; inspect location/target before deciding, without resolving impact.</description></rule></rules>
         </selectionEntry>
         <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000324" name="Pariah" hidden="false" collective="false" type="upgrade">
-          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000324" name="Pariah"><description>Choose any primary specialism except PSYKER. Creeping Dread: non-MACHINE operatives within 3 inches worsen BS/WS as if injured. Psychic Abomination: operatives within 6 inches cannot perform psychic actions; this operative cannot be targeted or affected by psychic actions. Untouchable: non-MACHINE Followers cost +1 Follower Capacity.</description></rule></rules>
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000624" name="Pariah"><description>Choose any primary specialism except PSYKER. Creeping Dread: non-MACHINE operatives within 3 inches worsen BS/WS as if injured. Psychic Abomination: operatives within 6 inches cannot perform psychic actions; this operative cannot be targeted or affected by psychic actions. Untouchable: non-MACHINE Followers cost +1 Follower Capacity.</description></rule></rules>
         </selectionEntry>
         <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000325" name="Military" hidden="false" collective="false" type="upgrade">
-          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000325" name="Military"><description>Primary specialism MARKSMAN. Commanding: when activated, select another ready friendly ACOLYTE RETINUE operative within 6 inches and Visible; activate it after this operative's activation.</description></rule></rules>
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000625" name="Military"><description>Primary specialism MARKSMAN. Commanding: when activated, select another ready friendly ACOLYTE RETINUE operative within 6 inches and Visible; activate it after this operative's activation.</description></rule></rules>
         </selectionEntry>
         <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000326" name="Tech-Adept" hidden="false" collective="false" type="upgrade">
-          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000326" name="Tech-Adept"><description>Primary specialism STAUNCH. Admech Training: once per turning point, perform a Mission Action for one fewer AP, minimum 0. Improved Cogitator: may field two Servo-Skulls; the second costs one fewer EP.</description></rule></rules>
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000626" name="Tech-Adept"><description>Primary specialism STAUNCH. Admech Training: once per turning point, perform a Mission Action for one fewer AP, minimum 0. Improved Cogitator: may field two Servo-Skulls; the second costs one fewer EP.</description></rule></rules>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
