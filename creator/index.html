@@ -18,7 +18,7 @@
 <label>XP total<input id="xp" type="number" min="0"></label><label>Current level<input id="level" type="number" min="0" max="20"></label>
 <label>Shared EP allowance<input id="epAllowance" type="number" min="0" placeholder="Set from campaign rules"></label><label>Shared EP spent<input id="epSpent" type="number" min="0" placeholder="Calculated from assigned items"></label>
 </div><h3>Leader profile & advancement choices</h3><div class="stats" id="leaderStats"></div>
-<div class="grid" style="margin-top:12px"><label>BS advances<input id="bsAdv" type="number" min="0" max="3"></label><label>WS advances<input id="wsAdv" type="number" min="0" max="3"></label><label>Wound advances<input id="wAdv" type="number" min="0" max="2"></label><label>Movement advances<input id="moveAdv" type="number" min="0" max="1"></label><label>APL advances<input id="aplAdv" type="number" min="0" max="1"></label></div>
+<div class="grid" style="margin-top:12px"><label>BS advances<input id="bsAdv" type="number" min="0" max="3"></label><label>WS advances<input id="wsAdv" type="number" min="0" max="3"></label></div>
 <label style="margin-top:10px">Advancement notes / Battle Honours / ploys<textarea id="advNotes" placeholder="Record each earned choice and its effect here."></textarea></label>
 <div class="stats" style="margin-top:12px"><div class="stat"><small>Follower Capacity (shared)</small><strong id="fc"></strong></div><div class="stat"><small>Follower Capacity used</small><strong id="fcUsed"></strong></div><div class="stat"><small>Remaining</small><strong id="fcLeft"></strong></div><div class="stat"><small>Shared EP total</small><strong id="epTotal"></strong></div></div>
 <div id="rosterWarnings" class="muted" style="margin-top:10px"></div>
@@ -52,7 +52,7 @@ function num(v){return Math.max(0,Number(v)||0);}
 function levelFromXp(x){let l=0;XP.forEach((v,i)=>{if(x>=v)l=i});return l;}
 function cap(){return 3+[4,8,12,16,20].filter(x=>state.leader.level>=x).length;}
 function leaderWc(){return 4+[4,8,12,16,20].filter(x=>state.leader.level>=x).length;}
-function leaderProfile(){return {move:6+state.leader.moveAdv,apl:2+state.leader.aplAdv,bs:Math.max(2,4-state.leader.bsAdv),ws:Math.max(2,4-state.leader.wsAdv),save:6,wounds:8+state.leader.wAdv};}
+function leaderProfile(){return {move:6+(state.leader.level>=10?1:0),apl:2+(state.leader.level>=20?1:0),bs:Math.max(2,4-state.leader.bsAdv),ws:Math.max(2,4-state.leader.wsAdv),save:6,wounds:8+[6,14].filter(x=>state.leader.level>=x).length};}
 function refRecords(){return catalogue?.follower_reference_records||[];}
 function access(f){if(f.access_scope==="common")return {ok:true,label:"Common"};if(f.access_scope==="ordo_specific"){const ok=(f.allowed_ordo_paths||[]).some(a=>a.ordo===state.leader.ordo&&a.path===state.leader.path);return {ok,label:ok?"Ordo-specific · permitted":"Ordo-specific · unavailable"};}return {ok:null,label:"Unclassified · draft only"};}
 function gearWcCost(g){return g.wcCost===""||g.wcCost==null?null:Number(g.wcCost);}
@@ -60,7 +60,7 @@ function opWcUsed(op){return (op.wargear||[]).reduce((s,g)=>s+(gearWcCost(g)??0)
 function epUsed(){return state.retinueEquipment.reduce((s,g)=>s+(g.epCost===""||g.epCost==null?0:Number(g.epCost)),0);}
 function followerUsed(){return state.followers.reduce((s,f)=>s+num(f.fcCost),0);}
 function bind(){const l=state.leader; $("retinueName").value=state.name;$("leaderName").value=l.name;$("ordo").value=l.ordo;$("path").value=l.path;$("background").value=l.background;$("xp").value=l.xp;$("level").value=l.level;
-["bsAdv","wsAdv","wAdv","moveAdv","aplAdv","advNotes"].forEach(k=>$(k).value=l[k]??"");
+["bsAdv","wsAdv","advNotes"].forEach(k=>$(k).value=l[k]??"");
 $("epAllowance").value=state.epAllowance??"";$("epSpent").value=epUsed();
 }
 function persist(){state.updated=new Date().toISOString();try{localStorage.setItem("acolyteRetinueCampaign",JSON.stringify(state));}catch(e){}render();}
@@ -85,7 +85,7 @@ $("gameHistory").innerHTML=state.games.slice().reverse().map(g=>'<div class="row
 }
 function buildSave(){return {...state,leader:{...state.leader,profile:leaderProfile(),followerCapacity:cap(),wargearCapacity:leaderWc()},resourceLedger:{followerCapacity:{available:cap(),used:followerUsed()},retinueEP:{spent:epUsed(),allowance:state.epAllowance??null},wargearCapacity:state.followers.map(f=>({operative:f.name,available:f.wc??null,used:opWcUsed(f)}))},validation:{status:"draft_not_rules_validated",notes:"Prototype campaign save. Provisional catalogue entries and unknown rule fields require source confirmation."}};}
 function render(){bind();renderLeader();renderFollowerChoices();renderOperatives();renderCampaign();$("savePreview").textContent=JSON.stringify(buildSave(),null,2);}
-function wireInputs(){const pairs={retinueName:v=>state.name=v,leaderName:v=>state.leader.name=v,ordo:v=>state.leader.ordo=v,path:v=>state.leader.path=v,background:v=>state.leader.background=v,xp:v=>state.leader.xp=num(v),level:v=>state.leader.level=Math.min(20,num(v)),epAllowance:v=>state.epAllowance=v===""?"":num(v),bsAdv:v=>state.leader.bsAdv=Math.min(3,num(v)),wsAdv:v=>state.leader.wsAdv=Math.min(3,num(v)),wAdv:v=>state.leader.wAdv=Math.min(2,num(v)),moveAdv:v=>state.leader.moveAdv=Math.min(1,num(v)),aplAdv:v=>state.leader.aplAdv=Math.min(1,num(v)),advNotes:v=>state.leader.advNotes=v};Object.entries(pairs).forEach(([id,fn])=>$(id).onchange=e=>{fn(e.target.value);persist();});$("epSpent").disabled=true;}
+function wireInputs(){const pairs={retinueName:v=>state.name=v,leaderName:v=>state.leader.name=v,ordo:v=>state.leader.ordo=v,path:v=>state.leader.path=v,background:v=>state.leader.background=v,xp:v=>state.leader.xp=num(v),level:v=>state.leader.level=Math.min(20,num(v)),epAllowance:v=>state.epAllowance=v===""?"":num(v),bsAdv:v=>state.leader.bsAdv=Math.min(3,num(v)),wsAdv:v=>state.leader.wsAdv=Math.min(3,num(v)),advNotes:v=>state.leader.advNotes=v};Object.entries(pairs).forEach(([id,fn])=>$(id).onchange=e=>{fn(e.target.value);persist();});$("epSpent").disabled=true;}
 function events(){document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.id==="tab-"+b.dataset.tab));});
 $("addFollower").onclick=()=>{const id=$("followerChoice").value;let r=refRecords().find(x=>x.id===id);if(!r||access(r).ok===false)return;state.followers.push({id:r.id,name:$("newFollowerName").value.trim()||r.name,fcCost:"",wc:"",keywords:"",wargear:[],accessScope:r.access_scope||"unknown",accessLabel:access(r).label,referenceCapacity:r.reference_equipment_capacity??null,sourceStatus:"provisional_reference",profile:r.profile});$("newFollowerName").value="";persist();};
 $("addCustomFollower").onclick=()=>{state.followers.push({id:"custom-"+Date.now(),name:$("newFollowerName").value.trim()||"New Follower",fcCost:"",wc:"",keywords:"",wargear:[],accessScope:"unknown",accessLabel:"Unclassified · draft only",sourceStatus:"custom_pending_source",profile:{}});$("newFollowerName").value="";persist();};
