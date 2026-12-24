@@ -15,7 +15,8 @@
       "An unavailable option must not be selectable; descriptive warnings alone are insufficient.",
       "Shared/non-Ordo equipment is not restricted by this matrix unless a separate rule says otherwise.",
       "Ordo-specific unique Followers are recorded separately from allied Auxiliaries: do not count Auxiliaries as persistent Retinue members.",
-      "Changing Ordo during a campaign removes former-Ordo benefits, equipment, Followers, and experience gained by those Followers."
+      "Changing Ordo during a campaign removes former-Ordo benefits, equipment, Followers, and experience gained by those Followers.",
+      "Puritan-access inheritance is only asserted where the source rules explicitly say so; do not assume it for another Ordo."
     ],
     "terms": {
       "auxiliary": "Scenario-level asset; not a persistent roster member, does not gain XP, and cannot change default wargear.",
@@ -153,8 +154,7 @@
               "ep": 3,
               "status": "available"
             }
-          ],
-          "inherits_puritan_access": true
+          ]
         }
       }
     },
@@ -217,8 +217,7 @@
               "ep": 2,
               "status": "available"
             }
-          ],
-          "inherits_puritan_access": true
+          ]
         }
       }
     }
