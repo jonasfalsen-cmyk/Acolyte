@@ -23,6 +23,10 @@ Common access does not exempt a Follower from other rules. Capacity, Pariah surc
 - `roster_builder_access_tests.json` — acceptance cases for all six Ordo/path combinations and core resource/access invariants.
 - `roster_validation_cases.json` — explicit expected outcomes for common-Follower access across Ordos, unresolved classifications, Pariah surcharge, resource separation, leader cardinality, and auxiliary restrictions.
 
+## Executable checks
+
+Run `python -m unittest discover -s tests -v` from the repository root to execute the follower-access contract tests in `tests/test_follower_access.py`. The tests cover all six Ordo/path combinations for common Followers, explicit Ordo-specific access, unresolved classifications, Pariah capacity surcharge, Auxiliary separation, and independent Wargear Capacity/EP accounting.
+
 ## Resource separation
 
 - Follower Capacity is a Retinue-wide pool for persistent Followers.
