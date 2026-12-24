@@ -29,6 +29,9 @@
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000037" name="Wargear Capacity"/>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000038" name="Follower Capacity Cost"/>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000039" name="Keywords"/>
+        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000046" name="Reference Hit (provisional)"/>
+        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000047" name="Reference Equipment Capacity (provisional)"/>
+        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000048" name="Source Status"/>
       </characteristics>
     </profileType>
     <profileType id="a6c0a1e0-0001-4a01-8000-000000000040" name="Weapon Profile">
