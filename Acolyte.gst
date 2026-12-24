@@ -35,7 +35,9 @@
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000047" name="Reference Equipment Capacity (provisional)"/>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000048" name="Source Status"/>
       </characteristics>
-    </profileType>
+    
+        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000091" name="Level"/>
+        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000092" name="XP"/></profileType>
     <profileType id="a6c0a1e0-0001-4a01-8000-000000000040" name="Weapon Profile">
       <characteristics>
         <characteristic id="a6c0a1e0-0001-4a01-8000-000000000041" name="Range"/>
