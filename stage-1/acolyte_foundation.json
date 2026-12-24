@@ -3,7 +3,7 @@
   "project": {
     "name": "Acolyte V3",
     "stage": 1,
-    "purpose": "KT21-based Acolyte Retinue leader creation and progression source data",
+    "purpose": "Standalone Acolyte V3 Retinue leader creation and progression source data",
     "note": "Not a directly importable New Recruit catalogue."
   },
   "leader": {
