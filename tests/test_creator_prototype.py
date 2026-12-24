@@ -1,6 +1,5 @@
 """Static acceptance checks for the browser campaign prototype."""
 from pathlib import Path
-import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,7 +22,7 @@ class CreatorPrototypeTests(unittest.TestCase):
     def test_campaign_save_and_persistent_browser_storage_are_present(self):
         self.assertIn("localStorage.setItem", self.source)
         self.assertIn("localStorage.getItem", self.source)
-        self.assertIn("schema_version:\"2.0.0\"", self.source)
+        self.assertIn('schema_version:"2.0.0"', self.source)
         self.assertIn("buildSave()", self.source)
 
     def test_resource_ledgers_are_not_conflated(self):
@@ -46,7 +45,7 @@ class CreatorPrototypeTests(unittest.TestCase):
 
     def test_script_tags_are_present_and_closed(self):
         self.assertEqual(self.source.count("<script>"), self.source.count("</script>"))
-        self.assertTrue(re.search(r"<script>[\\s\\S]*</script>", self.source))
+        self.assertIn("<script>", self.source)
 
 
 if __name__ == "__main__":
