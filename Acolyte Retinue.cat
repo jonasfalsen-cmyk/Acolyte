@@ -97,13 +97,7 @@
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
-  </selectionEntryGroups>
-  <rules/>
-  <infoLinks/>
-  <sharedSelectionEntries/>
-  <sharedSelectionEntryGroups/>
-  <sharedProfiles/>
-  <selectionEntryGroups>
+  
     <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000000690" name="Draft Followers — provisional reference data" hidden="false" collective="false">
       <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000691" name="Draft-only follower pool"><description>All entries in this group are provisional placeholders from killteam.ru. They are provided to exercise the character creator layout only. Confirm each follower's identity, profile, access scope, capacity cost, creation choices, abilities, and default wargear against the user's Acolyte V3 rules before release. Blank BS/WS and follower capacity cost fields are intentionally unresolved.</description></rule></rules>
       <selectionEntries>
@@ -142,4 +136,10 @@
       </selectionEntries>
     </selectionEntryGroup>
   </selectionEntryGroups>
+  <rules/>
+  <infoLinks/>
+  <sharedSelectionEntries/>
+  <sharedSelectionEntryGroups/>
+  <sharedProfiles/>
+  
 </catalogue>
