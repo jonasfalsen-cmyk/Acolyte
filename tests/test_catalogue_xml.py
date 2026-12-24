@@ -81,6 +81,31 @@ class CatalogueStructureTests(unittest.TestCase):
             self.assertEqual(limits.get("min"), "1")
             self.assertEqual(limits.get("max"), "1")
 
+
+    def test_provisional_follower_pool_has_eight_draft_entries(self):
+        groups = self.cat.findall(".//cat:selectionEntryGroup", NS)
+        pool = next(group for group in groups if group.attrib.get("name") == "Draft Followers — provisional reference data")
+        entries = pool.findall("./cat:selectionEntries/cat:selectionEntry", NS)
+        self.assertEqual(len(entries), 8)
+        for entry in entries:
+            self.assertTrue(any(rule.attrib.get("name") == "Provisional reference data — not authoritative" for rule in entry.findall(".//cat:rule", NS)))
+
+    def test_provisional_equipment_groups_are_present_and_counted(self):
+        groups = {group.attrib.get("name"): group for group in self.cat.findall(".//cat:selectionEntryGroup", NS)}
+        expected = {
+            "Draft Wargear — reference WP only": 38,
+            "Draft Basic Equipment — reference EP only": 31,
+            "Draft Rare Equipment — reference EP only": 11,
+        }
+        for name, count in expected.items():
+            self.assertIn(name, groups)
+            entries = groups[name].findall("./cat:selectionEntries/cat:selectionEntry", NS)
+            self.assertEqual(len(entries), count)
+
+    def test_reference_cost_types_are_separate_from_authoritative_ep(self):
+        names = {item.attrib["name"] for item in self.gst.findall(".//gst:costType", NS)}
+        self.assertTrue({"EP", "Reference EP (provisional)", "Reference WP (provisional)"}.issubset(names))
+
     def test_common_follower_rule_is_present(self):
         rules = self.cat.findall(".//cat:rule", NS)
         self.assertTrue(any(rule.attrib.get("name") == "Common Followers" for rule in rules))
