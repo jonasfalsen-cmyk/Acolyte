@@ -53,6 +53,16 @@ class CatalogueStructureTests(unittest.TestCase):
         }
         self.assertTrue(used_type_ids.issubset(profile_type_ids))
 
+    def test_game_system_profile_types_use_characteristic_types_schema(self):
+        profile_types = self.gst.findall("./gst:profileTypes/gst:profileType", NS)
+        self.assertGreater(len(profile_types), 0)
+        for profile_type in profile_types:
+            self.assertIsNotNone(
+                profile_type.find("./gst:characteristicTypes", NS),
+                profile_type.attrib.get("name"),
+            )
+            self.assertIsNone(profile_type.find("./gst:characteristics", NS))
+
     def test_operative_profile_has_resource_and_keyword_fields(self):
         operative = next(
             item for item in self.gst.findall(".//gst:profileType", NS)
@@ -60,7 +70,7 @@ class CatalogueStructureTests(unittest.TestCase):
         )
         names = {
             item.attrib["name"]
-            for item in operative.findall(".//gst:characteristic", NS)
+            for item in operative.findall("./gst:characteristicTypes/gst:characteristicType", NS)
         }
         self.assertTrue({
             "Wargear Capacity", "Follower Capacity Cost", "Keywords", "Level", "XP"
