@@ -10,6 +10,7 @@ This folder contains the first independent Acolyte V3 BattleScribe/New Recruit c
 No Kill Team 2021 catalogue, faction file, profile, weapon entry, or game rule is imported. The catalogue format is used only as New Recruit's data interchange format.
 
 ## Ordo access and follower data (Stage 2)
+The six Ordo/path combinations have expected outcomes in `../stage-2/ordo_access_tests.json`. A blank follower record template is provided in `../stage-2/follower_catalogue.template.json`; null values are intentional until transcribed from the source rules.
 `../stage-2/ordo_access_matrix.json` is the authoritative access matrix: Ordo determines allied Auxiliary and unique equipment availability, while Puritan/Radical modifies that access and can exclude or replace options. The builder must hide unavailable choices and validate saved rosters against the selected Ordo/path. `../stage-2/follower_framework.json` defines the follower data contract and keeps Retinue Follower Capacity, per-operative Wargear Capacity, and shared Retinue EP separate.
 
 ## Prototype status
