@@ -178,7 +178,7 @@ class CatalogueStructureTests(unittest.TestCase):
         groups = self.cat.findall(".//cat:selectionEntryGroup", NS)
         by_name = {group.attrib["name"]: group for group in groups}
         for name in (
-            "Ordo (choose one)", "Path (choose one)", "Background (choose one)"
+            "Ordo — choose once at creation", "Path — choose once at creation", "Background — choose once at creation"
         ):
             self.assertIn(name, by_name)
             constraints = by_name[name].findall("./cat:constraints/cat:constraint", NS)
