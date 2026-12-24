@@ -46,9 +46,13 @@ The catalogue now exposes eight draft Follower entries imported from `../referen
 
 ## Draft equipment creator pools
 
-The catalogue exposes 38 provisional Wargear entries, 31 provisional Basic Equipment entries, and 11 provisional Rare Equipment entries from the temporary reference index. Reference WP and reference EP use dedicated New Recruit cost types, deliberately separate from the authoritative Acolyte EP cost type and the per-operative Wargear Capacity field. These costs are layout placeholders only; do not use them to validate a roster. Equipment effects, eligibility, quantity limits, and the user's final costs remain pending transcription from the Acolyte V3 Equipment Rules.
+The catalogue exposes 38 provisional Wargear entries, 31 provisional Basic Equipment entries, and 11 provisional Rare Equipment entries from the temporary reference index. Wargear is separated into Armor, Pistols, Ranged Weapons, and Melee Weapons; each operative has its own links to those categories plus Equipment and Rare Items. The visible item names carry a trailing asterisk after their reference cost (for example, Boltgun (3*)) so the temporary values cannot be mistaken for confirmed Acolyte V3 costs. Reference WP and reference EP use dedicated New Recruit cost types, deliberately separate from authoritative EP and per-operative Wargear Capacity. Do not use the reference values to validate a roster.
 
-The Ordo, path, background, draft Follower, Wargear, and equipment selection groups are linked from the Acolyte Leader entry so they appear as its creator options in the catalogue structure.
+The Retinue force now carries a required Ordo choice at the top. Puritan/Radical is nested under each Ordo. The Acolyte Leader remains a single root unit entry and has a Background choice; its obsolete separate Path choice has been removed. The eight provisional Followers remain separate root links. Each operative has its own six equipment-category links.
+
+Weapon-upgrade candidates are still in the Equipment category. Their exact compatibility with individual weapons has not yet been transcribed from the Acolyte V3 Equipment Rules, so no upgrade is automatically attached to a weapon yet. Do not assume every listed upgrade is compatible with every weapon. Follower-specific equipment restrictions, item effects, quantity limits, and final costs also remain pending source transcription.
+
+New Recruit's changelog documents collapsible categories and a Display Group field for subheadings, but this catalogue's actual category behaviour and automatic Ordo minimum-fill still require an in-app Builder test after updating the game. The structural tests validate XML structure and links only; they do not prove the rendered UI or conditional eligibility.
 
 
 ## Campaign companion
