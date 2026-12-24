@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<catalogue id="a6c0a1e0-0001-4a01-8000-000000000100" name="Acolyte Retinue" revision="1" battleScribeVersion="2.03" gameSystemId="a6c0a1e0-0001-4a01-8000-000000000001" xmlns="http://www.battlescribe.net/schema/catalogueSchema">
+<catalogue id="a6c0a1e0-0001-4a01-8000-000000000100" name="Acolyte Retinue" revision="2" battleScribeVersion="2.03" gameSystemId="a6c0a1e0-0001-4a01-8000-000000000001" xmlns="http://www.battlescribe.net/schema/catalogueSchema">
   <publications/>
   <costTypes/>
   <entryLinks/>
@@ -38,6 +38,65 @@
       </categoryLinks>
     </selectionEntry>
   </selectionEntries>
+  <selectionEntryGroups>
+    <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000000401" name="Ordo (choose one)" hidden="false" collective="false">
+      <constraints>
+        <constraint id="a6c0a1e0-0001-4a01-8000-00000000-01" type="min" value="1" field="selections" scope="parent" shared="false" includeChildSelections="true"/>
+        <constraint id="a6c0a1e0-0001-4a01-8000-00000000-02" type="max" value="1" field="selections" scope="parent" shared="false" includeChildSelections="true"/>
+      </constraints>
+      <selectionEntries>
+        <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000301" name="Ordo Malleus" hidden="false" collective="false" type="upgrade">
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000301" name="Ordo Malleus"><description>The Daemon Hunters. Ordo-specific Puritan and Radical access is documented in the Ordo Malleus rule on the Acolyte Leader.</description></rule></rules>
+        </selectionEntry>
+        <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000302" name="Ordo Xenos" hidden="false" collective="false" type="upgrade">
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000302" name="Ordo Xenos"><description>The Alien Hunters. Ordo-specific Puritan and Radical access is documented in the Ordo Xenos rule on the Acolyte Leader.</description></rule></rules>
+        </selectionEntry>
+        <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000303" name="Ordo Hereticus" hidden="false" collective="false" type="upgrade">
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000303" name="Ordo Hereticus"><description>The Witch Hunters. Ordo-specific Puritan and Radical access is documented in the Ordo Hereticus rule on the Acolyte Leader.</description></rule></rules>
+        </selectionEntry>
+      </selectionEntries>
+    </selectionEntryGroup>
+    <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000000402" name="Path (choose one)" hidden="false" collective="false">
+      <constraints>
+        <constraint id="a6c0a1e0-0001-4a01-8000-00000000-01" type="min" value="1" field="selections" scope="parent" shared="false" includeChildSelections="true"/>
+        <constraint id="a6c0a1e0-0001-4a01-8000-00000000-02" type="max" value="1" field="selections" scope="parent" shared="false" includeChildSelections="true"/>
+      </constraints>
+      <selectionEntries>
+        <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000311" name="Puritan" hidden="false" collective="false" type="upgrade">
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000311" name="Puritan"><description>Select the Puritan path for the chosen Ordo.</description></rule></rules>
+        </selectionEntry>
+        <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000312" name="Radical" hidden="false" collective="false" type="upgrade">
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000312" name="Radical"><description>Select the Radical path for the chosen Ordo. Radical exclusions and replacements are described by the chosen Ordo rule.</description></rule></rules>
+        </selectionEntry>
+      </selectionEntries>
+    </selectionEntryGroup>
+    <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000000403" name="Background (choose one)" hidden="false" collective="false">
+      <constraints>
+        <constraint id="a6c0a1e0-0001-4a01-8000-00000000-01" type="min" value="1" field="selections" scope="parent" shared="false" includeChildSelections="true"/>
+        <constraint id="a6c0a1e0-0001-4a01-8000-00000000-02" type="max" value="1" field="selections" scope="parent" shared="false" includeChildSelections="true"/>
+      </constraints>
+      <selectionEntries>
+        <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000321" name="Criminal" hidden="false" collective="false" type="upgrade">
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000321" name="Criminal"><description>Primary specialism SCOUT. Slippery: Fall Back costs one fewer AP, minimum 1.</description></rule></rules>
+        </selectionEntry>
+        <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000322" name="Frateris Militia" hidden="false" collective="false" type="upgrade">
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000322" name="Frateris Militia"><description>Primary specialism COMBAT. Zealous: when this operative would lose a wound, roll D6; on 6+ the wound is not lost.</description></rule></rules>
+        </selectionEntry>
+        <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000323" name="Latent Psyker" hidden="false" collective="false" type="upgrade">
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000323" name="Latent Psyker"><description>Primary specialism PSYKER. Prescient: once per scenario, draw a second scenario card and shuffle the original back; inspect location/target before deciding, without resolving impact.</description></rule></rules>
+        </selectionEntry>
+        <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000324" name="Pariah" hidden="false" collective="false" type="upgrade">
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000324" name="Pariah"><description>Choose any primary specialism except PSYKER. Creeping Dread: non-MACHINE operatives within 3 inches worsen BS/WS as if injured. Psychic Abomination: operatives within 6 inches cannot perform psychic actions; this operative cannot be targeted or affected by psychic actions. Untouchable: non-MACHINE Followers cost +1 Follower Capacity.</description></rule></rules>
+        </selectionEntry>
+        <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000325" name="Military" hidden="false" collective="false" type="upgrade">
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000325" name="Military"><description>Primary specialism MARKSMAN. Commanding: when activated, select another ready friendly ACOLYTE RETINUE operative within 6 inches and Visible; activate it after this operative's activation.</description></rule></rules>
+        </selectionEntry>
+        <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000326" name="Tech-Adept" hidden="false" collective="false" type="upgrade">
+          <rules><rule id="a6c0a1e0-0001-4a01-8000-000000000326" name="Tech-Adept"><description>Primary specialism STAUNCH. Admech Training: once per turning point, perform a Mission Action for one fewer AP, minimum 0. Improved Cogitator: may field two Servo-Skulls; the second costs one fewer EP.</description></rule></rules>
+        </selectionEntry>
+      </selectionEntries>
+    </selectionEntryGroup>
+  </selectionEntryGroups>
   <rules/>
   <infoLinks/>
   <sharedSelectionEntries/>
