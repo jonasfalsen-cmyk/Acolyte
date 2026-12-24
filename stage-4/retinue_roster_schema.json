@@ -96,11 +96,38 @@
         "abilities",
         "xp",
         "level",
-        "source_status"
+        "source_status",
+        "access_scope",
+        "allowed_ordo_paths",
+        "access_evidence"
       ],
       "unknown_values": "null",
       "incomplete_records_allowed_in_draft": true,
-      "incomplete_records_valid_for_release": false
+      "incomplete_records_valid_for_release": false,
+      "access_validation": {
+        "common": {
+          "access_scope": "common",
+          "allowed_ordos": [
+            "malleus",
+            "xenos",
+            "hereticus"
+          ],
+          "allowed_paths": [
+            "puritan",
+            "radical"
+          ],
+          "matrix_entry_required": false
+        },
+        "ordo_specific": {
+          "access_scope": "ordo_specific",
+          "matrix_entry_required": true,
+          "rule": "Must have explicit allow record for selected Ordo/path."
+        },
+        "unresolved": {
+          "access_scope": null,
+          "rule": "Blocks rules validation; never silently default to common or Ordo-specific."
+        }
+      }
     },
     "equipment_selections": {
       "type": "array",
