@@ -36,3 +36,8 @@ The catalogue now exposes eight draft Follower entries imported from `../referen
 The catalogue exposes 38 provisional Wargear entries, 31 provisional Basic Equipment entries, and 11 provisional Rare Equipment entries from the temporary reference index. Reference WP and reference EP use dedicated New Recruit cost types, deliberately separate from the authoritative Acolyte EP cost type and the per-operative Wargear Capacity field. These costs are layout placeholders only; do not use them to validate a roster. Equipment effects, eligibility, quantity limits, and the user's final costs remain pending transcription from the Acolyte V3 Equipment Rules.
 
 The Ordo, path, background, draft Follower, Wargear, and equipment selection groups are linked from the Acolyte Leader entry so they appear as its creator options in the catalogue structure.
+
+
+## Campaign companion
+
+The browser-based campaign companion is documented in `../creator/README.md`. It supports persistent Follower instances, individual Wargear Capacity ledgers, shared EP, game history, XP thresholds, leader level milestones, browser autosave and portable JSON campaign saves. It complements the New Recruit catalogue; it does not pretend the campaign JSON is a native New Recruit roster file.
