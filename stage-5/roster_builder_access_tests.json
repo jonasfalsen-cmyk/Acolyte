@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0.0",
+  "stage": 5,
+  "purpose": "Acceptance tests for common and Ordo-specific Follower availability and core roster-builder gates.",
+  "fixtures": {
+    "common_follower": {
+      "id": "example_common_follower",
+      "access_scope": "common",
+      "source_status": "placeholder"
+    },
+    "ordo_specific_malleus": {
+      "id": "sister_of_silence",
+      "access_scope": "ordo_specific",
+      "allowed": [
+        {
+          "ordo": "malleus",
+          "path": "puritan"
+        }
+      ]
+    },
+    "unknown_scope": {
+      "id": "unclassified_follower",
+      "access_scope": null
+    }
+  },
+  "tests": [
+    {
+      "id": "common_follower_available_malleus_puritan",
+      "input": {
+        "follower": "example_common_follower",
+        "access_scope": "common",
+        "ordo": "malleus",
+        "path": "puritan"
+      },
+      "expected": "allow_access",
+      "rationale": "Common Followers are available to every Ordo and both paths."
+    },
+    {
+      "id": "common_follower_available_malleus_radical",
+      "input": {
+        "follower": "example_common_follower",
+        "access_scope": "common",
+        "ordo": "malleus",
+        "path": "radical"
+      },
+      "expected": "allow_access",
+      "rationale": "Common Followers are available to every Ordo and both paths."
+    },
+    {
+      "id": "common_follower_available_xenos_puritan",
+      "input": {
+        "follower": "example_common_follower",
+        "access_scope": "common",
+        "ordo": "xenos",
+        "path": "puritan"
+      },
+      "expected": "allow_access",
+      "rationale": "Common Followers are available to every Ordo and both paths."
+    },
+    {
+      "id": "common_follower_available_xenos_radical",
+      "input": {
+        "follower": "example_common_follower",
+        "access_scope": "common",
+        "ordo": "xenos",
+        "path": "radical"
+      },
+      "expected": "allow_access",
+      "rationale": "Common Followers are available to every Ordo and both paths."
+    },
+    {
+      "id": "common_follower_available_hereticus_puritan",
+      "input": {
+        "follower": "example_common_follower",
+        "access_scope": "common",
+        "ordo": "hereticus",
+        "path": "puritan"
+      },
+      "expected": "allow_access",
+      "rationale": "Common Followers are available to every Ordo and both paths."
+    },
+    {
+      "id": "common_follower_available_hereticus_radical",
+      "input": {
+        "follower": "example_common_follower",
+        "access_scope": "common",
+        "ordo": "hereticus",
+        "path": "radical"
+      },
+      "expected": "allow_access",
+      "rationale": "Common Followers are available to every Ordo and both paths."
+    },
+    {
+      "id": "malleus_unique_allowed_malleus_puritan",
+      "input": {
+        "follower": "sister_of_silence",
+        "access_scope": "ordo_specific",
+        "ordo": "malleus",
+        "path": "puritan"
+      },
+      "expected": "allow_access"
+    },
+    {
+      "id": "malleus_unique_rejected_xenos_puritan",
+      "input": {
+        "follower": "sister_of_silence",
+        "access_scope": "ordo_specific",
+        "ordo": "xenos",
+        "path": "puritan"
+      },
+      "expected": "reject_access"
+    },
+    {
+      "id": "malleus_unique_rejected_malleus_radical",
+      "input": {
+        "follower": "sister_of_silence",
+        "access_scope": "ordo_specific",
+        "ordo": "malleus",
+        "path": "radical"
+      },
+      "expected": "reject_access"
+    },
+    {
+      "id": "unknown_scope_blocks_rules_validation",
+      "input": {
+        "follower": "unclassified_follower",
+        "access_scope": null,
+        "ordo": "malleus",
+        "path": "puritan"
+      },
+      "expected": "block_rules_validation"
+    },
+    {
+      "id": "common_follower_still_obeys_capacity",
+      "input": {
+        "follower": "example_common_follower",
+        "access_scope": "common",
+        "base_capacity_cost": 2,
+        "pariah": true,
+        "keywords": [
+          "machine"
+        ],
+        "capacity_available": 1
+      },
+      "expected": "reject_capacity",
+      "rationale": "Common access does not bypass capacity accounting; MACHINE avoids Pariah surcharge."
+    },
+    {
+      "id": "common_non_machine_pariah_surcharge",
+      "input": {
+        "follower": "example_common_follower",
+        "access_scope": "common",
+        "base_capacity_cost": 1,
+        "pariah": true,
+        "keywords": [],
+        "capacity_available": 1
+      },
+      "expected": "reject_capacity",
+      "rationale": "Pariah adds +1 capacity to each non-MACHINE persistent Follower."
+    },
+    {
+      "id": "auxiliary_not_added_to_follower_capacity",
+      "input": {
+        "auxiliary_selected": true,
+        "auxiliary_capacity_cost": 0
+      },
+      "expected": "exclude_from_persistent_follower_capacity"
+    },
+    {
+      "id": "ep_and_wargear_capacity_are_separate",
+      "input": {
+        "operative_wargear_capacity": 4,
+        "operative_wargear_used": 3,
+        "retinue_ep_allowance": 5,
+        "retinue_ep_used": 6
+      },
+      "expected": "wargear_pass_ep_fail"
+    }
+  ],
+  "expected_invariants": [
+    "All six common-follower tests pass regardless of Ordo/path.",
+    "An Ordo-specific follower is checked against the exact selected Ordo/path access record.",
+    "Unknown access classification is never silently treated as common.",
+    "Common availability does not bypass capacity, keyword, wargear, EP, or other source-defined rules.",
+    "Auxiliaries remain outside persistent follower capacity and campaign XP."
+  ]
+}
