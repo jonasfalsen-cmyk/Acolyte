@@ -10,12 +10,10 @@ This folder contains the first independent Acolyte V3 BattleScribe/New Recruit c
 No Kill Team 2021 catalogue, faction file, profile, weapon entry, or game rule is imported. The catalogue format is used only as New Recruit's data interchange format.
 
 ## Prototype status
-This is an initial structural scaffold, not yet a validated playable roster builder. The next implementation passes must add:
-1. Ordo and Puritan/Radical selection logic.
-2. All six backgrounds and their abilities.
-3. XP progression and derived Follower Capacity / Wargear Capacity.
-4. Follower selection and capacity costs.
-5. Individual operative Wargear Capacity versus shared Retinue EP.
-6. Equipment and weapon options, plus auxiliary restrictions.
+The catalogue now exposes one-choice groups for Ordo, Puritan/Radical path, and all six backgrounds. These are real catalogue selections with one-selection minimum/maximum constraints; the rule text remains descriptive.
+
+This is still an early prototype, not a validated playable roster builder. In particular, Ordo/path-dependent availability, XP-driven stat changes, follower capacity accounting, individual Wargear Capacity, shared Retinue EP, equipment options, and auxiliary restrictions are not yet enforced by the catalogue. The next pass should implement followers and the two separate resource systems before attempting campaign automation.
+
+The repository has not yet been imported and tested in New Recruit Builder. The catalogue XML is structurally authored against the BattleScribe/New Recruit catalogue format, but no successful in-app validation is claimed.
 
 The source of truth for game rules remains `../stage-1/`.
