@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "stage": 2,
+  "purpose": "Follower data contract; populate only from the supplied Acolyte V3 rules.",
+  "follower_record_required_fields": [
+    "id",
+    "name",
+    "profile",
+    "follower_capacity_cost",
+    "wargear_capacity",
+    "default_wargear",
+    "creation_choices",
+    "abilities",
+    "ordo_path_access",
+    "persistent"
+  ],
+  "invariants": [
+    "Follower Capacity is a Retinue-wide allowance and is distinct from individual Wargear Capacity.",
+    "Each recruited persistent Follower consumes its defined Follower Capacity cost.",
+    "Some Followers may consume more than one Follower Capacity; use the source-defined cost rather than assuming every Follower costs one.",
+    "A Pariah Retinue adds one Follower Capacity to the cost of each recruited non-MACHINE Follower.",
+    "Auxiliaries are not persistent Followers: they do not gain XP and cannot change default wargear.",
+    "Follower-specific Wargear Capacity is tracked per operative; Equipment Points are tracked once at Retinue level.",
+    "Ordo/path access is evaluated before a Follower can be selected."
+  ],
+  "status": "Schema contract only. Follower entries are intentionally not fabricated; their names, profiles, creation choices, abilities, and costs must be transcribed from the rule PDFs."
+}
