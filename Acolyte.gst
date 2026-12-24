@@ -8,42 +8,42 @@
   <profileTypes>
     <profileType id="a6c0a1e0-0001-4a01-8000-000000000010" name="Acolyte Profile">
       <characteristicTypes>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000011" name="M"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000012" name="APL"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000013" name="BS"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000014" name="WS"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000015" name="SV"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000016" name="W"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000017" name="Level"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000018" name="XP"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000019" name="Follower Capacity"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000020" name="Wargear Capacity"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000011" name="M"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000012" name="APL"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000013" name="BS"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000014" name="WS"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000015" name="SV"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000016" name="W"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000017" name="Level"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000018" name="XP"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000019" name="Follower Capacity"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000020" name="Wargear Capacity"/>
       </characteristicTypes>
     </profileType>
     <profileType id="a6c0a1e0-0001-4a01-8000-000000000030" name="Operative Profile">
       <characteristicTypes>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000031" name="M"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000032" name="APL"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000033" name="BS"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000034" name="WS"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000035" name="SV"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000036" name="W"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000037" name="Wargear Capacity"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000038" name="Follower Capacity Cost"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000039" name="Keywords"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000046" name="Reference Hit (provisional)"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000047" name="Reference Equipment Capacity (provisional)"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000048" name="Source Status"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000031" name="M"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000032" name="APL"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000033" name="BS"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000034" name="WS"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000035" name="SV"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000036" name="W"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000037" name="Wargear Capacity"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000038" name="Follower Capacity Cost"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000039" name="Keywords"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000046" name="Reference Hit (provisional)"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000047" name="Reference Equipment Capacity (provisional)"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000048" name="Source Status"/>
               <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000091" name="Level"/>
         <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000092" name="XP"/>
       </characteristicTypes></profileType>
     <profileType id="a6c0a1e0-0001-4a01-8000-000000000040" name="Weapon Profile">
       <characteristicTypes>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000041" name="Range"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000042" name="Attacks"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000043" name="Hit"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000044" name="Damage"/>
-        <characteristic id="a6c0a1e0-0001-4a01-8000-000000000045" name="Special Rules"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000041" name="Range"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000042" name="Attacks"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000043" name="Hit"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000044" name="Damage"/>
+        <characteristicType id="a6c0a1e0-0001-4a01-8000-000000000045" name="Special Rules"/>
       </characteristicTypes>
     </profileType>
   </profileTypes>
