@@ -1,38 +1,52 @@
-# Acolyte Retinue Creator — browser prototype
+# Acolyte Retinue Creator — campaign prototype
 
-A standalone browser-based draft creator for the custom Acolyte V3 / Acolyte Retinue rules.
+A standalone browser-based Acolyte V3 roster and campaign companion. It is designed to work alongside the New Recruit catalogue in this repository.
 
 ## Run locally
 
-From the repository root, start any static HTTP server, for example:
+From the repository root:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000/creator/`. The page loads the provisional catalogue from `../reference/killteam_ru_acolyte_import.json`; opening the HTML directly as a `file://` URL will usually prevent that fetch.
+Open `http://localhost:8000/creator/`. Serve over HTTP so the page can load the optional provisional catalogue JSON. The creator still supports custom Follower entries if that reference file is unavailable.
 
-## Current features
+## Current prototype features
 
-- Create a Retinue and name its Acolyte leader.
-- Select Ordo, Puritan/Radical path, and one of the six backgrounds.
-- Enter leader level and XP; the known level-based Follower Capacity and leader Wargear Capacity increments are reflected.
-- Add/remove provisional Follower records from the reference import.
-- Assign provisional WP wargear to the leader or an individual Follower.
-- Add provisional EP equipment to the Retinue-wide list.
-- Review a live draft summary and export JSON.
+- Create and name a Retinue; choose Ordo, Puritan/Radical path and one of the six backgrounds.
+- Recruit persistent Follower instances from the provisional list or add custom Followers for later source transcription.
+- Track each operative's name, Follower Capacity cost, keywords, individual Wargear Capacity and assigned wargear.
+- Add custom wargear and record its actual Wargear Capacity cost separately from provisional reference WP.
+- Add Retinue-wide equipment and record its actual EP cost; track shared EP allowance and spend separately from individual Wargear Capacity.
+- Record games, outcomes, dates and XP awards; total XP and level update from the known XP thresholds.
+- Apply known automatic leader milestones: Follower Capacity and Wargear Capacity at levels 4/8/12/16/20, +1 W at 6/14, +1 M at 10 and +1 APL at 20.
+- Record the chosen BS/WS increases and advancement notes for Battle Honours and ploys. Choices with random or user-selected outcomes remain editable rather than invented.
+- Autosave in the current browser, export a portable campaign JSON backup, and load a previous JSON save.
 
-## Important boundaries
+## New Recruit use
 
-- This is a draft interface, not yet a release-valid rules engine.
-- The eight imported Follower profiles and equipment lists are temporary reference data. Profile values, weapon rules, WP/EP costs, eligibility, and capacity values must be reconciled against the user's Acolyte source PDFs.
-- Access classification is fail-closed. Gyrinx retains the already-confirmed Xenos Radical restriction. Other imported Followers with null access classification are labelled **Unclassified · draft only**; they are not silently treated as Common Followers.
-- The user's rule remains authoritative: a Follower explicitly classified as common is available to all three Ordos and both paths. No imported entry is assigned common status merely because the reference site lists it generally.
-- The reference site's `reference_equipment_capacity` is displayed as reference information only. It is not substituted for the user's Follower Capacity or per-operative Wargear Capacity.
-- WP and EP are displayed as separate provisional totals. No final resource limits are enforced because the user's costs and allowances differ and still require source transcription.
-- Pariah's surcharge cannot be calculated until each Follower's complete, source-confirmed keyword list is available.
-- Leader advancement currently updates the two known capacity values only. XP thresholds, earned benefits, Battle Honours, ploys, follower progression, Ordo-specific equipment filtering, Auxiliary rules, save/load, and full validation remain future work.
+Import `Acolyte.gst` as the standalone game system and `Acolyte Retinue.cat` as its catalogue in New Recruit's data/catalogue manager. The catalogue supplies the New Recruit force/selection workflow and profile fields. This browser companion supplies campaign progression, persistent roster notes and resource tracking that are not currently encoded as a New Recruit roster export.
 
-## Data flow
+The campaign JSON is **not** a New Recruit `.ros`/roster file. Use New Recruit to create and manage the in-game roster; keep the JSON save as the campaign record. A direct, round-trip conversion between the two formats remains future integration work and is not claimed as complete.
 
-`creator/index.html` reads the reference import at runtime. Exported roster JSON is marked `draft_provisional_reference_data` and contains an explicit `validation.rules_valid: false` marker. It must not be represented as a valid roster until the custom rules validator is implemented and all required source fields are reconciled.
+## Data and rules boundaries
+
+- This is a working draft manager, not a fully rules-validating engine.
+- The eight imported Follower profiles and equipment index are temporary reference data. They are visibly marked provisional. Stats, keywords, eligibility, WP/EP and equipment effects must be reconciled against the user's Acolyte V3 PDFs.
+- The user's explicit access matrix is applied to Gyrinx (Xenos Radical). Unknown Follower classifications remain unclassified/draft-only; the creator does not infer that an unknown Follower is Common.
+- A Follower explicitly designated Common by the source rules is globally available to all three Ordos and both paths. Add or classify further entries only when the source confirms them.
+- Follower Capacity is shared Retinue-wide. Wargear Capacity is individual to each operative. EP is shared Retinue-wide. Provisional reference WP and EP are displayed separately and are never silently substituted for actual costs or limits.
+- Follower Capacity costs, follower Wargear Capacity values and actual equipment costs can be entered manually when known. Blank means unknown, not zero.
+- Pariah surcharge, complete Ordo equipment eligibility, Auxiliary restrictions, campaign injury/death/retirement rules, follower advancement and full legality validation are not yet implemented.
+- Leader XP thresholds and listed level milestones are implemented from the user's transcribed rules. BS/WS choices and Battle Honours/ploy selections are recorded by the player; the app does not invent the result of random rolls or choice effects.
+
+## Validation
+
+Run:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Structural tests verify XML well-formedness, IDs, game-system/profile references, selection groups and their links. These tests do not replace a real import check in New Recruit Builder. No successful in-app import is claimed until it has been performed.
