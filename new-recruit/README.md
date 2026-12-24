@@ -26,3 +26,7 @@ This is still an early prototype, not a validated playable roster builder. In pa
 The repository has not yet been imported and tested in New Recruit Builder. A local structural test suite is provided: `python -m unittest discover -s tests -v`. It checks XML well-formedness, unique IDs, game-system/profile references, single-choice leader groups, and the common-Follower rule. These checks do not replace a successful in-app import; no New Recruit Builder validation is claimed.
 
 The source of truth for game rules remains `../stage-1/`.
+
+## Draft Follower character-creator pool
+
+The catalogue now exposes eight draft Follower entries imported from `../reference/killteam_ru_acolyte_import.json` to exercise the New Recruit selection/profile layout. Every entry is visibly marked provisional. The reference site's combined Hit characteristic is stored separately as `Reference Hit (provisional)` and is **not** mapped to BS or WS. Its Equipment Capacity is stored separately as `Reference Equipment Capacity (provisional)` and is **not** treated as the user's Wargear Capacity or Follower Capacity. Blank BS, WS, Follower Capacity Cost, Wargear Capacity, and Keywords are intentional. Access remains unresolved except for Gyrinx, whose Xenos Radical restriction comes from the user's existing matrix. These draft entries are not rules-validated or release-ready.
