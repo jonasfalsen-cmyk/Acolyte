@@ -58,3 +58,8 @@ New Recruit's changelog documents collapsible categories and a Display Group fie
 ## Campaign companion
 
 The browser-based campaign companion is documented in `../creator/README.md`. It supports persistent Follower instances, individual Wargear Capacity ledgers, shared EP, game history, XP thresholds, leader level milestones, browser autosave and portable JSON campaign saves. It complements the New Recruit catalogue; it does not pretend the campaign JSON is a native New Recruit roster file.
+
+
+## Builder ordering update
+
+The Ordo selection is exposed as the first catalogue-root choice (rather than a Force Entry child), with a required single selection. Puritan/Radical remains nested beneath the chosen Ordo. Leader and Follower equipment links now carry explicit `sortIndex` values and collapsible presentation flags, with the intended category order preserved and Rare Items last. This is a catalogue-structure change; verify the rendered order and collapse behaviour in New Recruit Builder after updating the game data.
