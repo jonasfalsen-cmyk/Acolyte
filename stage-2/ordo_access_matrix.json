@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0.0",
+  "stage": 2,
+  "purpose": "Authoritative Ordo and path access matrix for Acolyte V3 auxiliaries, unique followers, and Ordo-specific equipment.",
+  "access_model": {
+    "selection_order": [
+      "ordo",
+      "path"
+    ],
+    "rules": [
+      "Exactly one Ordo is selected for the Retinue.",
+      "Exactly one path (Puritan or Radical) is selected for that Ordo.",
+      "The selected Ordo determines which allied Auxiliary types and Ordo-specific equipment are available.",
+      "The selected path modifies that Ordo's access, including exclusions and replacements.",
+      "An unavailable option must not be selectable; descriptive warnings alone are insufficient.",
+      "Shared/non-Ordo equipment is not restricted by this matrix unless a separate rule says otherwise.",
+      "Ordo-specific unique Followers are recorded separately from allied Auxiliaries: do not count Auxiliaries as persistent Retinue members.",
+      "Changing Ordo during a campaign removes former-Ordo benefits, equipment, Followers, and experience gained by those Followers."
+    ],
+    "terms": {
+      "auxiliary": "Scenario-level asset; not a persistent roster member, does not gain XP, and cannot change default wargear.",
+      "unique_follower": "Persistent Retinue follower with access restricted by Ordo/path.",
+      "unique_equipment": "Equipment option whose availability and EP cost are determined by Ordo/path.",
+      "shared_equipment": "Equipment available independently of Ordo, subject to its own restrictions and the shared Retinue EP allowance."
+    }
+  },
+  "ordos": [
+    {
+      "id": "malleus",
+      "name": "Ordo Malleus",
+      "paths": {
+        "puritan": {
+          "auxiliaries": [
+            {
+              "name": "Grey Knight",
+              "status": "available"
+            }
+          ],
+          "unique_followers": [
+            {
+              "name": "Sister of Silence",
+              "status": "available"
+            }
+          ],
+          "unique_equipment": [
+            {
+              "name": "Sanctified Weapon",
+              "ep": 3,
+              "status": "available"
+            },
+            {
+              "name": "Hexagrammic Wards",
+              "ep": 2,
+              "status": "available"
+            }
+          ]
+        },
+        "radical": {
+          "auxiliaries": [
+            {
+              "name": "Daemonhost",
+              "status": "available"
+            },
+            {
+              "name": "Grey Knight",
+              "status": "excluded",
+              "reason": "Replaced by Daemonhost"
+            }
+          ],
+          "unique_followers": [
+            {
+              "name": "Apostate",
+              "status": "available"
+            },
+            {
+              "name": "Sister of Silence",
+              "status": "excluded",
+              "reason": "Replaced by Apostate"
+            }
+          ],
+          "unique_equipment": [
+            {
+              "name": "Daemonhost’s Chain",
+              "ep": 2,
+              "status": "available"
+            },
+            {
+              "name": "Daemonblade",
+              "ep": 3,
+              "status": "available"
+            }
+          ],
+          "inherits_puritan_access": true
+        }
+      }
+    },
+    {
+      "id": "xenos",
+      "name": "Ordo Xenos",
+      "paths": {
+        "puritan": {
+          "auxiliaries": [
+            {
+              "name": "Deathwatch Veteran",
+              "status": "available"
+            }
+          ],
+          "unique_followers": [
+            {
+              "name": "Xenos Off-Worlder",
+              "status": "available"
+            }
+          ],
+          "unique_equipment": [
+            {
+              "name": "Xenos Auspex",
+              "ep": 2,
+              "status": "available"
+            },
+            {
+              "name": "Special Issue Ammo",
+              "ep": 2,
+              "status": "available"
+            }
+          ]
+        },
+        "radical": {
+          "auxiliaries": [
+            {
+              "name": "Deathwatch Veteran",
+              "status": "excluded",
+              "reason": "Not available to the Radical path"
+            }
+          ],
+          "unique_followers": [
+            {
+              "name": "Xenos Off-Worlder",
+              "status": "available"
+            },
+            {
+              "name": "Gyrinx",
+              "status": "available"
+            }
+          ],
+          "unique_equipment": [
+            {
+              "name": "Trophy of the Hunt",
+              "ep": 2,
+              "status": "available"
+            },
+            {
+              "name": "Adaptive Stims",
+              "ep": 3,
+              "status": "available"
+            }
+          ],
+          "inherits_puritan_access": true
+        }
+      }
+    },
+    {
+      "id": "hereticus",
+      "name": "Ordo Hereticus",
+      "paths": {
+        "puritan": {
+          "auxiliaries": [
+            {
+              "name": "Sisters of Battle",
+              "status": "available"
+            }
+          ],
+          "unique_followers": [
+            {
+              "name": "Null",
+              "status": "available"
+            }
+          ],
+          "unique_equipment": [
+            {
+              "name": "Blessed Icon",
+              "ep": 2,
+              "status": "available"
+            },
+            {
+              "name": "Sanctified Ammo",
+              "ep": 2,
+              "status": "available"
+            }
+          ]
+        },
+        "radical": {
+          "auxiliaries": [
+            {
+              "name": "Sisters of Battle",
+              "status": "excluded",
+              "reason": "Not available to the Radical path"
+            }
+          ],
+          "unique_followers": [
+            {
+              "name": "Null",
+              "status": "available"
+            },
+            {
+              "name": "Unsanctioned Psyker",
+              "status": "available"
+            }
+          ],
+          "unique_equipment": [
+            {
+              "name": "Liber Malefic",
+              "ep": 3,
+              "status": "available"
+            },
+            {
+              "name": "Blood Sigil",
+              "ep": 2,
+              "status": "available"
+            }
+          ],
+          "inherits_puritan_access": true
+        }
+      }
+    }
+  ],
+  "implementation_requirements": {
+    "builder_behavior": "The Ordo and path selections must drive the available option lists for allied Auxiliaries, unique Followers, and Ordo-specific equipment.",
+    "validation": "Reject any roster containing an Auxiliary, unique Follower, or unique equipment entry excluded by its current Ordo/path.",
+    "equipment_costing": "Charge listed EP against the Retinue-wide EP allowance, never against an operative's individual Wargear Capacity.",
+    "follower_costing": "Charge unique Followers against Follower Capacity according to their own follower capacity costs; those costs are defined in the follower data, not this matrix.",
+    "auxiliary_handling": "Auxiliaries are scenario assets, do not consume persistent Follower Capacity unless the rules explicitly state otherwise, do not gain XP, and retain default wargear."
+  },
+  "unresolved": [
+    "Do not infer whether an Ordo-specific equipment entry is also subject to additional limits or eligibility requirements beyond the access matrix.",
+    "Do not infer the shared Retinue EP allowance or the full shared equipment list from this file."
+  ]
+}
