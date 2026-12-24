@@ -137,52 +137,51 @@ class CatalogueStructureTests(unittest.TestCase):
         self.assertEqual(links[0].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000051")
         self.assertEqual(links[0].attrib["primary"], "true")
 
-    def test_leader_is_an_importable_root_selection_entry(self):
-        leader = next(
-            item for item in self.cat.findall("./cat:selectionEntries/cat:selectionEntry", NS)
-            if item.attrib.get("name") == "Acolyte Leader"
-        )
-        self.assertEqual(leader.attrib.get("type"), "unit")
-        self.assertEqual(leader.attrib.get("import"), "true")
-        category_links = leader.findall("./cat:categoryLinks/cat:categoryLink", NS)
-        self.assertTrue(any(link.attrib.get("targetId") == "a6c0a1e0-0001-4a01-8000-000000000051" for link in category_links))
+    def test_retinue_force_contains_required_ordo_and_followers(self):
+        force = self.cat.find("./cat:forceEntries/cat:forceEntry", NS)
+        links = force.findall("./cat:entryLinks/cat:entryLink", NS)
+        self.assertEqual(len(links), 9)
+        self.assertEqual(links[0].attrib["name"], "01 — Ordo")
+        self.assertEqual(links[0].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000401")
+        self.assertEqual(links[0].find("./cat:constraints/cat:constraint[@type='min']", NS).attrib["value"], "1")
+        follower_ids = {
+            "a6c0a1e0-0001-4a01-8000-000000000700",
+            "a6c0a1e0-0001-4a01-8000-000000000710",
+            "a6c0a1e0-0001-4a01-8000-000000000720",
+            "a6c0a1e0-0001-4a01-8000-000000000730",
+            "a6c0a1e0-0001-4a01-8000-000000000740",
+            "a6c0a1e0-0001-4a01-8000-000000000750",
+            "a6c0a1e0-0001-4a01-8000-000000000760",
+            "a6c0a1e0-0001-4a01-8000-000000000770",
+        }
+        self.assertTrue(follower_ids.issubset({link.attrib["targetId"] for link in links}))
 
-    def test_leader_links_all_creator_choice_groups(self):
-        leader = next(
-            item for item in self.cat.findall("./cat:selectionEntries/cat:selectionEntry", NS)
-            if item.attrib.get("name") == "Acolyte Leader"
-        )
-        links = leader.findall("./cat:entryLinks/cat:entryLink", NS)
-        targets = {item.attrib["targetId"] for item in links}
-        self.assertEqual(targets, {
-            "a6c0a1e0-0001-4a01-8000-000000000402",
-            "a6c0a1e0-0001-4a01-8000-000000000403",
-            "a6c0a1e0-0001-4a01-8000-000000001299",
+    def test_leader_is_shared_and_not_duplicated_by_force_link(self):
+        leader = self.cat.find("./cat:sharedSelectionEntries/cat:selectionEntry[@name='Acolyte Leader']", NS)
+        self.assertIsNotNone(leader)
+        force = self.cat.find("./cat:forceEntries/cat:forceEntry", NS)
+        self.assertFalse(any(link.attrib.get("targetId") == leader.attrib["id"] for link in force.findall("./cat:entryLinks/cat:entryLink", NS)))
+
+    def test_path_is_nested_under_each_ordo_not_the_leader(self):
+        leader = self.cat.find("./cat:sharedSelectionEntries/cat:selectionEntry[@name='Acolyte Leader']", NS)
+        self.assertFalse(any(link.attrib.get("targetId") == "a6c0a1e0-0001-4a01-8000-000000000402" for link in leader.findall("./cat:entryLinks/cat:entryLink", NS)))
+        for name in ("Ordo Malleus", "Ordo Xenos", "Ordo Hereticus"):
+            entry = self.cat.find(f".//cat:selectionEntry[@name='{name}']", NS)
+            self.assertTrue(any(link.attrib.get("targetId") == "a6c0a1e0-0001-4a01-8000-000000000402" for link in entry.findall("./cat:entryLinks/cat:entryLink", NS)))
+
+    def test_every_operative_has_six_equipment_categories(self):
+        expected = {
+            "a6c0a1e0-0001-4a01-8000-000000002101",
+            "a6c0a1e0-0001-4a01-8000-000000002102",
+            "a6c0a1e0-0001-4a01-8000-000000002103",
+            "a6c0a1e0-0001-4a01-8000-000000002104",
             "a6c0a1e0-0001-4a01-8000-000000001399",
             "a6c0a1e0-0001-4a01-8000-000000001499",
-        })
-
-    def test_root_entry_links_expose_ordo_leader_and_followers(self):
-        links = self.cat.findall('./cat:entryLinks/cat:entryLink', NS)
-        targets = {link.attrib['targetId'] for link in links}
-        self.assertIn('a6c0a1e0-0001-4a01-8000-000000000401', targets)
-        self.assertIn('a6c0a1e0-0001-4a01-8000-000000000110', targets)
-        follower_ids = {
-            'a6c0a1e0-0001-4a01-8000-000000000700',
-            'a6c0a1e0-0001-4a01-8000-000000000710',
-            'a6c0a1e0-0001-4a01-8000-000000000720',
-            'a6c0a1e0-0001-4a01-8000-000000000730',
-            'a6c0a1e0-0001-4a01-8000-000000000740',
-            'a6c0a1e0-0001-4a01-8000-000000000750',
-            'a6c0a1e0-0001-4a01-8000-000000000760',
-            'a6c0a1e0-0001-4a01-8000-000000000770',
         }
-        self.assertTrue(follower_ids.issubset(targets))
-        self.assertEqual(len(links), 10)
-
-    def test_force_entry_is_only_the_retinue_container(self):
-        force = self.cat.find('./cat:forceEntries/cat:forceEntry', NS)
-        self.assertEqual(force.findall('./cat:entryLinks/cat:entryLink', NS), [])
+        for name in ("Acolyte Leader", "Canid", "Gyrinx", "Hiver", "Off-Worlder", "Ogryn", "Serviceman", "Servitor", "Servo-skull"):
+            entry = self.cat.find(f".//cat:selectionEntry[@name='{name}']", NS)
+            linked = {link.attrib.get("targetId") for link in entry.findall("./cat:entryLinks/cat:entryLink", NS)}
+            self.assertTrue(expected.issubset(linked), name)
 
     def test_ordo_path_and_background_groups_are_single_choice(self):
         groups = self.cat.findall(".//cat:selectionEntryGroup", NS)
@@ -210,14 +209,18 @@ class CatalogueStructureTests(unittest.TestCase):
     def test_provisional_equipment_groups_are_present_and_counted(self):
         groups = {group.attrib.get("name"): group for group in self.cat.findall(".//cat:selectionEntryGroup", NS)}
         expected = {
-            "Wargear — provisional reference WP only": 38,
-            "Basic Equipment — provisional reference EP only": 31,
-            "Rare Equipment — provisional reference EP only": 11,
+            "Armour": 4,
+            "Pistols": 6,
+            "Ranged Weapons": 21,
+            "Melee Weapons": 7,
+            "Equipment — provisional costs": 31,
+            "Rare Items — provisional costs": 11,
         }
         for name, count in expected.items():
             self.assertIn(name, groups)
             entries = groups[name].findall("./cat:selectionEntries/cat:selectionEntry", NS)
             self.assertEqual(len(entries), count)
+        self.assertIsNotNone(groups["Ranged Weapons"].find("./cat:selectionEntries/cat:selectionEntry[@name='Boltgun (3*)']", NS))
 
     def test_reference_cost_types_remain_separate_from_authoritative_ep(self):
         names = {item.attrib["name"] for item in self.gst.findall(".//gst:costType", NS)}
