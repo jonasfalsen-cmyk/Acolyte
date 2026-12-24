@@ -14,8 +14,8 @@ Reference catalogue-development guide: https://github-wiki-see.page/m/DerTanteKe
 
 ## Proposed Acolyte structure
 
-- System: Acolyte V3, based on the Kill Team 2021 game system.
-- Faction catalogue: Acolyte Retinue.
+- System: a standalone custom Acolyte V3 game system definition (`Acolyte.gst`). Do not base it on, import, or inherit Kill Team 2021 rules or catalogue data.
+- Catalogue: Acolyte Retinue (`Acolyte Retinue.cat`).
 - Root force/list: one persistent Acolyte leader, with Retinue members represented as selectable roster entries.
 - Leader profile: M, APL, BS, WS, SV, W plus the leader's starting specialism, Wargear Capacity and Deployment Value.
 - Leader creation options: exactly one Ordo, one Puritan/Radical path and one background.
@@ -32,17 +32,17 @@ Reference catalogue-development guide: https://github-wiki-see.page/m/DerTanteKe
 
 ## Implementation and validation sequence
 
-1. Import the official Kill Team 2021 system repository in the New Recruit Data Editor.
-2. Save an Acolyte-specific fork/repository and retain the upstream system catalogue and compatible Kill Team profile definitions.
-3. Create the Acolyte Retinue faction catalogue and its root force.
-4. Add the leader entry and profile, then implement mutually exclusive Ordo, path and background options.
-5. Implement characteristic and capacity progression with catalogue modifiers/constraints where supported.
-6. Add follower and equipment catalogues in later stages.
-7. Push the data and test list creation in the New Recruit Builder, including invalid combinations and boundary cases.
+1. Import the standalone `Acolyte.gst` and `Acolyte Retinue.cat` into the New Recruit Data Editor as an independent custom system.
+2. Validate the system/catalogue XML and stable ID references in the editor; do not attach upstream Kill Team rules or profile assumptions.
+3. Keep the Acolyte Retinue root force at exactly one Acolyte leader.
+4. Implement mutually exclusive Ordo, path and background options.
+5. Add persistent Follower entries and separate Wargear/Equipment groups, preserving common access and explicit Ordo/path restrictions.
+6. Implement characteristic and capacity progression with catalogue modifiers/constraints only where New Recruit supports them; keep complex roster-wide validation in the canonical validator if needed.
+7. Push the data and test list creation in New Recruit Builder, including invalid combinations and boundary cases.
 
 ## Current limitation
 
-The GitHub integration available to this task can read and write the user's Acolyte repository, but its attempts to retrieve the public BSData/wh40k-killteam catalogue files returned 404. The New Recruit Editor is therefore the safest next step for importing the upstream system and preserving valid catalogue IDs and relationships. No speculative .gst/.cat files are being published as if they were tested.
+The current repository contains a standalone custom `.gst` and `.cat` scaffold. XML structure and IDs can be checked in repository tests, but an actual New Recruit Data Editor import and Builder roster-creation test have not yet been performed. No Kill Team 2021 dependency is intended or permitted.
 
 ## References
 
