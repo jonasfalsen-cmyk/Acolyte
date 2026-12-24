@@ -28,18 +28,24 @@ class CatalogueStructureTests(unittest.TestCase):
     def setUpClass(cls):
         cls.gst = ET.parse(GST).getroot()
         cls.cat = ET.parse(CAT).getroot()
+        cls.gst_ids = set(ids_in(cls.gst))
+        cls.cat_ids = set(ids_in(cls.cat))
 
     def test_both_xml_files_are_well_formed(self):
         self.assertEqual(self.gst.tag, f'{{{NS["gst"]}}}gameSystem')
         self.assertEqual(self.cat.tag, f'{{{NS["cat"]}}}catalogue')
 
+    def test_catalogue_metadata_matches_game_system(self):
+        self.assertEqual(self.cat.attrib["gameSystemId"], self.gst.attrib["id"])
+        self.assertEqual(self.cat.attrib["gameSystemRevision"], self.gst.attrib["revision"])
+        self.assertEqual(self.cat.attrib["battleScribeVersion"], "2.03")
+        self.assertEqual(self.cat.attrib["type"], "catalogue")
+        self.assertEqual(self.cat.attrib["library"], "false")
+
     def test_ids_are_unique_within_each_file(self):
         for root in (self.gst, self.cat):
             ids = ids_in(root)
             self.assertEqual(len(ids), len(set(ids)))
-
-    def test_catalogue_references_its_game_system(self):
-        self.assertEqual(self.cat.attrib["gameSystemId"], self.gst.attrib["id"])
 
     def test_catalogue_profile_types_exist_in_game_system(self):
         profile_type_ids = {
@@ -51,7 +57,16 @@ class CatalogueStructureTests(unittest.TestCase):
             for element in self.cat.findall(".//cat:profile", NS)
             if "typeId" in element.attrib
         }
+        self.assertTrue(used_type_ids)
         self.assertTrue(used_type_ids.issubset(profile_type_ids))
+
+    def test_profile_names_match_referenced_profile_types(self):
+        profile_types = {
+            element.attrib["id"]: element.attrib["name"]
+            for element in self.gst.findall(".//gst:profileType", NS)
+        }
+        for profile in self.cat.findall(".//cat:profile", NS):
+            self.assertEqual(profile.attrib["typeName"], profile_types[profile.attrib["typeId"]])
 
     def test_game_system_profile_types_use_characteristic_types_schema(self):
         profile_types = self.gst.findall("./gst:profileTypes/gst:profileType", NS)
@@ -76,6 +91,67 @@ class CatalogueStructureTests(unittest.TestCase):
             "Wargear Capacity", "Follower Capacity Cost", "Keywords", "Level", "XP"
         }.issubset(names))
 
+    def test_catalogue_costs_reference_defined_numeric_cost_types(self):
+        defined = {
+            item.attrib["id"]: item.attrib["name"]
+            for item in self.cat.findall("./cat:costTypes/cat:costType", NS)
+        }
+        self.assertTrue(defined)
+        for cost in self.cat.findall(".//cat:cost", NS):
+            self.assertIn(cost.attrib["typeId"], defined)
+            self.assertEqual(cost.attrib["name"], defined[cost.attrib["typeId"]])
+            self.assertGreaterEqual(float(cost.attrib["value"]), 0)
+        self.assertFalse(any(
+            cost.attrib.get("value", "").lower() == "null"
+            for cost in self.cat.findall(".//cat:cost", NS)
+        ))
+
+    def test_all_catalogue_link_targets_resolve(self):
+        available = self.cat_ids | self.gst_ids
+        for element in self.cat.iter():
+            target = element.attrib.get("targetId")
+            if target:
+                self.assertIn(target, available, f"Unresolved targetId on {element.tag}: {target}")
+
+    def test_root_force_entry_links_to_game_system_retinue_category(self):
+        force_entries = self.cat.findall("./cat:forceEntries/cat:forceEntry", NS)
+        self.assertEqual(len(force_entries), 1)
+        force = force_entries[0]
+        self.assertEqual(force.attrib["name"], "Acolyte Retinue")
+        links = force.findall("./cat:categoryLinks/cat:categoryLink", NS)
+        self.assertEqual(len(links), 1)
+        self.assertEqual(links[0].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000051")
+        self.assertEqual(links[0].attrib["primary"], "true")
+
+    def test_leader_is_an_importable_root_selection_entry(self):
+        leader = next(
+            item for item in self.cat.findall("./cat:selectionEntries/cat:selectionEntry", NS)
+            if item.attrib.get("name") == "Acolyte Leader"
+        )
+        self.assertEqual(leader.attrib.get("type"), "unit")
+        self.assertEqual(leader.attrib.get("import"), "true")
+        category_links = leader.findall("./cat:categoryLinks/cat:categoryLink", NS)
+        self.assertTrue(any(link.attrib.get("targetId") == "a6c0a1e0-0001-4a01-8000-000000000051" for link in category_links))
+
+    def test_leader_links_all_creator_choice_groups(self):
+        leader = next(
+            item for item in self.cat.findall("./cat:selectionEntries/cat:selectionEntry", NS)
+            if item.attrib.get("name") == "Acolyte Leader"
+        )
+        links = leader.findall("./cat:entryLinks/cat:entryLink", NS)
+        targets = {item.attrib["targetId"] for item in links}
+        expected = {
+            "a6c0a1e0-0001-4a01-8000-000000000401",
+            "a6c0a1e0-0001-4a01-8000-000000000402",
+            "a6c0a1e0-0001-4a01-8000-000000000403",
+            "a6c0a1e0-0001-4a01-8000-000000000690",
+            "a6c0a1e0-0001-4a01-8000-000000001299",
+            "a6c0a1e0-0001-4a01-8000-000000001399",
+            "a6c0a1e0-0001-4a01-8000-000000001499",
+        }
+        self.assertEqual(targets, expected)
+        self.assertEqual(len(links), 7)
+
     def test_ordo_path_and_background_groups_are_single_choice(self):
         groups = self.cat.findall(".//cat:selectionEntryGroup", NS)
         by_name = {group.attrib["name"]: group for group in groups}
@@ -84,13 +160,9 @@ class CatalogueStructureTests(unittest.TestCase):
         ):
             self.assertIn(name, by_name)
             constraints = by_name[name].findall("./cat:constraints/cat:constraint", NS)
-            limits = {
-                item.attrib["type"]: item.attrib["value"]
-                for item in constraints
-            }
+            limits = {item.attrib["type"]: item.attrib["value"] for item in constraints}
             self.assertEqual(limits.get("min"), "1")
             self.assertEqual(limits.get("max"), "1")
-
 
     def test_provisional_follower_pool_has_eight_draft_entries(self):
         groups = self.cat.findall(".//cat:selectionEntryGroup", NS)
@@ -101,7 +173,6 @@ class CatalogueStructureTests(unittest.TestCase):
             profile = entry.find(".//cat:profile", NS)
             names = {item.attrib["name"] for item in profile.findall(".//cat:characteristic", NS)}
             self.assertTrue({"Level", "XP"}.issubset(names))
-        for entry in entries:
             self.assertTrue(any(rule.attrib.get("name") == "Provisional reference data — not authoritative" for rule in entry.findall(".//cat:rule", NS)))
 
     def test_provisional_equipment_groups_are_present_and_counted(self):
@@ -116,28 +187,13 @@ class CatalogueStructureTests(unittest.TestCase):
             entries = groups[name].findall("./cat:selectionEntries/cat:selectionEntry", NS)
             self.assertEqual(len(entries), count)
 
-    def test_reference_cost_types_are_separate_from_authoritative_ep(self):
+    def test_reference_cost_types_remain_separate_from_authoritative_ep(self):
         names = {item.attrib["name"] for item in self.gst.findall(".//gst:costType", NS)}
         self.assertTrue({"EP", "Reference EP (provisional)", "Reference WP (provisional)"}.issubset(names))
-
-
-    def test_leader_links_all_creator_choice_groups(self):
-        leader = next(
-            item for item in self.cat.findall(".//cat:selectionEntry", NS)
-            if item.attrib.get("name") == "Acolyte Leader"
+        self.assertNotEqual(
+            next(item.attrib["id"] for item in self.cat.findall("./cat:costTypes/cat:costType", NS) if item.attrib["name"] == "Reference EP (provisional)"),
+            next(item.attrib["id"] for item in self.cat.findall("./cat:costTypes/cat:costType", NS) if item.attrib["name"] == "EP"),
         )
-        links = leader.findall("./cat:entryLinks/cat:entryLink", NS)
-        targets = {item.attrib["targetId"] for item in links}
-        expected = {
-            "a6c0a1e0-0001-4a01-8000-000000000401",
-            "a6c0a1e0-0001-4a01-8000-000000000402",
-            "a6c0a1e0-0001-4a01-8000-000000000403",
-            "a6c0a1e0-0001-4a01-8000-000000000690",
-            "a6c0a1e0-0001-4a01-8000-0000000001299",
-            "a6c0a1e0-0001-4a01-8000-0000000001399",
-            "a6c0a1e0-0001-4a01-8000-0000000001499",
-        }
-        self.assertTrue(expected.issubset(targets))
 
     def test_common_follower_rule_is_present(self):
         rules = self.cat.findall(".//cat:rule", NS)
