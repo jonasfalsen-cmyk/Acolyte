@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<catalogue id="a6c0a1e0-0001-4a01-8000-000000000100" name="Acolyte Retinue" revision="2" battleScribeVersion="2.03" gameSystemId="a6c0a1e0-0001-4a01-8000-000000000001" xmlns="http://www.battlescribe.net/schema/catalogueSchema">
+<catalogue id="a6c0a1e0-0001-4a01-8000-000000000100" name="Acolyte Retinue" revision="3" battleScribeVersion="2.03" gameSystemId="a6c0a1e0-0001-4a01-8000-000000000001" gameSystemRevision="1" library="false" type="catalogue" xmlns="http://www.battlescribe.net/schema/catalogueSchema">
   <publications/>
   <costTypes>
     <costType id="a6c0a1e0-0001-4a01-8000-000000000002" name="EP" defaultCostLimit="0" hidden="false"/>
@@ -7,8 +7,15 @@
     <costType id="a6c0a1e0-0001-4a01-8000-000000001302" name="Reference WP (provisional)" defaultCostLimit="0" hidden="false"/>
   </costTypes>
   <entryLinks/>
+  <forceEntries>
+    <forceEntry id="a6c0a1e0-0001-4a01-8000-000000000180" name="Acolyte Retinue" hidden="false">
+      <categoryLinks>
+        <categoryLink id="a6c0a1e0-0001-4a01-8000-000000000181" name="Retinue" targetId="a6c0a1e0-0001-4a01-8000-000000000051" primary="true"/>
+      </categoryLinks>
+    </forceEntry>
+  </forceEntries>
   <selectionEntries>
-    <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000110" name="Acolyte Leader" type="unit">
+    <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000000110" name="Acolyte Leader" type="unit" import="true">
       <profiles>
         <profile id="a6c0a1e0-0001-4a01-8000-000000000111" name="Acolyte (Level 0)" typeId="a6c0a1e0-0001-4a01-8000-000000000010" typeName="Acolyte Profile">
           <characteristics>
