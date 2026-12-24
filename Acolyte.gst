@@ -2,6 +2,8 @@
 <gameSystem id="a6c0a1e0-0001-4a01-8000-000000000001" name="Acolyte V3" revision="1" battleScribeVersion="2.03" xmlns="http://www.battlescribe.net/schema/gameSystemSchema">
   <costTypes>
     <costType id="a6c0a1e0-0001-4a01-8000-000000000002" name="EP" defaultCostLimit="0" hidden="false"/>
+    <costType id="a6c0a1e0-0001-4a01-8000-000000001301" name="Reference EP (provisional)" defaultCostLimit="0" hidden="false"/>
+    <costType id="a6c0a1e0-0001-4a01-8000-000000001302" name="Reference WP (provisional)" defaultCostLimit="0" hidden="false"/>
   </costTypes>
   <profileTypes>
     <profileType id="a6c0a1e0-0001-4a01-8000-000000000010" name="Acolyte Profile">
