@@ -154,24 +154,28 @@ class CatalogueStructureTests(unittest.TestCase):
         )
         links = leader.findall("./cat:entryLinks/cat:entryLink", NS)
         targets = {item.attrib["targetId"] for item in links}
-        self.assertEqual(targets, set())
-        self.assertEqual(len(links), 0)
+        self.assertEqual(targets, {
+            "a6c0a1e0-0001-4a01-8000-000000000402",
+            "a6c0a1e0-0001-4a01-8000-000000000403",
+            "a6c0a1e0-0001-4a01-8000-000000001299",
+            "a6c0a1e0-0001-4a01-8000-000000001399",
+            "a6c0a1e0-0001-4a01-8000-000000001499",
+        })
 
     def test_force_entry_presents_creation_choices_and_roster_units_at_retinue_level(self):
         force = self.cat.find("./cat:forceEntries/cat:forceEntry", NS)
         links = force.findall("./cat:entryLinks/cat:entryLink", NS)
-        self.assertEqual(len(links), 8)
+        self.assertEqual(len(links), 3)
         self.assertEqual(
             [link.attrib["name"].split(" — ")[0] for link in links],
-            [f"{i:02d}" for i in range(1, 9)],
+            ["01", "04", "05"],
         )
         self.assertEqual(links[0].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000401")
-        self.assertEqual(links[1].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000402")
-        self.assertEqual(links[2].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000403")
-        self.assertEqual(links[3].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000110")
-        self.assertEqual(links[4].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000690")
-        self.assertTrue(all(link.attrib["type"] == "selectionEntryGroup" for link in links[:3] + links[4:]))
-        self.assertEqual(links[3].attrib["type"], "selectionEntry")
+        self.assertEqual(links[1].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000110")
+        self.assertEqual(links[2].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000690")
+        self.assertEqual(links[0].attrib["type"], "selectionEntryGroup")
+        self.assertEqual(links[1].attrib["type"], "selectionEntry")
+        self.assertEqual(links[2].attrib["type"], "selectionEntryGroup")
 
 
     def test_ordo_path_and_background_groups_are_single_choice(self):
