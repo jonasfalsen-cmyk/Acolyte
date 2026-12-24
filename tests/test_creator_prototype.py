@@ -15,7 +15,7 @@ class CreatorPrototypeTests(unittest.TestCase):
         for control in (
             "addFollower", "addCustomFollower", "recordGame",
             "downloadSave", "loadFile", "newSave", "operativeList",
-            "retinueGearList", "gameHistory",
+            "retinueGearList", "gameHistory", "followerAwards",
         ):
             self.assertIn(f'id="{control}"', self.source)
 
@@ -24,6 +24,8 @@ class CreatorPrototypeTests(unittest.TestCase):
         self.assertIn("localStorage.getItem", self.source)
         self.assertIn('schema_version:"2.0.0"', self.source)
         self.assertIn("buildSave()", self.source)
+        self.assertIn("followerXpAwards", self.source)
+        self.assertIn('data-key="level"', self.source)
 
     def test_resource_ledgers_are_not_conflated(self):
         self.assertIn("followerCapacity:", self.source)
