@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Mapping contract between the canonical Acolyte roster data and the standalone New Recruit XML scaffold.",
+  "status": "prototype_mapping_not_full_enforcement",
+  "game_system_file": "Acolyte.gst",
+  "catalogue_file": "Acolyte Retinue.cat",
+  "source_of_truth": "stage-1 through stage-5 structured JSON; source rule PDFs remain authoritative for game values.",
+  "profile_mapping": {
+    "leader": {
+      "profile_type": "Acolyte Profile",
+      "fields": {
+        "movement": "M",
+        "apl": "APL",
+        "ballistic_skill": "BS",
+        "weapon_skill": "WS",
+        "save": "SV",
+        "wounds": "W",
+        "level": "Level",
+        "xp": "XP",
+        "follower_capacity": "Follower Capacity",
+        "wargear_capacity": "Wargear Capacity"
+      }
+    },
+    "operative": {
+      "profile_type": "Operative Profile",
+      "fields": {
+        "movement": "M",
+        "apl": "APL",
+        "ballistic_skill": "BS",
+        "weapon_skill": "WS",
+        "save": "SV",
+        "wounds": "W",
+        "wargear_capacity": "Wargear Capacity",
+        "follower_capacity_cost": "Follower Capacity Cost",
+        "keywords": "Keywords"
+      },
+      "notes": [
+        "Follower Capacity Cost is the source/base cost. Pariah surcharge is calculated separately and must not overwrite this value.",
+        "Wargear Capacity belongs to the individual operative.",
+        "Keywords must be the complete source-defined list; never infer them from names or themes."
+      ]
+    },
+    "weapon": {
+      "profile_type": "Weapon Profile",
+      "fields": {
+        "range": "Range",
+        "attacks": "Attacks",
+        "hit": "Hit",
+        "damage": "Damage",
+        "special_rules": "Special Rules"
+      }
+    }
+  },
+  "leader_choices": {
+    "ordo": "selectionEntryGroup: Ordo (choose one)",
+    "path": "selectionEntryGroup: Path (choose one)",
+    "background": "selectionEntryGroup: Background (choose one)",
+    "constraints": "Each group requires exactly one selection."
+  },
+  "follower_access": {
+    "canonical_field": "access_scope",
+    "values": {
+      "common": "Available to Malleus, Xenos, and Hereticus; Puritan and Radical. No Ordo matrix entry required.",
+      "ordo_specific": "Requires explicit allow record for selected Ordo/path.",
+      "null": "Unresolved; blocks release validation."
+    },
+    "new_recruit_representation": "The current XML scaffold does not implement conditional filtering or validation for this field. Keep access_scope and allowed_ordo_paths in canonical JSON and validate outside the current catalogue until Builder-supported enforcement is confirmed.",
+    "important": "A missing Ordo matrix entry never excludes a common Follower."
+  },
+  "resource_mapping": {
+    "follower_capacity": {
+      "scope": "retinue",
+      "calculation": "sum(source base follower capacity costs + applicable Pariah surcharge)",
+      "current_xml_enforcement": false
+    },
+    "wargear_capacity": {
+      "scope": "per_operative",
+      "calculation": "sum of that operative's selected wargear capacity costs",
+      "current_xml_enforcement": false
+    },
+    "equipment_points": {
+      "scope": "retinue",
+      "calculation": "sum of all selected equipment EP costs",
+      "current_xml_enforcement": false,
+      "allowance_status": "unknown_pending_source_transcription"
+    }
+  },
+  "auxiliary_mapping": {
+    "scope": "scenario",
+    "persistent_follower": false,
+    "xp_eligible": false,
+    "default_wargear_mutable": false,
+    "current_xml_entry": false
+  },
+  "enforcement_boundary": {
+    "catalogue_enforced_now": [
+      "One Retinue force.",
+      "Exactly one Ordo selection.",
+      "Exactly one path selection.",
+      "Exactly one background selection.",
+      "Level 0 leader profile display.",
+      "Descriptive rules for known Ordos, paths, backgrounds, and common Follower access."
+    ],
+    "not_enforced_yet": [
+      "Conditional Ordo/path filtering of followers, auxiliaries, or equipment.",
+      "Common Follower recruitment options, pending source transcription.",
+      "Follower capacity and Pariah surcharge calculations.",
+      "Individual wargear capacity calculations.",
+      "Shared EP allowance and equipment eligibility.",
+      "Auxiliary scenario selection and immutable default wargear.",
+      "XP-driven progression and Battle Honour choices."
+    ]
+  },
+  "verification": {
+    "xml_structural_test": "tests/test_catalogue_xml.py",
+    "roster_access_test": "tests/test_follower_access.py",
+    "command": "python -m unittest discover -s tests -v",
+    "in_app_builder_import": "not yet performed"
+  }
+}
