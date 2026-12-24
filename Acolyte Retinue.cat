@@ -11,31 +11,10 @@
       <categoryLinks>
         <categoryLink id="a6c0a1e0-0001-4a01-8000-000000000181" name="Retinue" targetId="a6c0a1e0-0001-4a01-8000-000000000051" primary="true"/>
       </categoryLinks>
-      <entryLinks>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001820" name="01 — Ordo (permanent creation choice)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000401" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001823" name="04 — Acolyte Leader" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000110" type="selectionEntry"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001813" name="05 — Followers (provisional reference data)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000690" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001820" name="01 — Ordo (permanent creation choice)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000401" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001823" name="04 — Acolyte Leader" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000110" type="selectionEntry"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001813" name="05 — Followers (provisional reference data)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000690" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001820" name="01 — Ordo (permanent creation choice)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000401" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001823" name="04 — Acolyte Leader" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000110" type="selectionEntry"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001813" name="05 — Followers (provisional reference data)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000690" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001820" name="01 — Ordo (permanent creation choice)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000401" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001823" name="04 — Acolyte Leader" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000110" type="selectionEntry"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001813" name="05 — Followers (provisional reference data)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000690" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001820" name="01 — Ordo (permanent creation choice)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000401" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001823" name="04 — Acolyte Leader" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000110" type="selectionEntry"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001813" name="05 — Followers (provisional reference data)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000690" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001820" name="01 — Ordo (permanent creation choice)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000401" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001823" name="04 — Acolyte Leader" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000110" type="selectionEntry"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001813" name="05 — Followers (provisional reference data)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000690" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001820" name="01 — Ordo (permanent creation choice)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000401" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001823" name="04 — Acolyte Leader" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000110" type="selectionEntry"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001813" name="05 — Followers (provisional reference data)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000690" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001820" name="01 — Ordo (permanent creation choice)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000401" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001823" name="04 — Acolyte Leader" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000110" type="selectionEntry"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001813" name="05 — Followers (provisional reference data)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000690" type="selectionEntryGroup"/>
+            <entryLinks>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001820" name="01 — Ordo (permanent army choice)" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000401" type="selectionEntryGroup"/>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001823" name="02 — Acolyte Leader" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000110" type="selectionEntry"/>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001813" name="03 — Followers" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000690" type="selectionEntryGroup"/>
       </entryLinks>
     </forceEntry>
   </forceEntries>
@@ -67,9 +46,9 @@
       <entryLinks>
         <entryLink id="a6c0a1e0-0001-4a01-8000-000000001821" name="01 — Path" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000402" type="selectionEntryGroup"/>
         <entryLink id="a6c0a1e0-0001-4a01-8000-000000001822" name="02 — Background" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000403" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001814" name="03 — Wargear" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-000000001299" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001815" name="04 — Basic Equipment" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-000000001399" type="selectionEntryGroup"/>
-        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001816" name="05 — Rare Equipment" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-000000001499" type="selectionEntryGroup"/>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001814" name="03 — Wargear" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000001299" type="selectionEntryGroup"/>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001815" name="04 — Basic Equipment" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000001399" type="selectionEntryGroup"/>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000001816" name="05 — Rare Equipment" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000001499" type="selectionEntryGroup"/>
       </entryLinks>
       <categoryLinks>
         <categoryLink id="a6c0a1e0-0001-4a01-8000-000000000113" name="Retinue" targetId="a6c0a1e0-0001-4a01-8000-000000000051" primary="true"/>
