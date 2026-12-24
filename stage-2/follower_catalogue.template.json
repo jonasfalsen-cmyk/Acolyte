@@ -21,18 +21,6 @@
     "creation_choices": [],
     "abilities": [],
     "keywords": [],
-    "access": {
-      "ordos": [
-        "malleus",
-        "xenos",
-        "hereticus"
-      ],
-      "paths": [
-        "puritan",
-        "radical"
-      ],
-      "restrictions": []
-    },
     "notes": "Record page reference and any unresolved interpretation here.",
     "access_scope": null,
     "allowed_ordo_paths": [],
