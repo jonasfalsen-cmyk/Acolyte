@@ -25,7 +25,7 @@ Common access does not exempt a Follower from other rules. Capacity, Pariah surc
 
 ## Executable checks
 
-Run `python -m unittest discover -s tests -v` from the repository root to execute the follower-access contract tests in `tests/test_follower_access.py`. The tests cover all six Ordo/path combinations for common Followers, explicit Ordo-specific access, unresolved classifications, Pariah capacity surcharge, Auxiliary separation, and independent Wargear Capacity/EP accounting.
+Run `python -m unittest discover -s tests -v` from the repository root to execute the follower-access contract tests in `tests/test_follower_access.py` and the New Recruit XML structure checks in `tests/test_catalogue_xml.py`. The tests cover all six Ordo/path combinations for common Followers, explicit Ordo-specific access, unresolved classifications, Pariah capacity surcharge, Auxiliary separation, and independent Wargear Capacity/EP accounting.
 
 ## Resource separation
 
