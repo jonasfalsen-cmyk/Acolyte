@@ -13,11 +13,15 @@ No Kill Team 2021 catalogue, faction file, profile, weapon entry, or game rule i
 The six Ordo/path combinations have expected outcomes in `../stage-2/ordo_access_tests.json`. A blank follower record template is provided in `../stage-2/follower_catalogue.template.json`; null values are intentional until transcribed from the source rules.
 `../stage-2/ordo_access_matrix.json` is the authoritative access matrix: Ordo determines allied Auxiliary and unique equipment availability, while Puritan/Radical modifies that access and can exclude or replace options. The builder must hide unavailable choices and validate saved rosters against the selected Ordo/path. `../stage-2/follower_framework.json` defines the follower data contract and keeps Retinue Follower Capacity, per-operative Wargear Capacity, and shared Retinue EP separate.
 
+## Follower access rule
+
+The catalogue now includes a visible `Common Followers` rule on the Acolyte Leader: every Follower not explicitly designated Ordo-specific by the source rules is available to Malleus, Xenos, and Hereticus, for both Puritan and Radical paths. Common access does not bypass capacity, keywords, creation choices, or equipment restrictions. This is explanatory roster text; it is not yet a dynamic filter or a substitute for the JSON access validator.
+
 ## Prototype status
 The catalogue exposes one-choice groups for Ordo, Puritan/Radical path, and all six backgrounds. These are real catalogue selections with one-selection minimum/maximum constraints. The separate Stage 2 access matrix now records which allied Auxiliaries, unique Followers, and unique equipment are available for each Ordo/path combination. Conditional hiding and validation in the New Recruit catalogue are not yet wired up.
 
 This is still an early prototype, not a validated playable roster builder. In particular, Ordo/path-dependent availability, XP-driven stat changes, follower capacity accounting, individual Wargear Capacity, shared Retinue EP, equipment options, and auxiliary restrictions are not yet enforced by the catalogue. The next pass should implement followers and the two separate resource systems before attempting campaign automation.
 
-The repository has not yet been imported and tested in New Recruit Builder. The catalogue XML is structurally authored against the BattleScribe/New Recruit catalogue format, but no successful in-app validation is claimed.
+The repository has not yet been imported and tested in New Recruit Builder. A local structural test suite is provided: `python -m unittest discover -s tests -v`. It checks XML well-formedness, unique IDs, game-system/profile references, single-choice leader groups, and the common-Follower rule. These checks do not replace a successful in-app import; no New Recruit Builder validation is claimed.
 
 The source of truth for game rules remains `../stage-1/`.
