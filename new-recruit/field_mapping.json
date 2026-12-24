@@ -32,12 +32,15 @@
         "wounds": "W",
         "wargear_capacity": "Wargear Capacity",
         "follower_capacity_cost": "Follower Capacity Cost",
-        "keywords": "Keywords"
+        "keywords": "Keywords",
+        "reference_hit": "Reference Hit (provisional)",
+        "reference_equipment_capacity": "Reference Equipment Capacity (provisional)"
       },
       "notes": [
         "Follower Capacity Cost is the source/base cost. Pariah surcharge is calculated separately and must not overwrite this value.",
         "Wargear Capacity belongs to the individual operative.",
-        "Keywords must be the complete source-defined list; never infer them from names or themes."
+        "Keywords must be the complete source-defined list; never infer them from names or themes.",
+        "Reference Hit and Reference Equipment Capacity are isolated placeholders from killteam.ru; they are not mapped to BS/WS or the user's Wargear Capacity."
       ]
     },
     "weapon": {
@@ -65,7 +68,15 @@
       "null": "Unresolved; blocks release validation."
     },
     "new_recruit_representation": "The current XML scaffold does not implement conditional filtering or validation for this field. Keep access_scope and allowed_ordo_paths in canonical JSON and validate outside the current catalogue until Builder-supported enforcement is confirmed.",
-    "important": "A missing Ordo matrix entry never excludes a common Follower."
+    "important": "A missing Ordo matrix entry never excludes a common Follower.",
+    "reference_pool": {
+      "catalogue_group": "Draft Followers — provisional reference data",
+      "source": "../reference/killteam_ru_acolyte_import.json",
+      "status": "draft_only",
+      "records": 8,
+      "eligibility": "Unresolved records are exposed for prototype layout testing only; they are not rules-validated or confirmed common Followers.",
+      "known_exception": "Gyrinx remains Xenos Radical per the user's explicit matrix; do not broaden from reference source."
+    }
   },
   "resource_mapping": {
     "follower_capacity": {
@@ -99,7 +110,8 @@
       "Exactly one path selection.",
       "Exactly one background selection.",
       "Level 0 leader profile display.",
-      "Descriptive rules for known Ordos, paths, backgrounds, and common Follower access."
+      "Descriptive rules for known Ordos, paths, backgrounds, and common Follower access.",
+      "Draft selection pool with eight provisional Follower profile placeholders; all have visible source warnings."
     ],
     "not_enforced_yet": [
       "Conditional Ordo/path filtering of followers, auxiliaries, or equipment.",
@@ -108,7 +120,8 @@
       "Individual wargear capacity calculations.",
       "Shared EP allowance and equipment eligibility.",
       "Auxiliary scenario selection and immutable default wargear.",
-      "XP-driven progression and Battle Honour choices."
+      "XP-driven progression and Battle Honour choices.",
+      "Provisional Follower profiles remain draft-only; unresolved access, missing BS/WS, capacity costs, abilities, creation choices, and default wargear prevent rules validation."
     ]
   },
   "verification": {
