@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "status": "template_only_not_recruitable",
+  "source_requirement": "Populate each record from the Acolyte V3 Player Rules PDF; do not infer missing statistics, capacity costs, abilities, or equipment.",
+  "record": {
+    "id": "REPLACE_WITH_STABLE_ID",
+    "name": "REPLACE_WITH_SOURCE_NAME",
+    "operative_type": "follower",
+    "persistent": true,
+    "profile": {
+      "movement": null,
+      "apl": null,
+      "bs": null,
+      "ws": null,
+      "save": null,
+      "wounds": null
+    },
+    "follower_capacity_cost": null,
+    "wargear_capacity": null,
+    "default_wargear": [],
+    "creation_choices": [],
+    "abilities": [],
+    "keywords": [],
+    "access": {
+      "ordos": [
+        "malleus",
+        "xenos",
+        "hereticus"
+      ],
+      "paths": [
+        "puritan",
+        "radical"
+      ],
+      "restrictions": []
+    },
+    "notes": "Record page reference and any unresolved interpretation here."
+  },
+  "field_rules": {
+    "follower_capacity_cost": "Positive integer from source rules; apply Pariah +1 modifier at roster validation, not by mutating the source cost.",
+    "wargear_capacity": "Per-operative value; never add to Retinue EP.",
+    "default_wargear": "Immutable for Auxiliaries. Persistent Followers may only change it where their rules permit.",
+    "access": "Use explicit Ordo/path IDs; unrestricted access must be stated explicitly."
+  }
+}
