@@ -154,17 +154,25 @@ class CatalogueStructureTests(unittest.TestCase):
         )
         links = leader.findall("./cat:entryLinks/cat:entryLink", NS)
         targets = {item.attrib["targetId"] for item in links}
-        expected = {
-            "a6c0a1e0-0001-4a01-8000-000000000401",
-            "a6c0a1e0-0001-4a01-8000-000000000402",
-            "a6c0a1e0-0001-4a01-8000-000000000403",
-            "a6c0a1e0-0001-4a01-8000-000000000690",
-            "a6c0a1e0-0001-4a01-8000-000000001299",
-            "a6c0a1e0-0001-4a01-8000-000000001399",
-            "a6c0a1e0-0001-4a01-8000-000000001499",
-        }
-        self.assertEqual(targets, expected)
-        self.assertEqual(len(links), 7)
+        self.assertEqual(targets, set())
+        self.assertEqual(len(links), 0)
+
+    def test_force_entry_presents_creation_choices_and_roster_units_at_retinue_level(self):
+        force = self.cat.find("./cat:forceEntries/cat:forceEntry", NS)
+        links = force.findall("./cat:entryLinks/cat:entryLink", NS)
+        self.assertEqual(len(links), 8)
+        self.assertEqual(
+            [link.attrib["name"].split(" — ")[0] for link in links],
+            [f"{i:02d}" for i in range(1, 9)],
+        )
+        self.assertEqual(links[0].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000401")
+        self.assertEqual(links[1].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000402")
+        self.assertEqual(links[2].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000403")
+        self.assertEqual(links[3].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000110")
+        self.assertEqual(links[4].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000690")
+        self.assertTrue(all(link.attrib["type"] == "selectionEntryGroup" for link in links[:3] + links[4:]))
+        self.assertEqual(links[3].attrib["type"], "selectionEntry")
+
 
     def test_ordo_path_and_background_groups_are_single_choice(self):
         groups = self.cat.findall(".//cat:selectionEntryGroup", NS)
@@ -180,7 +188,7 @@ class CatalogueStructureTests(unittest.TestCase):
 
     def test_provisional_follower_pool_has_eight_draft_entries(self):
         groups = self.cat.findall(".//cat:selectionEntryGroup", NS)
-        pool = next(group for group in groups if group.attrib.get("name") == "Draft Followers — provisional reference data")
+        pool = next(group for group in groups if group.attrib.get("name") == "Followers — provisional reference data")
         entries = pool.findall("./cat:selectionEntries/cat:selectionEntry", NS)
         self.assertEqual(len(entries), 8)
         for entry in entries:
@@ -192,9 +200,9 @@ class CatalogueStructureTests(unittest.TestCase):
     def test_provisional_equipment_groups_are_present_and_counted(self):
         groups = {group.attrib.get("name"): group for group in self.cat.findall(".//cat:selectionEntryGroup", NS)}
         expected = {
-            "Draft Wargear — reference WP only": 38,
-            "Draft Basic Equipment — reference EP only": 31,
-            "Draft Rare Equipment — reference EP only": 11,
+            "Wargear — provisional reference WP only": 38,
+            "Basic Equipment — provisional reference EP only": 31,
+            "Rare Equipment — provisional reference EP only": 11,
         }
         for name, count in expected.items():
             self.assertIn(name, groups)
