@@ -5,6 +5,7 @@ This folder contains the first independent Acolyte V3 BattleScribe/New Recruit c
 ## Files
 - `Acolyte.gst`: standalone system definition and Acolyte/operative/weapon profile types.
 - `Acolyte Retinue.cat`: one-force Retinue catalogue with the Level 0 Acolyte profile.
+- `field_mapping.json`: canonical roster-data to New Recruit profile/selection mapping, including the boundary between catalogue display and external validation.
 
 ## Design boundary
 No Kill Team 2021 catalogue, faction file, profile, weapon entry, or game rule is imported. The catalogue format is used only as New Recruit's data interchange format.
