@@ -61,6 +61,11 @@
       "condition": "auxiliary selected wargear must equal source-defined default wargear"
     },
     {
+      "id": "common_followers_available_to_all_ordos",
+      "severity": "error",
+      "condition": "a follower not explicitly marked ordo_specific is treated as common and is eligible for all three Ordos and both paths; do not require a matching entry in the Ordo-specific access matrix"
+    },
+    {
       "id": "ordo_access_fail_closed",
       "severity": "error",
       "condition": "every restricted selection has an explicit allow record for selected Ordo and path"
@@ -80,7 +85,8 @@
     "effective_follower_capacity_cost": "base_follower_capacity_cost + (1 if leader background is Pariah and follower keywords do not contain machine else 0)",
     "total_follower_capacity_used": "sum(effective_follower_capacity_cost for each persistent follower)",
     "total_ep_used": "sum(ep_cost * quantity for each selected equipment item)",
-    "individual_wargear_used": "sum(source-defined wargear capacity values for equipment assigned to one operative)"
+    "individual_wargear_used": "sum(source-defined wargear capacity values for equipment assigned to one operative)",
+    "follower_access_classification": "source designation 'ordo_specific' => validate against selected Ordo/path access matrix; otherwise classify as common and permit for every Ordo/path, subject to all other source-defined restrictions"
   },
   "deferred_until_source_pdfs": [
     "Retinue EP allowance and whether it changes with progression.",
@@ -88,6 +94,7 @@
     "Follower profile and individual wargear capacity data.",
     "Follower XP/level progression and any follower-specific capacity rules.",
     "Battle Honour list and effect text.",
-    "Equipment effects and complete eligibility restrictions."
+    "Equipment effects and complete eligibility restrictions.",
+    "Complete common Follower catalogue and all source-defined non-Ordo-specific eligibility restrictions."
   ]
 }
