@@ -63,3 +63,8 @@ The browser-based campaign companion is documented in `../creator/README.md`. It
 ## Builder ordering update
 
 The Ordo selection is exposed as the first catalogue-root choice (rather than a Force Entry child), with a required single selection. Puritan/Radical remains nested beneath the chosen Ordo. Leader and Follower equipment links now carry explicit `sortIndex` values and collapsible presentation flags, with the intended category order preserved and Rare Items last. This is a catalogue-structure change; verify the rendered order and collapse behaviour in New Recruit Builder after updating the game data.
+
+
+## Restricted equipment eligibility test
+
+**Optimised Gait (1*)** has been removed from the general Equipment pool and is now linked only from the Canid, Servitor, and Tech-Adept Background entries. For the Leader, the equipment option is nested under the Tech-Adept choice, so another Background does not expose it. The displayed reference cost remains provisional; this change tests eligibility presentation only and does not confirm the item's final cost or effect.
