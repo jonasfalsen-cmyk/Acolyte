@@ -147,20 +147,22 @@ class CatalogueStructureTests(unittest.TestCase):
         category_links = leader.findall("./cat:categoryLinks/cat:categoryLink", NS)
         self.assertTrue(any(link.attrib.get("targetId") == "a6c0a1e0-0001-4a01-8000-000000000051" for link in category_links))
 
-    def test_ordo_is_first_root_choice_and_required_once(self):
+    def test_ordo_is_a_required_configuration_selection(self):
         force = self.cat.find("./cat:forceEntries/cat:forceEntry", NS)
         self.assertIsNone(force.find("./cat:entryLinks", NS))
-        links = self.cat.findall("./cat:entryLinks/cat:entryLink", NS)
-        self.assertEqual(links[0].attrib["name"], "Ordo")
-        self.assertEqual(links[0].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000401")
-        self.assertEqual(links[0].attrib["sortIndex"], "0")
-        config_links = links[0].findall("./cat:categoryLinks/cat:categoryLink", NS)
+        ordo = self.cat.find("./cat:selectionEntries/cat:selectionEntry[@name='Ordo']", NS)
+        self.assertIsNotNone(ordo)
+        self.assertEqual(ordo.attrib["type"], "upgrade")
+        config_links = ordo.findall("./cat:categoryLinks/cat:categoryLink", NS)
         self.assertEqual(len(config_links), 1)
         self.assertEqual(config_links[0].attrib["name"], "Configuration")
         self.assertEqual(config_links[0].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000003300")
+        nested = ordo.findall("./cat:entryLinks/cat:entryLink", NS)
+        self.assertEqual(len(nested), 1)
+        self.assertEqual(nested[0].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000401")
         limits = {
             item.attrib["type"]: item.attrib["value"]
-            for item in links[0].findall("./cat:constraints/cat:constraint", NS)
+            for item in ordo.findall("./cat:constraints/cat:constraint", NS)
         }
         self.assertEqual(limits, {"min": "1", "max": "1"})
 
@@ -190,8 +192,8 @@ class CatalogueStructureTests(unittest.TestCase):
             "a6c0a1e0-0001-4a01-8000-000000000760",
             "a6c0a1e0-0001-4a01-8000-000000000770",
         }
-        self.assertEqual(len(links), 9)
-        self.assertEqual([int(link.attrib["sortIndex"]) for link in links], list(range(9)))
+        self.assertEqual(len(links), 8)
+        self.assertEqual([int(link.attrib["sortIndex"]) for link in links], list(range(8)))
         self.assertTrue(expected.issubset(targets))
 
     def test_path_is_nested_under_each_ordo_not_the_leader(self):
