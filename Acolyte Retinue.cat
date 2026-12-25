@@ -45,6 +45,21 @@
 
     </selectionEntry>
   </selectionEntries>
+    
+  <entryLinks>
+    <entryLink id="a6c0a1e0-0001-4a01-8000-000000003317" name="Ordo" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000003310" type="selectionEntry" sortIndex="0"/>
+    <entryLink id="a6c0a1e0-0001-4a01-8000-000000001960" name="Canid" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000700" type="selectionEntry" sortIndex="1"/>
+    <entryLink id="a6c0a1e0-0001-4a01-8000-000000001961" name="Gyrinx" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000710" type="selectionEntry" sortIndex="2"/>
+    <entryLink id="a6c0a1e0-0001-4a01-8000-000000001962" name="Hiver" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000720" type="selectionEntry" sortIndex="3"/>
+    <entryLink id="a6c0a1e0-0001-4a01-8000-000000001963" name="Off-Worlder" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000730" type="selectionEntry" sortIndex="4"/>
+    <entryLink id="a6c0a1e0-0001-4a01-8000-000000001964" name="Ogryn" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000740" type="selectionEntry" sortIndex="5"/>
+    <entryLink id="a6c0a1e0-0001-4a01-8000-000000001965" name="Serviceman" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000750" type="selectionEntry" sortIndex="6"/>
+    <entryLink id="a6c0a1e0-0001-4a01-8000-000000001966" name="Servitor" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000760" type="selectionEntry" sortIndex="7"/>
+    <entryLink id="a6c0a1e0-0001-4a01-8000-000000001967" name="Servo-skull" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000770" type="selectionEntry" sortIndex="8"/>
+  </entryLinks>
+  <rules/>
+  <infoLinks/>
+  <sharedSelectionEntries>
     <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000003310" name="Ordo" hidden="false" collective="false" import="true" type="upgrade">
       <entryLinks>
         <entryLink id="a6c0a1e0-0001-4a01-8000-000000003311" name="Ordo" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000401" type="selectionEntryGroup">
@@ -61,21 +76,7 @@
         <constraint id="a6c0a1e0-0001-4a01-8000-000000003315" type="min" value="1" field="selections" scope="roster" shared="true" includeChildSelections="true"/>
         <constraint id="a6c0a1e0-0001-4a01-8000-000000003316" type="max" value="1" field="selections" scope="roster" shared="true" includeChildSelections="true"/>
       </constraints>
-    </selectionEntry>
-  <entryLinks>
-    <entryLink id="a6c0a1e0-0001-4a01-8000-000000003317" name="Ordo" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000003310" type="selectionEntry" sortIndex="0"/>
-    <entryLink id="a6c0a1e0-0001-4a01-8000-000000001960" name="Canid" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000700" type="selectionEntry" sortIndex="1"/>
-    <entryLink id="a6c0a1e0-0001-4a01-8000-000000001961" name="Gyrinx" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000710" type="selectionEntry" sortIndex="2"/>
-    <entryLink id="a6c0a1e0-0001-4a01-8000-000000001962" name="Hiver" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000720" type="selectionEntry" sortIndex="3"/>
-    <entryLink id="a6c0a1e0-0001-4a01-8000-000000001963" name="Off-Worlder" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000730" type="selectionEntry" sortIndex="4"/>
-    <entryLink id="a6c0a1e0-0001-4a01-8000-000000001964" name="Ogryn" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000740" type="selectionEntry" sortIndex="5"/>
-    <entryLink id="a6c0a1e0-0001-4a01-8000-000000001965" name="Serviceman" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000750" type="selectionEntry" sortIndex="6"/>
-    <entryLink id="a6c0a1e0-0001-4a01-8000-000000001966" name="Servitor" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000760" type="selectionEntry" sortIndex="7"/>
-    <entryLink id="a6c0a1e0-0001-4a01-8000-000000001967" name="Servo-skull" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000770" type="selectionEntry" sortIndex="8"/>
-  </entryLinks>
-  <rules/>
-  <infoLinks/>
-  <sharedSelectionEntries><selectionEntry id="a6c0a1e0-0001-4a01-8000-000000001426" name="Optimised Gait (1*)" hidden="false" collective="false" type="upgrade"><costs><cost name="Reference EP (provisional)" typeId="a6c0a1e0-0001-4a01-8000-000000001301" value="1"/></costs><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001427" name="Provisional reference cost"><description>Temporary Reference EP (provisional) cost transcribed from killteam.ru Acolyte-KT3. This is not the user's final Wargear Capacity or EP cost. Confirm eligibility, cost, effects, and restrictions against the Acolyte V3 Equipment Rules before rules validation. Eligibility in this catalogue test: Canid, Servitor, and Acolyte Leader with Tech-Adept Background only.</description></rule></rules></selectionEntry></sharedSelectionEntries>
+    </selectionEntry><selectionEntry id="a6c0a1e0-0001-4a01-8000-000000001426" name="Optimised Gait (1*)" hidden="false" collective="false" type="upgrade"><costs><cost name="Reference EP (provisional)" typeId="a6c0a1e0-0001-4a01-8000-000000001301" value="1"/></costs><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001427" name="Provisional reference cost"><description>Temporary Reference EP (provisional) cost transcribed from killteam.ru Acolyte-KT3. This is not the user's final Wargear Capacity or EP cost. Confirm eligibility, cost, effects, and restrictions against the Acolyte V3 Equipment Rules before rules validation. Eligibility in this catalogue test: Canid, Servitor, and Acolyte Leader with Tech-Adept Background only.</description></rule></rules></selectionEntry></sharedSelectionEntries>
   <sharedSelectionEntryGroups>
     <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000000401" name="Ordo — choose once at creation" hidden="false" collective="false">
       <constraints>
