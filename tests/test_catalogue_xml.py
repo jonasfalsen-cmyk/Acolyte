@@ -180,7 +180,7 @@ class CatalogueStructureTests(unittest.TestCase):
         self.assertFalse(any(link.attrib.get("targetId") == leader.attrib["id"] for link in root_links))
         ordo = self.cat.find("./cat:selectionEntries/cat:selectionEntry[@name='Ordo']", NS)
         self.assertIsNotNone(ordo)
-        self.assertFalse(any(link.attrib.get("targetId") == ordo.attrib["id"] for link in root_links))
+        self.assertTrue(any(link.attrib.get("targetId") == ordo.attrib["id"] for link in root_links))
 
     def test_root_links_expose_ordo_then_eight_followers_in_order(self):
         links = self.cat.findall("./cat:entryLinks/cat:entryLink", NS)
@@ -195,8 +195,10 @@ class CatalogueStructureTests(unittest.TestCase):
             "a6c0a1e0-0001-4a01-8000-000000000760",
             "a6c0a1e0-0001-4a01-8000-000000000770",
         }
-        self.assertEqual(len(links), 8)
-        self.assertEqual([int(link.attrib["sortIndex"]) for link in links], list(range(8)))
+        self.assertEqual(len(links), 9)
+        self.assertEqual(links[0].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000003310")
+        self.assertEqual(links[0].attrib["name"], "Ordo")
+        self.assertEqual([int(link.attrib["sortIndex"]) for link in links], list(range(9)))
         self.assertTrue(expected.issubset(targets))
 
     def test_path_is_nested_under_each_ordo_not_the_leader(self):
