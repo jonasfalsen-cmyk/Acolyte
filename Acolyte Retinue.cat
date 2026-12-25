@@ -65,7 +65,7 @@
   </entryLinks>
   <rules/>
   <infoLinks/>
-  <sharedSelectionEntries><selectionEntry id="a6c0a1e0-0001-4a01-8000-000000001426" name="Optimised Gait (1*)" hidden="false" collective="false" type="upgrade"><costs><cost name="Reference EP (provisional)" typeId="a6c0a1e0-0001-4a01-8000-000000001301" value="1"/></costs><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001427" name="Provisional reference cost"><description>Temporary Reference EP (provisional) cost transcribed from killteam.ru Acolyte-KT3. This is not the user's final Wargear Capacity or EP cost. Confirm eligibility, cost, effects, and restrictions against the Acolyte V3 Equipment Rules before rules validation.</description></rule></rules></selectionEntry></sharedSelectionEntries>
+  <sharedSelectionEntries><selectionEntry id="a6c0a1e0-0001-4a01-8000-000000001426" name="Optimised Gait (1*)" hidden="false" collective="false" type="upgrade"><costs><cost name="Reference EP (provisional)" typeId="a6c0a1e0-0001-4a01-8000-000000001301" value="1"/></costs><rules><rule id="a6c0a1e0-0001-4a01-8000-000000001427" name="Provisional reference cost"><description>Temporary Reference EP (provisional) cost transcribed from killteam.ru Acolyte-KT3. This is not the user's final Wargear Capacity or EP cost. Confirm eligibility, cost, effects, and restrictions against the Acolyte V3 Equipment Rules before rules validation. Eligibility in this catalogue test: Canid, Servitor, and Acolyte Leader with Tech-Adept Background only.</description></rule></rules></selectionEntry></sharedSelectionEntries>
   <sharedSelectionEntryGroups>
     <selectionEntryGroup id="a6c0a1e0-0001-4a01-8000-000000000401" name="Ordo — choose once at creation" hidden="false" collective="false">
       <constraints>
