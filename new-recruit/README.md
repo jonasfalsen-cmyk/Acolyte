@@ -72,4 +72,4 @@ The Ordo selection is exposed as the first catalogue-root choice (rather than a 
 
 ## Retinue creation configuration
 
-The Ordo choice is assigned to the New Recruit Configuration category, following the army-level configuration pattern used by Warhammer 40,000 catalogues. It remains a required single choice and is presented separately from the Leader and Follower operative entries. Puritan/Radical remains nested beneath the selected Ordo.
+Ordo is represented as a standalone `upgrade` selection entry assigned to the New Recruit Configuration category. Its nested Ordo group is required exactly once; Puritan/Radical remains nested beneath the selected Ordo. This follows the army-level configuration selection pattern used by Warhammer 40,000 catalogues, rather than exposing the Ordo group itself as a root unit link.
