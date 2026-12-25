@@ -178,6 +178,9 @@ class CatalogueStructureTests(unittest.TestCase):
         self.assertIsNotNone(leader)
         root_links = self.cat.findall("./cat:entryLinks/cat:entryLink", NS)
         self.assertFalse(any(link.attrib.get("targetId") == leader.attrib["id"] for link in root_links))
+        ordo = self.cat.find("./cat:selectionEntries/cat:selectionEntry[@name='Ordo']", NS)
+        self.assertIsNotNone(ordo)
+        self.assertFalse(any(link.attrib.get("targetId") == ordo.attrib["id"] for link in root_links))
 
     def test_root_links_expose_ordo_then_eight_followers_in_order(self):
         links = self.cat.findall("./cat:entryLinks/cat:entryLink", NS)
