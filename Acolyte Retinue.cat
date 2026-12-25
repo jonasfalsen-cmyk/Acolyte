@@ -46,7 +46,8 @@
     </selectionEntry>
   </selectionEntries>
   <entryLinks>
-    <entryLink id="a6c0a1e0-0001-4a01-8000-000000002001" name="01 — Ordo" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000401" type="selectionEntryGroup" sortIndex="0">
+    <entryLink id="a6c0a1e0-0001-4a01-8000-000000002001" name="Ordo" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000401" type="selectionEntryGroup" sortIndex="0">
+      <categoryLinks><categoryLink id="a6c0a1e0-0001-4a01-8000-000000003301" name="Configuration" targetId="a6c0a1e0-0001-4a01-8000-000000003300" primary="true"/></categoryLinks>
       <constraints>
         <constraint id="a6c0a1e0-0001-4a01-8000-000000002002" type="min" value="1" field="selections" scope="parent" shared="false" includeChildSelections="true"/>
         <constraint id="a6c0a1e0-0001-4a01-8000-000000002003" type="max" value="1" field="selections" scope="parent" shared="false" includeChildSelections="true"/>
