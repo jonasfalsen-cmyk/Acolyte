@@ -67,4 +67,4 @@ The Ordo selection is exposed as the first catalogue-root choice (rather than a 
 
 ## Restricted equipment eligibility test
 
-**Optimised Gait (1*)** has been removed from the general Equipment pool and is now linked only from the Canid, Servitor, and Tech-Adept Background entries. For the Leader, the equipment option is nested under the Tech-Adept choice, so another Background does not expose it. The displayed reference cost remains provisional; this change tests eligibility presentation only and does not confirm the item's final cost or effect.
+**Optimised Gait (1*)** has been removed from the general Equipment pool and is now linked only from the Canid, Servitor, and Tech-Adept Background entries. For the Leader, the equipment option is nested under the Tech-Adept choice, so another Background does not expose it. The single-item links are intentionally not collapsible. The displayed reference cost remains provisional; this change tests eligibility presentation only and does not confirm the item's final cost or effect.
