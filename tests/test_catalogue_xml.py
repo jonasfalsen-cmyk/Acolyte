@@ -150,7 +150,7 @@ class CatalogueStructureTests(unittest.TestCase):
     def test_ordo_is_a_required_configuration_selection(self):
         force = self.cat.find("./cat:forceEntries/cat:forceEntry", NS)
         self.assertIsNone(force.find("./cat:entryLinks", NS))
-        ordo = self.cat.find("./cat:selectionEntries/cat:selectionEntry[@name='Ordo']", NS)
+        ordo = self.cat.find("./cat:sharedSelectionEntries/cat:selectionEntry[@name='Ordo']", NS)
         self.assertIsNotNone(ordo)
         self.assertEqual(ordo.attrib["type"], "upgrade")
         config_links = ordo.findall("./cat:categoryLinks/cat:categoryLink", NS)
