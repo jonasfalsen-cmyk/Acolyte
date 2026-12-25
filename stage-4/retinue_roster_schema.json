@@ -1,0 +1,336 @@
+{
+  "schema_version": "1.0.0",
+  "stage": 4,
+  "status": "implementation_contract",
+  "purpose": "Canonical roster data contract for the standalone Acolyte V3 Retinue. Source-independent scaffolding; unknown rules values remain null and cannot be treated as validated.",
+  "resource_model": {
+    "follower_capacity": {
+      "scope": "retinue",
+      "meaning": "Maximum total effective capacity cost of persistent Followers.",
+      "starting_value": 3,
+      "leader_progression_levels": [
+        4,
+        8,
+        12,
+        16,
+        20
+      ],
+      "increase_per_listed_level": 1
+    },
+    "wargear_capacity": {
+      "scope": "operative",
+      "meaning": "Individual allowance for wargear assigned to one operative.",
+      "acolyte_starting_value": 4,
+      "acolyte_progression_levels": [
+        4,
+        8,
+        12,
+        16,
+        20
+      ],
+      "acolyte_increase_per_listed_level": 1,
+      "follower_values": "Source-defined per Follower; do not infer from the Acolyte value."
+    },
+    "equipment_points": {
+      "scope": "retinue",
+      "meaning": "Shared allowance spent on eligible Equipment selections across the Retinue.",
+      "allowance": null,
+      "allowance_status": "requires_source_transcription",
+      "warning": "Never substitute an operative's Wargear Capacity for the Retinue-wide EP allowance."
+    }
+  },
+  "roster": {
+    "required_fields": [
+      "roster_id",
+      "name",
+      "system_id",
+      "leader",
+      "selected_ordo_id",
+      "selected_path_id",
+      "selected_background_id",
+      "followers",
+      "equipment_selections",
+      "auxiliary_selections",
+      "campaign"
+    ],
+    "leader": {
+      "count": 1,
+      "operative_id": "string",
+      "level": 0,
+      "xp": 0,
+      "profile": {
+        "movement": "6 inches",
+        "apl": 2,
+        "bs": "4+",
+        "ws": "4+",
+        "save": "6+",
+        "wounds": 8
+      },
+      "follower_capacity": 3,
+      "wargear_capacity": 4,
+      "ordo_id": "must_match_roster.selected_ordo_id",
+      "path_id": "must_match_roster.selected_path_id",
+      "background_id": "must_match_roster.selected_background_id",
+      "battle_honours": [],
+      "ploys": {
+        "tactical": [],
+        "strategic": []
+      },
+      "source_status": "known_starting_profile"
+    },
+    "followers": {
+      "type": "array",
+      "persistent": true,
+      "record_fields": [
+        "operative_id",
+        "follower_id",
+        "name",
+        "profile",
+        "keywords",
+        "base_follower_capacity_cost",
+        "effective_follower_capacity_cost",
+        "wargear_capacity",
+        "default_wargear",
+        "selected_wargear",
+        "creation_choices",
+        "abilities",
+        "xp",
+        "level",
+        "source_status",
+        "access_scope",
+        "allowed_ordo_paths",
+        "access_evidence"
+      ],
+      "unknown_values": "null",
+      "incomplete_records_allowed_in_draft": true,
+      "incomplete_records_valid_for_release": false,
+      "access_validation": {
+        "common": {
+          "access_scope": "common",
+          "allowed_ordos": [
+            "malleus",
+            "xenos",
+            "hereticus"
+          ],
+          "allowed_paths": [
+            "puritan",
+            "radical"
+          ],
+          "matrix_entry_required": false
+        },
+        "ordo_specific": {
+          "access_scope": "ordo_specific",
+          "matrix_entry_required": true,
+          "rule": "Must have explicit allow record for selected Ordo/path."
+        },
+        "unresolved": {
+          "access_scope": null,
+          "rule": "Blocks rules validation; never silently default to common or Ordo-specific."
+        }
+      }
+    },
+    "equipment_selections": {
+      "type": "array",
+      "record_fields": [
+        "equipment_id",
+        "name",
+        "ep_cost",
+        "quantity",
+        "assigned_to_operative_id",
+        "source_status"
+      ],
+      "ep_cost_must_be_source_defined": true
+    },
+    "auxiliary_selections": {
+      "type": "array",
+      "persistent_roster_members": false,
+      "record_fields": [
+        "auxiliary_id",
+        "name",
+        "scenario_id",
+        "profile",
+        "keywords",
+        "default_wargear",
+        "source_status"
+      ],
+      "xp": "not_applicable",
+      "wargear_modification": "not_allowed"
+    },
+    "campaign": {
+      "fields": [
+        "campaign_id",
+        "total_retinue_xp",
+        "current_turning_point",
+        "history"
+      ],
+      "optional_until_campaign_rules_transcribed": true
+    }
+  },
+  "progression": [
+    {
+      "level": 0,
+      "xp": 0,
+      "benefits": [
+        "Starting profile; Follower Capacity 3; Acolyte Wargear Capacity 4."
+      ]
+    },
+    {
+      "level": 1,
+      "xp": 25,
+      "benefits": [
+        "Choose 1 Tactical Ploy."
+      ]
+    },
+    {
+      "level": 2,
+      "xp": 50,
+      "benefits": [
+        "Increase BS or WS by 1."
+      ]
+    },
+    {
+      "level": 3,
+      "xp": 100,
+      "benefits": [
+        "Gain 1 random Battle Honour from primary specialism."
+      ]
+    },
+    {
+      "level": 4,
+      "xp": 150,
+      "benefits": [
+        "Follower Capacity +1.",
+        "Acolyte Wargear Capacity +1."
+      ]
+    },
+    {
+      "level": 5,
+      "xp": 200,
+      "benefits": [
+        "Choose 1 Strategic Ploy."
+      ]
+    },
+    {
+      "level": 6,
+      "xp": 275,
+      "benefits": [
+        "Wounds +1."
+      ]
+    },
+    {
+      "level": 7,
+      "xp": 350,
+      "benefits": [
+        "Gain 1 random Battle Honour from a random specialism."
+      ]
+    },
+    {
+      "level": 8,
+      "xp": 425,
+      "benefits": [
+        "Follower Capacity +1.",
+        "Acolyte Wargear Capacity +1."
+      ]
+    },
+    {
+      "level": 9,
+      "xp": 500,
+      "benefits": [
+        "Choose 1 Tactical Ploy."
+      ]
+    },
+    {
+      "level": 10,
+      "xp": 600,
+      "benefits": [
+        "Movement +1 inch.",
+        "Increase BS or WS by 1."
+      ]
+    },
+    {
+      "level": 11,
+      "xp": 700,
+      "benefits": [
+        "Gain 1 random Battle Honour from a chosen specialism."
+      ]
+    },
+    {
+      "level": 12,
+      "xp": 800,
+      "benefits": [
+        "Follower Capacity +1.",
+        "Acolyte Wargear Capacity +1."
+      ]
+    },
+    {
+      "level": 13,
+      "xp": 900,
+      "benefits": [
+        "Choose 1 Strategic Ploy."
+      ]
+    },
+    {
+      "level": 14,
+      "xp": 1000,
+      "benefits": [
+        "Wounds +1."
+      ]
+    },
+    {
+      "level": 15,
+      "xp": 1150,
+      "benefits": [
+        "Choose 1 Battle Honour from primary specialism."
+      ]
+    },
+    {
+      "level": 16,
+      "xp": 1300,
+      "benefits": [
+        "Follower Capacity +1.",
+        "Acolyte Wargear Capacity +1."
+      ]
+    },
+    {
+      "level": 17,
+      "xp": 1450,
+      "benefits": [
+        "Choose 1 Strategic or Tactical Ploy."
+      ]
+    },
+    {
+      "level": 18,
+      "xp": 1600,
+      "benefits": [
+        "Increase BS or WS by 1."
+      ]
+    },
+    {
+      "level": 19,
+      "xp": 1800,
+      "benefits": [
+        "Choose 1 Battle Honour from any specialism."
+      ]
+    },
+    {
+      "level": 20,
+      "xp": 2000,
+      "benefits": [
+        "APL +1.",
+        "Follower Capacity +1.",
+        "Acolyte Wargear Capacity +1."
+      ]
+    }
+  ],
+  "unresolved_progression_questions": [
+    "The source notes establish level 20 at 2000 XP but do not establish the XP threshold or exact repeatable benefit for levels above 20. Do not automate level 21+ until confirmed.",
+    "The XP thresholds are recorded as cumulative level thresholds; confirm whether campaign XP is retained, spent, or otherwise adjusted when the PDFs are available.",
+    "The exact starting and progression rules for Followers are not yet transcribed."
+  ],
+  "source_completeness_policy": {
+    "null_means_unknown": true,
+    "inferred_rules_allowed": false,
+    "draft_rosters_may_contain_incomplete_entries": true,
+    "validated_roster_requires_complete_source_data": true
+  }
+}

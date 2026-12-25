@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "status": "template_only_not_recruitable",
+  "source_requirement": "Populate each record from the Acolyte V3 Player Rules PDF; do not infer missing statistics, capacity costs, abilities, or equipment.",
+  "record": {
+    "id": "REPLACE_WITH_STABLE_ID",
+    "name": "REPLACE_WITH_SOURCE_NAME",
+    "operative_type": "follower",
+    "persistent": true,
+    "profile": {
+      "movement": null,
+      "apl": null,
+      "bs": null,
+      "ws": null,
+      "save": null,
+      "wounds": null
+    },
+    "follower_capacity_cost": null,
+    "wargear_capacity": null,
+    "default_wargear": [],
+    "creation_choices": [],
+    "abilities": [],
+    "keywords": [],
+    "notes": "Record page reference and any unresolved interpretation here.",
+    "access_scope": null,
+    "allowed_ordo_paths": [],
+    "access_evidence": null
+  },
+  "field_rules": {
+    "follower_capacity_cost": "Positive integer from source rules; apply Pariah +1 modifier at roster validation, not by mutating the source cost.",
+    "wargear_capacity": "Per-operative value; never add to Retinue EP.",
+    "default_wargear": "Immutable for Auxiliaries. Persistent Followers may only change it where their rules permit.",
+    "access": "Common Followers are globally available to all Ordos and paths. Only explicitly Ordo-specific Followers use allowed_ordo_paths. Never infer classification from theme, name, faction, or keywords.",
+    "access_scope": "Required source classification: 'common' when the source does not explicitly designate the Follower as Ordo-specific; 'ordo_specific' only when the source explicitly restricts it by Ordo/path. Null means unresolved and blocks rules validation.",
+    "allowed_ordo_paths": "Required only for access_scope=ordo_specific. List exact source-authorized Ordo/path pairs. Leave empty for common Followers; do not use an empty list to imply exclusion.",
+    "access_evidence": "Record the source page and short factual basis for the common/Ordo-specific classification."
+  }
+}

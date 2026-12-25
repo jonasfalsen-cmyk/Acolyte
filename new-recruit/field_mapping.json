@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Mapping contract between the canonical Acolyte roster data and the standalone New Recruit XML scaffold.",
+  "status": "prototype_mapping_not_full_enforcement",
+  "game_system_file": "Acolyte.gst",
+  "catalogue_file": "Acolyte Retinue.cat",
+  "source_of_truth": "stage-1 through stage-5 structured JSON; source rule PDFs remain authoritative for game values.",
+  "profile_mapping": {
+    "leader": {
+      "profile_type": "Acolyte Profile",
+      "fields": {
+        "movement": "M",
+        "apl": "APL",
+        "ballistic_skill": "BS",
+        "weapon_skill": "WS",
+        "save": "SV",
+        "wounds": "W",
+        "level": "Level",
+        "xp": "XP",
+        "follower_capacity": "Follower Capacity",
+        "wargear_capacity": "Wargear Capacity"
+      }
+    },
+    "operative": {
+      "profile_type": "Operative Profile",
+      "fields": {
+        "movement": "M",
+        "apl": "APL",
+        "ballistic_skill": "BS",
+        "weapon_skill": "WS",
+        "save": "SV",
+        "wounds": "W",
+        "wargear_capacity": "Wargear Capacity",
+        "follower_capacity_cost": "Follower Capacity Cost",
+        "keywords": "Keywords",
+        "reference_hit": "Reference Hit (provisional)",
+        "reference_equipment_capacity": "Reference Equipment Capacity (provisional)",
+        "level": "Level",
+        "xp": "XP"
+      },
+      "notes": [
+        "Follower Capacity Cost is the source/base cost. Pariah surcharge is calculated separately and must not overwrite this value.",
+        "Wargear Capacity belongs to the individual operative.",
+        "Keywords must be the complete source-defined list; never infer them from names or themes.",
+        "Reference Hit and Reference Equipment Capacity are isolated placeholders from killteam.ru; they are not mapped to BS/WS or the user's Wargear Capacity.",
+        "Level and XP are initialized at 0 in the draft New Recruit profiles for campaign recording. Follower advancement thresholds and effects are not yet encoded."
+      ]
+    },
+    "weapon": {
+      "profile_type": "Weapon Profile",
+      "fields": {
+        "range": "Range",
+        "attacks": "Attacks",
+        "hit": "Hit",
+        "damage": "Damage",
+        "special_rules": "Special Rules"
+      }
+    }
+  },
+  "leader_choices": {
+    "ordo": "selectionEntryGroup: Ordo (choose one)",
+    "path": "selectionEntryGroup: Path (choose one)",
+    "background": "selectionEntryGroup: Background (choose one)",
+    "constraints": "Each group requires exactly one selection."
+  },
+  "follower_access": {
+    "canonical_field": "access_scope",
+    "values": {
+      "common": "Available to Malleus, Xenos, and Hereticus; Puritan and Radical. No Ordo matrix entry required.",
+      "ordo_specific": "Requires explicit allow record for selected Ordo/path.",
+      "null": "Unresolved; blocks release validation."
+    },
+    "new_recruit_representation": "The current XML scaffold does not implement conditional filtering or validation for this field. Keep access_scope and allowed_ordo_paths in canonical JSON and validate outside the current catalogue until Builder-supported enforcement is confirmed.",
+    "important": "A missing Ordo matrix entry never excludes a common Follower.",
+    "reference_pool": {
+      "catalogue_group": "Draft Followers — provisional reference data",
+      "source": "../reference/killteam_ru_acolyte_import.json",
+      "status": "draft_only",
+      "records": 8,
+      "eligibility": "Unresolved records are exposed for prototype layout testing only; they are not rules-validated or confirmed common Followers.",
+      "known_exception": "Gyrinx remains Xenos Radical per the user's explicit matrix; do not broaden from reference source."
+    }
+  },
+  "resource_mapping": {
+    "follower_capacity": {
+      "scope": "retinue",
+      "calculation": "sum(source base follower capacity costs + applicable Pariah surcharge)",
+      "current_xml_enforcement": false
+    },
+    "wargear_capacity": {
+      "scope": "per_operative",
+      "calculation": "sum of that operative's selected wargear capacity costs",
+      "current_xml_enforcement": false
+    },
+    "equipment_points": {
+      "scope": "retinue",
+      "calculation": "sum of all selected equipment EP costs",
+      "current_xml_enforcement": false,
+      "allowance_status": "unknown_pending_source_transcription"
+    }
+  },
+  "auxiliary_mapping": {
+    "scope": "scenario",
+    "persistent_follower": false,
+    "xp_eligible": false,
+    "default_wargear_mutable": false,
+    "current_xml_entry": false
+  },
+  "enforcement_boundary": {
+    "catalogue_enforced_now": [
+      "One Retinue force.",
+      "Exactly one Ordo selection.",
+      "Exactly one path selection.",
+      "Exactly one background selection.",
+      "Level 0 leader profile display.",
+      "Descriptive rules for known Ordos, paths, backgrounds, and common Follower access.",
+      "Draft selection pool with eight provisional Follower profile placeholders; all have visible source warnings.",
+      "Draft selection groups for 38 provisional Wargear, 31 provisional Basic Equipment, and 11 provisional Rare Equipment entries, using isolated reference cost types.",
+      "Draft operative profiles expose Level 0 and XP 0 fields for campaign tracking."
+    ],
+    "not_enforced_yet": [
+      "Conditional Ordo/path filtering of followers, auxiliaries, or equipment.",
+      "Common Follower recruitment options, pending source transcription.",
+      "Follower capacity and Pariah surcharge calculations.",
+      "Individual wargear capacity calculations.",
+      "Shared EP allowance and equipment eligibility.",
+      "Auxiliary scenario selection and immutable default wargear.",
+      "Provisional Follower profiles remain draft-only; unresolved access, missing BS/WS, capacity costs, abilities, creation choices, and default wargear prevent rules validation.",
+      "Equipment eligibility, quantity limits, equipment effects, true Wargear Capacity usage, and authoritative EP costs remain unresolved.",
+      "Follower XP-driven advancement thresholds/effects and automatic Follower stat changes; the campaign companion records Follower XP and manual level/advancement choices."
+    ]
+  },
+  "verification": {
+    "xml_structural_test": "tests/test_catalogue_xml.py",
+    "roster_access_test": "tests/test_follower_access.py",
+    "command": "python -m unittest discover -s tests -v",
+    "in_app_builder_import": "not yet performed"
+  },
+  "equipment_mapping": {
+    "reference_wargear": "New Recruit cost type Reference WP (provisional), isolated from the user's Wargear Capacity.",
+    "reference_basic_equipment": "New Recruit cost type Reference EP (provisional), isolated from the user's authoritative EP cost type.",
+    "reference_rare_equipment": "New Recruit cost type Reference EP (provisional), isolated from the user's authoritative EP cost type.",
+    "counts": {
+      "wargear": 38,
+      "basic_equipment": 31,
+      "rare_equipment": 11
+    },
+    "warning": "All names and costs are provisional killteam.ru placeholders. Reconcile each entry with the user's Equipment Rules before release."
+  }
+}

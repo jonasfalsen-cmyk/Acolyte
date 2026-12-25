@@ -1,0 +1,620 @@
+{
+  "schema_version": "1.0.0",
+  "status": "provisional_reference_only_not_authoritative",
+  "source": {
+    "name": "Kill Team RU — Kill Team: Acolyte",
+    "site": "https://killteam.ru/",
+    "operatives_url": "https://killteam.ru/acolyte/acolyte-operatives",
+    "wargear_equipment_url": "https://killteam.ru/acolyte/wargear-and-equipment",
+    "source_version_label": "Acolyte-KT3 Version 2025-08-22 (site landing page)",
+    "accessed_utc": "2026-12-24",
+    "intended_use": "Temporary structural and content reference for building the user's custom Acolyte V3 roster builder.",
+    "warning": "This is a different rules implementation. Its profile values, equipment capacity values, weapon profiles, costs, rules text, access restrictions, and progression must not be treated as authoritative for the user's rules."
+  },
+  "import_policy": {
+    "precedence": "User's Acolyte V3 / Acolyte Retinue source PDFs and explicit corrections always override this reference.",
+    "provenance_required": true,
+    "provisional_fields_must_remain_marked": true,
+    "never_copy_costs_as_final": true,
+    "cost_units_must_be_preserved": [
+      "WP",
+      "EP",
+      "Equipment Capacity",
+      "Follower Capacity",
+      "Deployment Value"
+    ],
+    "never_conflate_resources": [
+      "Retinue-wide Follower Capacity",
+      "per-operative Wargear Capacity / Equipment Capacity",
+      "Retinue-wide Equipment Points (EP)"
+    ],
+    "access_scope": "Do not infer common or Ordo-specific from this site's lists. Keep unresolved until classified from the user's rules. Existing explicit user-project Ordo matrix records remain authoritative.",
+    "kill_team_2021": "Do not use Kill Team 2021 rules. This reference site identifies itself as a Kill Team 3rd-edition adaptation; only its Acolyte-specific catalogue content is being used as provisional data."
+  },
+  "follower_reference_records": [
+    {
+      "id": "canid",
+      "name": "Canid",
+      "profile": {
+        "apl": 2,
+        "move": "7\"",
+        "hit": "4+",
+        "save": "6+",
+        "wounds": 6
+      },
+      "weapons": [
+        {
+          "name": "Vicious Bite",
+          "attacks": 4,
+          "hit": "-",
+          "damage": "3/4",
+          "weapon_rules": []
+        }
+      ],
+      "reference_equipment_capacity": 0,
+      "deployment_value": 1,
+      "selection_count": 1,
+      "access_scope": null,
+      "source_status": "provisional_reference",
+      "notes": "Site says cannot perform mission actions and cannot be equipped unless otherwise specified."
+    },
+    {
+      "id": "gyrinx",
+      "name": "Gyrinx",
+      "profile": {
+        "apl": 2,
+        "move": "7\"",
+        "hit": "4+",
+        "save": "6+",
+        "wounds": 6
+      },
+      "weapons": [
+        {
+          "name": "Vicious Bite",
+          "attacks": 4,
+          "hit": "+1",
+          "damage": "3/4",
+          "weapon_rules": [
+            "Balanced"
+          ]
+        },
+        {
+          "name": "Rending Claws",
+          "attacks": 4,
+          "hit": "-",
+          "damage": "4/5",
+          "weapon_rules": [
+            "Lethal 5+",
+            "Rending"
+          ]
+        }
+      ],
+      "reference_equipment_capacity": 5,
+      "deployment_value": 2,
+      "selection_count": 1,
+      "access_scope": "ordo_specific",
+      "allowed_ordo_paths": [
+        {
+          "ordo": "xenos",
+          "path": "radical"
+        }
+      ],
+      "access_evidence": "User project's existing Ordo matrix explicitly lists Gyrinx as Xenos Radical; this overrides the reference site's unqualified list.",
+      "source_status": "provisional_reference",
+      "notes": "Site says may carry/use equipment and may only take armour as wargear."
+    },
+    {
+      "id": "hiver",
+      "name": "Hiver",
+      "profile": {
+        "apl": 2,
+        "move": "6\"",
+        "hit": "5+",
+        "save": "6+",
+        "wounds": 7
+      },
+      "weapons": [],
+      "reference_equipment_capacity": 3,
+      "deployment_value": 1,
+      "selection_count": 1,
+      "access_scope": null,
+      "source_status": "provisional_reference",
+      "notes": "Site specifies a Hiver background choice."
+    },
+    {
+      "id": "off_worlder",
+      "name": "Off-Worlder",
+      "profile": {
+        "apl": 2,
+        "move": "6\"",
+        "hit": "5+",
+        "save": "6+",
+        "wounds": 7
+      },
+      "weapons": [],
+      "reference_equipment_capacity": 15,
+      "deployment_value": 2,
+      "selection_count": 2,
+      "access_scope": null,
+      "source_status": "provisional_reference",
+      "notes": "Site specifies specialist creation choices and counts this option as two starting selections."
+    },
+    {
+      "id": "ogryn",
+      "name": "Ogryn",
+      "profile": {
+        "apl": 2,
+        "move": "6\"",
+        "hit": "5+",
+        "save": "6+",
+        "wounds": 12
+      },
+      "weapons": [],
+      "reference_equipment_capacity": 10,
+      "deployment_value": 2,
+      "selection_count": 2,
+      "access_scope": null,
+      "source_status": "provisional_reference",
+      "notes": "Site says only Ogryn wargear list; equipment generally restricted. Counts as two starting selections."
+    },
+    {
+      "id": "serviceman",
+      "name": "Serviceman",
+      "profile": {
+        "apl": 2,
+        "move": "6\"",
+        "hit": "5+",
+        "save": "6+",
+        "wounds": 7
+      },
+      "weapons": [],
+      "reference_equipment_capacity": 20,
+      "deployment_value": 2,
+      "selection_count": 2,
+      "access_scope": null,
+      "source_status": "provisional_reference",
+      "notes": "Site specifies background choice and weapon specialization; counts as two starting selections."
+    },
+    {
+      "id": "servitor",
+      "name": "Servitor",
+      "profile": {
+        "apl": 2,
+        "move": "5\"",
+        "hit": "5+",
+        "save": "6+",
+        "wounds": 8
+      },
+      "weapons": [],
+      "reference_equipment_capacity": 10,
+      "deployment_value": 1,
+      "selection_count": 1,
+      "access_scope": null,
+      "source_status": "provisional_reference",
+      "notes": "Site gives MACHINE and BIONIC keywords; source-defined keyword list must be verified against user's rules."
+    },
+    {
+      "id": "servo_skull",
+      "name": "Servo-skull",
+      "profile": {
+        "apl": 2,
+        "move": "6\"",
+        "hit": null,
+        "save": "5+",
+        "wounds": 5
+      },
+      "weapons": [],
+      "reference_equipment_capacity": 8,
+      "deployment_value": 1,
+      "selection_count": 1,
+      "access_scope": null,
+      "source_status": "provisional_reference",
+      "notes": "Site describes as support unit; cannot fight, provide combat support, pick up markers, or be equipped with wargear/grenades."
+    }
+  ],
+  "equipment_reference_index": {
+    "warning": "The following names and costs are transcribed as an index from the reference site only. They are not the user's final catalogue, and all costs/effects/eligibility must be reconciled with the user's Equipment Rules PDF.",
+    "basic_wargear_cost_unit": "WP",
+    "basic_equipment_cost_unit": "EP",
+    "basic_wargear": [
+      {
+        "name": "Assault Shield",
+        "wp": 1,
+        "category": "armour"
+      },
+      {
+        "name": "Carapace",
+        "wp": 3,
+        "category": "armour"
+      },
+      {
+        "name": "Flak Armour",
+        "wp": 1,
+        "category": "armour"
+      },
+      {
+        "name": "Flakweave",
+        "wp": 1,
+        "category": "armour"
+      },
+      {
+        "name": "Chainsword",
+        "wp": 2,
+        "category": "melee_weapon"
+      },
+      {
+        "name": "Combat blade",
+        "wp": 1,
+        "category": "melee_weapon"
+      },
+      {
+        "name": "Eviscerator",
+        "wp": 3,
+        "category": "melee_weapon"
+      },
+      {
+        "name": "Power Fist",
+        "wp": 3,
+        "category": "melee_weapon"
+      },
+      {
+        "name": "Power Knife",
+        "wp": 2,
+        "category": "melee_weapon"
+      },
+      {
+        "name": "Power Weapon",
+        "wp": 3,
+        "category": "melee_weapon"
+      },
+      {
+        "name": "Shock Baton",
+        "wp": 1,
+        "category": "melee_weapon"
+      },
+      {
+        "name": "Autopistol",
+        "wp": 1,
+        "category": "pistol"
+      },
+      {
+        "name": "Bolt pistol",
+        "wp": 2,
+        "category": "pistol"
+      },
+      {
+        "name": "Hand Flamer",
+        "wp": 1,
+        "category": "pistol"
+      },
+      {
+        "name": "Hot-shot laspistol",
+        "wp": 2,
+        "category": "pistol"
+      },
+      {
+        "name": "Inferno pistol",
+        "wp": 1,
+        "category": "pistol"
+      },
+      {
+        "name": "Laspistol",
+        "wp": 1,
+        "category": "pistol"
+      },
+      {
+        "name": "Autogun",
+        "wp": 2,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Boltgun",
+        "wp": 3,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Flamer",
+        "wp": 3,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Heavy stakethrower",
+        "wp": 3,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Heavy bolter",
+        "wp": 4,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Heavy stubber",
+        "wp": 3,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Hot-shot lasgun",
+        "wp": 3,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Las-carbine",
+        "wp": 2,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Lasgun",
+        "wp": 2,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Las-volley",
+        "wp": 4,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Long-las",
+        "wp": 4,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Meltagun",
+        "wp": 5,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Missile launcher",
+        "wp": 4,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Multi-melta",
+        "wp": 5,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Needle rifle",
+        "wp": 3,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Plasma cannon",
+        "wp": 5,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Plasma gun",
+        "wp": 4,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Shotgun",
+        "wp": 3,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Stakethrower",
+        "wp": 2,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Tankstopper rifle",
+        "wp": 4,
+        "category": "ranged_weapon"
+      },
+      {
+        "name": "Webber",
+        "wp": 3,
+        "category": "ranged_weapon"
+      }
+    ],
+    "basic_equipment": [
+      {
+        "name": "Auspex",
+        "ep": 2,
+        "category": "equipment"
+      },
+      {
+        "name": "Autosavant Array",
+        "ep": 3,
+        "category": "equipment"
+      },
+      {
+        "name": "Climbing Equipment",
+        "ep": 1,
+        "category": "equipment"
+      },
+      {
+        "name": "Grav Chute",
+        "ep": 2,
+        "category": "equipment"
+      },
+      {
+        "name": "Explosive Harness",
+        "ep": 1,
+        "category": "equipment"
+      },
+      {
+        "name": "Frenzon Collar",
+        "ep": 1,
+        "category": "equipment"
+      },
+      {
+        "name": "Lucky Charm",
+        "ep": 2,
+        "category": "equipment"
+      },
+      {
+        "name": "Medkit",
+        "ep": 1,
+        "category": "equipment"
+      },
+      {
+        "name": "Optimised Gait",
+        "ep": 1,
+        "category": "equipment"
+      },
+      {
+        "name": "Provisions",
+        "ep": 1,
+        "category": "equipment"
+      },
+      {
+        "name": "Rebreather",
+        "ep": 1,
+        "category": "equipment"
+      },
+      {
+        "name": "Rosary",
+        "ep": 2,
+        "category": "equipment"
+      },
+      {
+        "name": "Stimm",
+        "ep": 1,
+        "category": "equipment"
+      },
+      {
+        "name": "Uplifting Primer",
+        "ep": 1,
+        "category": "equipment"
+      },
+      {
+        "name": "Vox-caster",
+        "ep": 2,
+        "category": "equipment"
+      },
+      {
+        "name": "Drum Magazine",
+        "ep": 1,
+        "category": "ammunition"
+      },
+      {
+        "name": "Enriched Promethium",
+        "ep": 2,
+        "category": "ammunition"
+      },
+      {
+        "name": "Hexagrammatic Bolts",
+        "ep": 1,
+        "category": "ammunition"
+      },
+      {
+        "name": "Hot-shot Capacitor",
+        "ep": 1,
+        "category": "ammunition"
+      },
+      {
+        "name": "Inferno Rounds",
+        "ep": 1,
+        "category": "ammunition"
+      },
+      {
+        "name": "Rad Rounds",
+        "ep": 1,
+        "category": "ammunition"
+      },
+      {
+        "name": "Combat Grenades",
+        "ep": null,
+        "cost_expression": "sum of selected grenade types; two grenades equipped",
+        "category": "grenades"
+      },
+      {
+        "name": "Tangle Grenade",
+        "ep": 2,
+        "category": "grenade"
+      },
+      {
+        "name": "Utility Grenades",
+        "ep": 2,
+        "category": "grenades"
+      },
+      {
+        "name": "Auxiliary Grenade Launcher",
+        "ep": 1,
+        "category": "weapon_accessory"
+      },
+      {
+        "name": "Exterminator",
+        "ep": 1,
+        "category": "weapon_accessory"
+      },
+      {
+        "name": "Foregrip",
+        "ep": 1,
+        "category": "weapon_accessory"
+      },
+      {
+        "name": "Infra-sight",
+        "ep": 1,
+        "category": "weapon_accessory"
+      },
+      {
+        "name": "Las-projector",
+        "ep": 1,
+        "category": "weapon_accessory"
+      },
+      {
+        "name": "Recoil Compensator",
+        "ep": 1,
+        "category": "weapon_accessory"
+      },
+      {
+        "name": "Telescopic Sight",
+        "ep": 1,
+        "category": "weapon_accessory"
+      }
+    ],
+    "rare_equipment": [
+      {
+        "name": "Blessed Mantle",
+        "ep": 1
+      },
+      {
+        "name": "Cameleoline Cloak",
+        "ep": 1
+      },
+      {
+        "name": "Digital Weapon",
+        "ep": 2
+      },
+      {
+        "name": "Icon of Holy Terra",
+        "ep": 3
+      },
+      {
+        "name": "Null Stone",
+        "ep": 3
+      },
+      {
+        "name": "Psychic Hood",
+        "ep": 2
+      },
+      {
+        "name": "Ocular Augment",
+        "ep": 2
+      },
+      {
+        "name": "Refractor Field",
+        "ep": 3
+      },
+      {
+        "name": "Suspensor Harness",
+        "ep": 2
+      },
+      {
+        "name": "Tome of Denunciation",
+        "ep": 2
+      },
+      {
+        "name": "Tome of Sanctification",
+        "ep": 2
+      }
+    ]
+  },
+  "deferred": {
+    "not_transcribed": "Full follower abilities and creation options; full weapon profiles and special rules; Ogryn-specific wargear; grenade variants and costs; rare wargear; all equipment eligibility and quantity constraints; exact user's costs and profile values.",
+    "release_rule": "No record from this provisional import may be marked release-valid until checked against the user's source PDFs or explicit user corrections."
+  }
+}

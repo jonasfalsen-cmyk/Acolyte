@@ -1,0 +1,432 @@
+{
+  "schema_version": "1.0.0",
+  "stage": 3,
+  "status": "verified_partial_transcription",
+  "purpose": "Durable source-data ledger for Ordo/path follower and equipment availability. This file records only facts recoverable from the currently available project notes; it is not a complete transcription of either source PDF.",
+  "keyword_policy": {
+    "required_on_every_operative": true,
+    "keyword_field": "keywords",
+    "matching": "Exact case-insensitive keyword IDs; normalize display labels to stable lowercase snake_case IDs.",
+    "machine_keyword_id": "machine",
+    "machine_keyword_source": "Acolyte 2 Player Rules: Pariah background rules.",
+    "rules": [
+      "Do not infer a keyword from a unit name, faction, species, equipment, or theme.",
+      "Every operative record must carry its complete source-defined keyword list before it can be marked complete/recruitable.",
+      "MACHINE is the only keyword confirmed in the available transcription. Other keywords remain unknown until the PDFs are re-transcribed.",
+      "Pariah's +1 Follower Capacity surcharge applies to each recruited Follower whose keyword list does not contain machine.",
+      "The surcharge changes the effective capacity cost, not the source/base capacity cost.",
+      "Auxiliaries are scenario assets, not persistent Followers; do not apply the persistent-Follower capacity accounting to them unless a specific source rule says otherwise."
+    ]
+  },
+  "restriction_evaluation": {
+    "inputs": [
+      "selected_ordo_id",
+      "selected_path_id",
+      "entry_id",
+      "entry_kind",
+      "access_scope",
+      "entry_access_record"
+    ],
+    "entry_kinds": [
+      "auxiliary",
+      "follower",
+      "equipment"
+    ],
+    "decision_order": [
+      "Resolve exactly one selected Ordo.",
+      "Resolve exactly one selected path.",
+      "For a persistent Follower with access_scope=common, grant access across all three Ordos and both paths without requiring an Ordo/path matrix entry.",
+      "For a persistent Follower with access_scope=ordo_specific, evaluate the exact Ordo/path access record and reject excluded or unlisted combinations.",
+      "If a persistent Follower access_scope is null or unrecognized, block rules validation; never silently default it to common or Ordo-specific.",
+      "For Auxiliaries and Ordo-specific equipment, evaluate the exact Ordo/path access record.",
+      "For shared/non-Ordo equipment, do not impose an Ordo restriction unless a separate source rule defines one.",
+      "For equipment, apply its EP cost to the Retinue-wide EP pool, then evaluate its separate eligibility/quantity limits.",
+      "For persistent Followers, apply base Follower Capacity cost plus the Pariah surcharge when applicable; do not use Wargear Capacity for this calculation.",
+      "Validate all operative keywords and keyword-dependent restrictions after creation choices and equipment are finalized."
+    ],
+    "fail_closed": true,
+    "failure_messages": {
+      "wrong_ordo_or_path": "This option is not available to the selected Ordo and path.",
+      "missing_keyword_data": "This operative cannot be validated: its source-defined keywords have not yet been transcribed.",
+      "capacity": "This Retinue exceeds its available Follower Capacity.",
+      "equipment_points": "This Retinue exceeds its shared Equipment Points allowance."
+    },
+    "follower_access_scope_values": [
+      "common",
+      "ordo_specific",
+      null
+    ],
+    "common_follower_rule": "Every persistent Follower not explicitly designated Ordo-specific by the source rules is common and available to Malleus, Xenos, and Hereticus, Puritan and Radical."
+  },
+  "ordos": [
+    {
+      "ordo_id": "malleus",
+      "paths": {
+        "puritan": {
+          "auxiliaries_available": [
+            "grey_knight"
+          ],
+          "auxiliaries_excluded": [],
+          "followers_available": [
+            "sister_of_silence"
+          ],
+          "followers_excluded": [],
+          "equipment_available": [
+            {
+              "id": "sanctified_weapon",
+              "name": "Sanctified Weapon",
+              "ep": 3
+            },
+            {
+              "id": "hexagrammic_wards",
+              "name": "Hexagrammic Wards",
+              "ep": 2
+            }
+          ]
+        },
+        "radical": {
+          "auxiliaries_available": [
+            "daemonhost"
+          ],
+          "auxiliaries_excluded": [
+            "grey_knight"
+          ],
+          "followers_available": [
+            "apostate"
+          ],
+          "followers_excluded": [
+            "sister_of_silence"
+          ],
+          "equipment_available": [
+            {
+              "id": "daemonhosts_chain",
+              "name": "Daemonhost’s Chain",
+              "ep": 2
+            },
+            {
+              "id": "daemonblade",
+              "name": "Daemonblade",
+              "ep": 3
+            },
+            {
+              "id": "sanctified_weapon",
+              "name": "Sanctified Weapon",
+              "ep": 3
+            },
+            {
+              "id": "hexagrammic_wards",
+              "name": "Hexagrammic Wards",
+              "ep": 2
+            }
+          ],
+          "inherits_puritan_equipment_except_exclusions": true
+        }
+      }
+    },
+    {
+      "ordo_id": "xenos",
+      "paths": {
+        "puritan": {
+          "auxiliaries_available": [
+            "deathwatch_veteran"
+          ],
+          "auxiliaries_excluded": [],
+          "followers_available": [
+            "xenos_off_worlder"
+          ],
+          "followers_excluded": [],
+          "equipment_available": [
+            {
+              "id": "xenos_auspex",
+              "name": "Xenos Auspex",
+              "ep": 2
+            },
+            {
+              "id": "special_issue_ammo",
+              "name": "Special Issue Ammo",
+              "ep": 2
+            }
+          ]
+        },
+        "radical": {
+          "auxiliaries_available": [],
+          "auxiliaries_excluded": [
+            "deathwatch_veteran"
+          ],
+          "followers_available": [
+            "xenos_off_worlder",
+            "gyrinx"
+          ],
+          "followers_excluded": [],
+          "equipment_available": [
+            {
+              "id": "trophy_of_the_hunt",
+              "name": "Trophy of the Hunt",
+              "ep": 2
+            },
+            {
+              "id": "adaptive_stims",
+              "name": "Adaptive Stims",
+              "ep": 3
+            }
+          ],
+          "inherits_puritan_equipment_except_exclusions": false
+        }
+      }
+    },
+    {
+      "ordo_id": "hereticus",
+      "paths": {
+        "puritan": {
+          "auxiliaries_available": [
+            "sisters_of_battle"
+          ],
+          "auxiliaries_excluded": [],
+          "followers_available": [
+            "null"
+          ],
+          "followers_excluded": [],
+          "equipment_available": [
+            {
+              "id": "blessed_icon",
+              "name": "Blessed Icon",
+              "ep": 2
+            },
+            {
+              "id": "sanctified_ammo",
+              "name": "Sanctified Ammo",
+              "ep": 2
+            }
+          ]
+        },
+        "radical": {
+          "auxiliaries_available": [],
+          "auxiliaries_excluded": [
+            "sisters_of_battle"
+          ],
+          "followers_available": [
+            "null",
+            "unsanctioned_psyker"
+          ],
+          "followers_excluded": [],
+          "equipment_available": [
+            {
+              "id": "liber_malefic",
+              "name": "Liber Malefic",
+              "ep": 3
+            },
+            {
+              "id": "blood_sigil",
+              "name": "Blood Sigil",
+              "ep": 2
+            }
+          ],
+          "inherits_puritan_equipment_except_exclusions": false
+        }
+      }
+    }
+  ],
+  "known_entries": {
+    "auxiliaries": [
+      {
+        "id": "grey_knight",
+        "name": "Grey Knight",
+        "ordo_id": "malleus",
+        "path_ids": [
+          "puritan"
+        ],
+        "operative_class": "auxiliary",
+        "keywords": null,
+        "profile": null,
+        "default_wargear": null,
+        "status": "access_known_data_incomplete"
+      },
+      {
+        "id": "daemonhost",
+        "name": "Daemonhost",
+        "ordo_id": "malleus",
+        "path_ids": [
+          "radical"
+        ],
+        "operative_class": "auxiliary",
+        "keywords": null,
+        "profile": null,
+        "default_wargear": null,
+        "status": "access_known_data_incomplete"
+      },
+      {
+        "id": "deathwatch_veteran",
+        "name": "Deathwatch Veteran",
+        "ordo_id": "xenos",
+        "path_ids": [
+          "puritan"
+        ],
+        "operative_class": "auxiliary",
+        "keywords": null,
+        "profile": null,
+        "default_wargear": null,
+        "status": "access_known_data_incomplete"
+      },
+      {
+        "id": "sisters_of_battle",
+        "name": "Sisters of Battle",
+        "ordo_id": "hereticus",
+        "path_ids": [
+          "puritan"
+        ],
+        "operative_class": "auxiliary",
+        "keywords": null,
+        "profile": null,
+        "default_wargear": null,
+        "status": "access_known_data_incomplete"
+      }
+    ],
+    "followers": [
+      {
+        "id": "sister_of_silence",
+        "name": "Sister of Silence",
+        "ordo_id": "malleus",
+        "path_ids": [
+          "puritan"
+        ],
+        "keywords": null,
+        "profile": null,
+        "follower_capacity_cost": null,
+        "wargear_capacity": null,
+        "default_wargear": null,
+        "creation_choices": null,
+        "abilities": null,
+        "status": "access_known_data_incomplete"
+      },
+      {
+        "id": "apostate",
+        "name": "Apostate",
+        "ordo_id": "malleus",
+        "path_ids": [
+          "radical"
+        ],
+        "keywords": null,
+        "profile": null,
+        "follower_capacity_cost": null,
+        "wargear_capacity": null,
+        "default_wargear": null,
+        "creation_choices": null,
+        "abilities": null,
+        "status": "access_known_data_incomplete"
+      },
+      {
+        "id": "xenos_off_worlder",
+        "name": "Xenos Off-Worlder",
+        "ordo_id": "xenos",
+        "path_ids": [
+          "puritan",
+          "radical"
+        ],
+        "keywords": null,
+        "profile": null,
+        "follower_capacity_cost": null,
+        "wargear_capacity": null,
+        "default_wargear": null,
+        "creation_choices": null,
+        "abilities": null,
+        "status": "access_known_data_incomplete"
+      },
+      {
+        "id": "gyrinx",
+        "name": "Gyrinx",
+        "ordo_id": "xenos",
+        "path_ids": [
+          "radical"
+        ],
+        "keywords": null,
+        "profile": null,
+        "follower_capacity_cost": null,
+        "wargear_capacity": null,
+        "default_wargear": null,
+        "creation_choices": null,
+        "abilities": null,
+        "status": "access_known_data_incomplete"
+      },
+      {
+        "id": "null",
+        "name": "Null",
+        "ordo_id": "hereticus",
+        "path_ids": [
+          "puritan",
+          "radical"
+        ],
+        "keywords": null,
+        "profile": null,
+        "follower_capacity_cost": null,
+        "wargear_capacity": null,
+        "default_wargear": null,
+        "creation_choices": null,
+        "abilities": null,
+        "status": "access_known_data_incomplete"
+      },
+      {
+        "id": "unsanctioned_psyker",
+        "name": "Unsanctioned Psyker",
+        "ordo_id": "hereticus",
+        "path_ids": [
+          "radical"
+        ],
+        "keywords": null,
+        "profile": null,
+        "follower_capacity_cost": null,
+        "wargear_capacity": null,
+        "default_wargear": null,
+        "creation_choices": null,
+        "abilities": null,
+        "status": "access_known_data_incomplete"
+      }
+    ]
+  },
+  "data_still_required_from_source_pdfs": [
+    "Complete roster of all common and Ordo-unique Followers, including profiles, full keywords, follower capacity costs, individual wargear capacity, default wargear, creation choices, abilities, and source page references.",
+    "Complete equipment catalogue, including names, descriptions/effects, EP costs, operative eligibility, quantity limits, mutually exclusive choices, keyword restrictions, and any Ordo/path restrictions.",
+    "Complete auxiliary profiles, keywords, and immutable default wargear.",
+    "All non-Ordo-specific equipment and global equipment limits."
+  ],
+  "source_archive_policy": {
+    "required_repository_artifacts": [
+      "Acolyte 2 Player Rules.pdf",
+      "Equipment rules.pdf",
+      "stage-3/source_transcription_manifest.json"
+    ],
+    "privacy_note": "Do not commit copyrighted source PDFs to a public repository. This repository is private today; before any visibility change, confirm permission to store/share the PDFs. The structured transcription should preserve factual game data and page references, not reproduce long copyrighted prose verbatim.",
+    "transcription_policy": "Every imported record must include source_document, source_page, transcription_status, and reviewer_notes. Unknown fields stay null and block release validation."
+  },
+  "follower_catalogue_index": {
+    "common_followers": {
+      "access_scope": "common",
+      "availability": {
+        "ordos": [
+          "malleus",
+          "xenos",
+          "hereticus"
+        ],
+        "paths": [
+          "puritan",
+          "radical"
+        ]
+      },
+      "matrix_entry_required": false,
+      "entries": [],
+      "status": "pending_source_transcription",
+      "note": "An empty list means the common catalogue has not yet been transcribed; it does not mean no common Followers exist."
+    },
+    "ordo_specific_followers": {
+      "access_scope": "ordo_specific",
+      "entries": [
+        "sister_of_silence",
+        "apostate",
+        "xenos_off_worlder",
+        "gyrinx",
+        "null",
+        "unsanctioned_psyker"
+      ],
+      "status": "partial_access_transcription"
+    }
+  }
+}

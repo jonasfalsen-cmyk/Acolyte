@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.1.0",
+  "stage": 1,
+  "validation_rules": [
+    {
+      "id": "one_leader",
+      "rule": "Each Retinue has exactly one Acolyte leader."
+    },
+    {
+      "id": "one_ordo",
+      "rule": "The Acolyte selects exactly one Ordo and one path (Puritan or Radical)."
+    },
+    {
+      "id": "one_background",
+      "rule": "The Acolyte selects exactly one background."
+    },
+    {
+      "id": "starting_follower_capacity",
+      "rule": "Starting Follower Capacity is 3 at level 0."
+    },
+    {
+      "id": "follower_capacity_progression",
+      "rule": "Increase Follower Capacity by 1 at levels 4, 8, 12, 16 and 20."
+    },
+    {
+      "id": "wargear_capacity",
+      "rule": "Leader Wargear Capacity starts at 4 and increases by 1 at levels 4, 8, 12, 16 and 20."
+    },
+    {
+      "id": "wp_ep_separate",
+      "rule": "Wargear Capacity (WP) is individual to each persistent operative. Equipment Points (EP) are a separate Retinue-wide allowance."
+    },
+    {
+      "id": "pariah",
+      "rule": "Each non-MACHINE Follower recruited into a Pariah Retinue costs +1 additional Follower Capacity."
+    },
+    {
+      "id": "auxiliaries",
+      "rule": "Auxiliaries are scenario-level assets, do not gain experience, and are not persistent roster members."
+    },
+    {
+      "id": "ordo_change",
+      "rule": "Changing Ordo during a campaign removes the former Ordo's benefits, equipment, followers and any experience those followers gained."
+    }
+  ],
+  "deferred": "Follower creation, operative wargear catalogues, equipment EP limits, and New Recruit catalogue constraints are not implemented in Stage 1."
+}

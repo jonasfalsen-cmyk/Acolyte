@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0.0",
+  "stage": 5,
+  "status": "implementation_spec_pending_source_catalogue",
+  "purpose": "Define deterministic roster-builder behavior and validation using the Stage 1–4 source model. This is a custom Acolyte V3 system, not Kill Team 2021 rules.",
+  "authority_order": [
+    "Source-transcribed Acolyte rules and equipment documents",
+    "Stage 2 Ordo/path access matrix for explicitly Ordo-specific access",
+    "Stage 3 keyword and access ledger",
+    "Stage 4 roster schema and validation contract",
+    "Stage 5 builder logic and tests"
+  ],
+  "selection_workflow": [
+    {
+      "step": 1,
+      "id": "create_leader",
+      "requirements": [
+        "Create exactly one Acolyte leader.",
+        "Select exactly one Ordo, one Puritan/Radical path, and one background.",
+        "Apply known starting profile and starting resources."
+      ]
+    },
+    {
+      "step": 2,
+      "id": "resolve_access",
+      "requirements": [
+        "Classify each follower as common or explicitly Ordo-specific using source data.",
+        "Common Followers are available to all three Ordos and both paths.",
+        "Filter only Ordo-specific Followers, Auxiliaries, and Ordo-specific equipment through the selected Ordo/path matrix.",
+        "Never infer Ordo specificity from a follower's name, theme, or faction."
+      ]
+    },
+    {
+      "step": 3,
+      "id": "recruit_followers",
+      "requirements": [
+        "Add persistent Followers from the common pool and the selected Ordo/path unique pool.",
+        "Apply source-defined creation choices, default wargear, keywords, profile, abilities, and costs.",
+        "Apply Pariah surcharge to each persistent non-MACHINE Follower."
+      ]
+    },
+    {
+      "step": 4,
+      "id": "allocate_wargear",
+      "requirements": [
+        "Track Wargear Capacity separately for each operative.",
+        "Track EP in one Retinue-wide pool.",
+        "Apply equipment eligibility, quantity, and exclusion rules only when source-defined."
+      ]
+    },
+    {
+      "step": 5,
+      "id": "configure_auxiliaries",
+      "requirements": [
+        "Select scenario-level Auxiliaries only from the selected Ordo/path access list.",
+        "Keep Auxiliaries outside persistent Follower Capacity and campaign XP.",
+        "Lock Auxiliary wargear to source-defined default wargear."
+      ]
+    },
+    {
+      "step": 6,
+      "id": "validate_and_save",
+      "requirements": [
+        "Run structural, access, resource, and source-completeness validation.",
+        "Allow incomplete draft saving with explicit pending fields.",
+        "Do not label incomplete data rules-validated or release-ready."
+      ]
+    }
+  ],
+  "follower_access_model": {
+    "classes": {
+      "common": {
+        "definition": "Any persistent Follower not explicitly designated Ordo-specific by the source rules.",
+        "ordos": [
+          "malleus",
+          "xenos",
+          "hereticus"
+        ],
+        "paths": [
+          "puritan",
+          "radical"
+        ],
+        "access_rule": "Always available across all Ordos and paths; no Ordo matrix entry is required.",
+        "caveat": "Still subject to source-defined non-Ordo-specific eligibility, capacity, keywords, wargear, and campaign rules."
+      },
+      "ordo_specific": {
+        "definition": "A persistent Follower explicitly designated as Ordo-specific by the source rules.",
+        "access_rule": "Must have an explicit allow record for the selected Ordo/path; missing or excluded access fails closed."
+      }
+    },
+    "classification_requirements": [
+      "Store access_scope as exactly 'common' or 'ordo_specific' on each follower catalogue record.",
+      "Set access_scope only from source evidence, never from inference.",
+      "If source classification is unknown, mark access_scope null and block rules validation; do not silently treat unknown records as common.",
+      "The known Ordo-unique followers remain in the Ordo-specific class."
+    ],
+    "known_ordo_specific_followers": [
+      "Sister of Silence",
+      "Apostate",
+      "Xenos Off-Worlder",
+      "Gyrinx",
+      "Null",
+      "Unsanctioned Psyker"
+    ]
+  },
+  "resource_ledgers": {
+    "follower_capacity": "Retinue-wide; sum each persistent follower's base capacity cost plus applicable Pariah surcharge.",
+    "wargear_capacity": "Per operative; compare only that operative's assigned wargear usage against that operative's allowance.",
+    "equipment_points": "Retinue-wide; sum equipment EP costs and compare against source-defined allowance when known.",
+    "auxiliary": "Separate scenario asset; excluded from persistent follower capacity and XP."
+  },
+  "validation_states": {
+    "draft": "May contain placeholders and unknown source fields; show warnings and unresolved fields.",
+    "rules_validated": "All mandatory source data and rules are known, access is legal, and all resource limits are satisfied.",
+    "release_ready": "Rules-validated plus New Recruit catalogue import/export checks pass."
+  },
+  "fail_closed_conditions": [
+    "Unknown Ordo-specific access is not allowed.",
+    "Unknown follower access_scope blocks rules validation.",
+    "An Ordo-specific follower must be explicitly allowed for the selected Ordo/path.",
+    "Common followers must not be rejected because they are absent from the Ordo-specific matrix.",
+    "Unknown stats, keywords, capacity costs, equipment effects, EP costs, or eligibility block rules validation."
+  ],
+  "implementation_notes": [
+    "This file specifies logic; it does not invent missing follower or equipment records.",
+    "New Recruit catalogue format is an interchange/Builder layer, not the rules authority.",
+    "Do not import Kill Team 2021 rules or assumptions.",
+    "The source PDFs are present in the repository but have not yet been text-extracted in this workflow."
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "stage": 2,
+  "purpose": "Follower data contract. Common Followers are globally available; only explicitly Ordo-specific Followers use the Ordo/path access matrix.",
+  "follower_record_required_fields": [
+    "id",
+    "name",
+    "profile",
+    "follower_capacity_cost",
+    "wargear_capacity",
+    "default_wargear",
+    "creation_choices",
+    "abilities",
+    "keywords",
+    "access_scope",
+    "allowed_ordo_paths",
+    "persistent"
+  ],
+  "invariants": [
+    "Follower Capacity is a Retinue-wide allowance and is distinct from individual Wargear Capacity.",
+    "Each recruited persistent Follower consumes its defined Follower Capacity cost.",
+    "Some Followers may consume more than one Follower Capacity; use the source-defined cost rather than assuming every Follower costs one.",
+    "A Pariah Retinue adds one Follower Capacity to the cost of each recruited non-MACHINE Follower.",
+    "Auxiliaries are not persistent Followers: they do not gain XP and cannot change default wargear.",
+    "Follower-specific Wargear Capacity is tracked per operative; Equipment Points are tracked once at Retinue level.",
+    "Ordo/path access is evaluated before a Follower can be selected.",
+    "Every persistent Follower must be classified as common or explicitly Ordo-specific from source evidence before rules validation.",
+    "Every common Follower is available to all three Ordos and both paths; it does not require an Ordo/path matrix entry.",
+    "Only explicitly Ordo-specific Followers are filtered through the unique-Follower Ordo/path matrix.",
+    "A missing Ordo-matrix entry must not exclude a common Follower; an unresolved classification must block rules validation."
+  ],
+  "status": "Schema contract only. Follower entries are intentionally not fabricated; their names, profiles, creation choices, abilities, keywords, and costs must be transcribed from the rule PDFs.",
+  "access_scope_contract": {
+    "field": "access_scope",
+    "allowed_values": [
+      "common",
+      "ordo_specific",
+      null
+    ],
+    "common": {
+      "availability": "all_ordos_and_paths",
+      "ordos": [
+        "malleus",
+        "xenos",
+        "hereticus"
+      ],
+      "paths": [
+        "puritan",
+        "radical"
+      ],
+      "matrix_entry_required": false
+    },
+    "ordo_specific": {
+      "availability": "explicit_allow_records_only",
+      "matrix_entry_required": true
+    },
+    "unresolved": {
+      "availability": "blocked_from_rules_validation",
+      "rule": "null is not treated as common or as restricted; resolve from source before validation."
+    },
+    "classification_evidence": "Set only from explicit source rules. Never infer Ordo specificity from name, faction, theme, species, or keywords."
+  }
+}
