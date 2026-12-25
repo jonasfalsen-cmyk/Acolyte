@@ -63,9 +63,7 @@
       </constraints>
     </selectionEntry>
   <entryLinks>
-
-    
-    
+    <entryLink id="a6c0a1e0-0001-4a01-8000-000000003317" name="Ordo" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000003310" type="selectionEntry" sortIndex="0"/>
     <entryLink id="a6c0a1e0-0001-4a01-8000-000000001960" name="Canid" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000700" type="selectionEntry" sortIndex="1"/>
     <entryLink id="a6c0a1e0-0001-4a01-8000-000000001961" name="Gyrinx" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000710" type="selectionEntry" sortIndex="2"/>
     <entryLink id="a6c0a1e0-0001-4a01-8000-000000001962" name="Hiver" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000720" type="selectionEntry" sortIndex="3"/>
