@@ -45,14 +45,25 @@
 
     </selectionEntry>
   </selectionEntries>
-  <entryLinks>
-    <entryLink id="a6c0a1e0-0001-4a01-8000-000000002001" name="Ordo" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000401" type="selectionEntryGroup" sortIndex="0">
-      <categoryLinks><categoryLink id="a6c0a1e0-0001-4a01-8000-000000003301" name="Configuration" targetId="a6c0a1e0-0001-4a01-8000-000000003300" primary="true"/></categoryLinks>
+    <selectionEntry id="a6c0a1e0-0001-4a01-8000-000000003310" name="Ordo" hidden="false" collective="false" import="true" type="upgrade">
+      <entryLinks>
+        <entryLink id="a6c0a1e0-0001-4a01-8000-000000003311" name="Ordo" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000401" type="selectionEntryGroup">
+          <constraints>
+            <constraint id="a6c0a1e0-0001-4a01-8000-000000003312" type="min" value="1" field="selections" scope="parent" shared="true" includeChildSelections="true"/>
+            <constraint id="a6c0a1e0-0001-4a01-8000-000000003313" type="max" value="1" field="selections" scope="parent" shared="true" includeChildSelections="true"/>
+          </constraints>
+        </entryLink>
+      </entryLinks>
+      <categoryLinks>
+        <categoryLink id="a6c0a1e0-0001-4a01-8000-000000003314" name="Configuration" targetId="a6c0a1e0-0001-4a01-8000-000000003300" primary="true"/>
+      </categoryLinks>
       <constraints>
-        <constraint id="a6c0a1e0-0001-4a01-8000-000000002002" type="min" value="1" field="selections" scope="parent" shared="false" includeChildSelections="true"/>
-        <constraint id="a6c0a1e0-0001-4a01-8000-000000002003" type="max" value="1" field="selections" scope="parent" shared="false" includeChildSelections="true"/>
+        <constraint id="a6c0a1e0-0001-4a01-8000-000000003315" type="min" value="1" field="selections" scope="roster" shared="true" includeChildSelections="true"/>
+        <constraint id="a6c0a1e0-0001-4a01-8000-000000003316" type="max" value="1" field="selections" scope="roster" shared="true" includeChildSelections="true"/>
       </constraints>
-    </entryLink>
+    </selectionEntry>
+  <entryLinks>
+
     
     
     <entryLink id="a6c0a1e0-0001-4a01-8000-000000001960" name="Canid" hidden="false" collective="false" import="true" targetId="a6c0a1e0-0001-4a01-8000-000000000700" type="selectionEntry" sortIndex="1"/>
