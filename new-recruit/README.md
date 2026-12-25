@@ -68,3 +68,8 @@ The Ordo selection is exposed as the first catalogue-root choice (rather than a 
 ## Restricted equipment eligibility test
 
 **Optimised Gait (1*)** has been removed from the general Equipment pool and is now linked only from the Canid, Servitor, and Tech-Adept Background entries. For the Leader, the equipment option is nested under the Tech-Adept choice, so another Background does not expose it. The single-item links are intentionally not collapsible. The displayed reference cost remains provisional; this change tests eligibility presentation only and does not confirm the item's final cost or effect.
+
+
+## Retinue creation configuration
+
+The Ordo choice is assigned to the New Recruit Configuration category, following the army-level configuration pattern used by Warhammer 40,000 catalogues. It remains a required single choice and is presented separately from the Leader and Follower operative entries. Puritan/Radical remains nested beneath the selected Ordo.
