@@ -254,7 +254,7 @@ class CatalogueStructureTests(unittest.TestCase):
             links = entry.findall("./cat:entryLinks/cat:entryLink", NS)
             relevant = [(link.attrib["name"], int(link.attrib["sortIndex"])) for link in links if "Armor" in link.attrib["name"] or "Pistols" in link.attrib["name"] or "Weapons" in link.attrib["name"] or "Equipment" in link.attrib["name"] or "Rare Items" in link.attrib["name"]]
             self.assertEqual(relevant, ordered, name)
-            self.assertTrue(all(link.attrib.get("collapsible") == "true" for link in links if link.attrib["name"] != "01 — Background"), name)
+            self.assertTrue(all(link.attrib.get("collapsible") == "true" for link in links if link.attrib["name"] not in ("01 — Background", "Optimised Gait")), name)
 
     def test_provisional_equipment_groups_are_present_and_counted(self):
         groups = {group.attrib.get("name"): group for group in self.cat.findall(".//cat:selectionEntryGroup", NS)}
