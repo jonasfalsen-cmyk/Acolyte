@@ -263,7 +263,7 @@ class CatalogueStructureTests(unittest.TestCase):
             "Pistols": 6,
             "Ranged Weapons": 21,
             "Melee Weapons": 7,
-            "Equipment": 31,
+            "Equipment": 30,
             "Rare Items": 11,
         }
         for name, count in expected.items():
@@ -271,6 +271,29 @@ class CatalogueStructureTests(unittest.TestCase):
             entries = groups[name].findall("./cat:selectionEntries/cat:selectionEntry", NS)
             self.assertEqual(len(entries), count)
         self.assertIsNotNone(groups["Ranged Weapons"].find("./cat:selectionEntries/cat:selectionEntry[@name='Boltgun (3*)']", NS))
+
+
+    def test_optimised_gait_is_restricted_to_canid_servitor_and_tech_adept_leader(self):
+        gait_id = "a6c0a1e0-0001-4a01-8000-000000001426"
+        gait = self.cat.find("./cat:sharedSelectionEntries/cat:selectionEntry[@id='%s']" % gait_id, NS)
+        self.assertIsNotNone(gait)
+        self.assertEqual(gait.attrib["name"], "Optimised Gait (1*)")
+        equipment = self.cat.find(".//cat:selectionEntryGroup[@name='Equipment']", NS)
+        self.assertIsNone(equipment.find("./cat:selectionEntries/cat:selectionEntry[@id='%s']" % gait_id, NS))
+        expected = {
+            "Canid": "a6c0a1e0-0001-4a01-8000-000000000700",
+            "Servitor": "a6c0a1e0-0001-4a01-8000-000000000760",
+            "Tech-Adept": "a6c0a1e0-0001-4a01-8000-000000000326",
+        }
+        for name, parent_id in expected.items():
+            parent = self.cat.find(".//cat:selectionEntry[@id='%s']" % parent_id, NS)
+            links = parent.findall("./cat:entryLinks/cat:entryLink", NS)
+            self.assertTrue(any(link.attrib.get("targetId") == gait_id for link in links), name)
+        allowed_parent_ids = set(expected.values())
+        all_links = self.cat.findall(".//cat:entryLink[@targetId='%s']" % gait_id, NS)
+        self.assertEqual({self.cat.find(".//cat:selectionEntry[@id='%s']" % parent_id, NS).attrib["id"] for parent_id in allowed_parent_ids}, allowed_parent_ids)
+        self.assertEqual(len(all_links), 3)
+        self.assertTrue(all(link.attrib.get("targetId") == gait_id for link in all_links))
 
     def test_reference_cost_types_remain_separate_from_authoritative_ep(self):
         names = {item.attrib["name"] for item in self.gst.findall(".//gst:costType", NS)}
