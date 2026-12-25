@@ -151,14 +151,25 @@ class CatalogueStructureTests(unittest.TestCase):
         force = self.cat.find("./cat:forceEntries/cat:forceEntry", NS)
         self.assertIsNone(force.find("./cat:entryLinks", NS))
         links = self.cat.findall("./cat:entryLinks/cat:entryLink", NS)
-        self.assertEqual(links[0].attrib["name"], "01 — Ordo")
+        self.assertEqual(links[0].attrib["name"], "Ordo")
         self.assertEqual(links[0].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000000401")
         self.assertEqual(links[0].attrib["sortIndex"], "0")
+        config_links = links[0].findall("./cat:categoryLinks/cat:categoryLink", NS)
+        self.assertEqual(len(config_links), 1)
+        self.assertEqual(config_links[0].attrib["name"], "Configuration")
+        self.assertEqual(config_links[0].attrib["targetId"], "a6c0a1e0-0001-4a01-8000-000000003300")
         limits = {
             item.attrib["type"]: item.attrib["value"]
             for item in links[0].findall("./cat:constraints/cat:constraint", NS)
         }
         self.assertEqual(limits, {"min": "1", "max": "1"})
+
+    def test_ordo_configuration_category_is_defined_by_game_system(self):
+        force_type = self.gst.find("./gst:forceTypes/gst:forceType", NS)
+        categories = force_type.findall("./gst:categories/gst:category", NS)
+        config = [item for item in categories if item.attrib.get("name") == "Configuration"]
+        self.assertEqual(len(config), 1)
+        self.assertEqual(config[0].attrib["id"], "a6c0a1e0-0001-4a01-8000-000000003300")
 
     def test_leader_is_root_entry_with_no_duplicate_root_link(self):
         leader = self.cat.find("./cat:selectionEntries/cat:selectionEntry[@name='Acolyte Leader']", NS)
